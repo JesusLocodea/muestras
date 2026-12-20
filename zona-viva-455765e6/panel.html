@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de dirección · Power BI · Zona Viva</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pbi.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1560px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Power BI · informe de dirección</span>
+    <h2>Toda la red, en tres páginas de Power BI.</h2>
+    <p class="lead">Campañas, rentabilidad y calidad de montaje. Cambia de página en la barra de la izquierda y pasa el ratón por los gráficos para ver cada dato, como en Power BI.</p>
+  </div>
+  <div id="informe" data-captura></div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Es Power BI, con vuestra marca</h4><p class="mut" style="margin-top:8px">Vuestro logo, vuestros colores y vuestras páginas. Se abre en el ordenador, en el móvil y en Teams. El consejo lo ve todo, cada gestor de cuenta sus campañas y cada delegación sus montajes.</p></div>
+    <div class="card sand"><h4>Sale de vuestros datos</h4><p class="mut" style="margin-top:8px">Del programa de gestión (pedidos y facturas), de la app de montajes (tiendas, fotos, incidencias y firmas) y de los partes de los tres centros de producción. Se actualiza solo cada mañana.</p></div>
+    <div class="card sand"><h4>Se entiende de un vistazo</h4><p class="mut" style="margin-top:8px">Arriba las cinco cifras de la semana, en el centro cómo va cada campaña y abajo lo que hay que decidir. Cada título dice ya la conclusión.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('panel');
+/* ---------- Datos de demostración: montajes por semana, delegación y sector del cliente ---------- */
+const SEMS = Array.from({length: 52}, (_, i) => 'S' + (i + 1)), HOY = 49;           // índice de la semana 50 (la última cerrada)
+const mesDe = w => Math.min(11, Math.floor((w + .5) * 12 / 52));
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const EST = [.62,.86,1.0,1.06,.95,.9,.8,.36,1.02,1.1,1.2,1.12];
+// sector, peso, facturación media por tienda, margen %, crecimiento frente a 2025 %, cuándo pica
+const SEC = [['Perfumería y cosmética', .24, 520, 31, 9.4, m => m >= 10 ? 1.45 : m === 4 ? 1.15 : 1], ['Farmacia', .22, 190, 26, 16.2, m => m === 0 || m === 9 || m === 10 ? 1.2 : 1], ['Óptica', .13, 300, 28, 4.1, m => m >= 3 && m <= 5 ? 1.4 : 1],
+  ['Lujo y joyería', .05, 1450, 37, 11.8, m => m >= 10 ? 1.3 : 1], ['Gran consumo', .2, 230, 21, -3.6, m => m === 11 ? 1.35 : m === 3 ? 1.1 : 1], ['Tecnología', .08, 430, 25, 2.2, m => m === 8 || m === 10 ? 1.25 : 1], ['Textil', .08, 310, 24, -7.1, m => m === 0 || m === 6 ? 1.5 : 1]];
+const corto = s => s.replace(' y cosmética', '').replace(' y joyería', '');
+const ISLA = {'Las Palmas': -3, 'Palma': -2.5, 'Lisboa': -2, 'A Coruña': -1.5, 'Andorra': -1};
+const totInst = DELEG.reduce((a, d) => a + d.inst, 0);
+let seed = 51; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const FACT = [];
+SEMS.forEach((_, w) => { const m = mesDe(w), pico = ({44: 1.02, 45: 1.04, 46: 1.05, 47: 1.05, 48: 1.02, 49: 1.1, 50: 1.06, 51: .5, 0: .55})[w] || 1;
+  DELEG.forEach(d => SEC.forEach(([s, sw, tk, mg, gr, af]) => {
+    const n = 452 * EST[m] * pico * (d.inst / totInst) * sw * af(m) * (.84 + rnd() * .32), g = (gr + (rnd() - .5) * 7) / 100;
+    const cola = w >= 44 ? 1.15 : w >= 40 ? 1.05 : 1, rr = (100 - d.pri) / 100 * (s === 'Farmacia' ? 1.1 : s === 'Gran consumo' ? 1.15 : s === 'Lujo y joyería' ? .7 : 1) * cola * (.85 + rnd() * .3) * .9;
+    const v = n * tk * (.9 + rnd() * .2), marg = (mg + (ISLA[d.n] || 0) - (rr * 100 - 4) * .45 + (rnd() - .5) * 3) / 100;
+    FACT.push({w, m, d: d.n, s, n, n25: n / (1 + g * .7), v, v25: v / (1 + g), mg: v * marg, mg25: v / (1 + g) * (marg - .006), rep: n * rr, rep25: n / (1 + g * .7) * rr * 1.12, inf: n * d.inf / 100});
+  })); });
+const CAP = DELEG.reduce((a, d) => a + d.mont, 0) * 6.9;                                 // montajes por semana que puede hacer la red
+const sum = (rs, k) => rs.reduce((a, r) => a + r[k], 0);
+const by = (rs, key) => { const o = {}; rs.forEach(r => { const g = o[r[key]] || (o[r[key]] = {n: 0, n25: 0, v: 0, v25: 0, mg: 0, mg25: 0, rep: 0, rep25: 0, inf: 0}); for (const k in g) g[k] += r[k]; }); return o; };
+const Mk = v => Math.abs(v) >= 1e6 ? K.num(v / 1e6, 2) + ' M€' : K.num(v / 1e3, 0) + ' k€', pc = (v, d = 1) => K.num(v, d) + ' %', sg = (v, d = 1) => (v >= 0 ? '+' : '−') + K.num(Math.abs(v), d);
+const W = w => FACT.filter(r => r.w === w);
+
+/* ---------- Campañas: ¿llegan a tiempo? (días laborables, sin fines de semana ni el 8 de diciembre) ---------- */
+const lab = (a, b) => { let n = 0; for (let d = new Date(a + 'T12:00'); d <= new Date(b + 'T12:00'); d.setDate(d.getDate() + 1)) { const k = d.getDay(); if (k && k < 6 && d.toISOString().slice(5, 10) !== '12-08') n++; } return n; };
+const ritmo = c => { const hechos = lab(c.inicio, '2026-12-11'), quedan = c.hechas >= c.tiendas ? 0 : lab('2026-12-14', c.fin), r = c.hechas / Math.max(1, hechos), proy = c.hechas + r * quedan;
+  return {r, quedan, falta: c.tiendas - c.hechas, nollegan: Math.max(0, Math.round(c.tiendas - proy))}; };
+const curso = CAMPANAS.filter(c => c.hechas < c.tiendas && c.inicio <= '2026-12-14').map(c => ({c, ...ritmo(c)}));
+const pend = curso.reduce((a, x) => a + x.falta, 0), peor = curso.slice().sort((a, b) => b.nollegan - a.nollegan)[0];
+const nombre = c => c.n.split(' · ')[0];
+
+/* Semana 50 frente a la 49 */
+const S50 = W(HOY), S49 = W(HOY - 1), N = sum(S50, 'n'), N0 = sum(S49, 'n'), PRI = 100 - sum(S50, 'rep') / N * 100, INF = sum(S50, 'inf') / N * 100;
+const W0 = 26, ws = SEMS.slice(W0), bw = by(FACT.filter(r => r.w >= W0), 'w'), serie = k => ws.map((_, i) => bw[W0 + i][k]), hi = HOY - W0;
+const v26 = serie('n').map((v, i) => i <= hi ? v : null), plan = serie('n').map((v, i) => i >= hi ? v : null);
+const bd = by(S50, 'd'), bd0 = by(S49, 'd');
+
+/* Rentabilidad hasta la semana 50 */
+const YTD = FACT.filter(r => r.w <= HOY), V = sum(YTD, 'v'), V25 = sum(YTD, 'v25'), MG = sum(YTD, 'mg'), MG25 = sum(YTD, 'mg25'), NT = sum(YTD, 'n'), REP = sum(YTD, 'rep');
+const bm = by(FACT, 'm'), vm = MESES.map((_, i) => bm[i].v), v25m = MESES.map((_, i) => bm[i].v25);
+const bs = by(YTD, 's');
+const CLI = [['Perfumería A', 'Perfumería y cosmética', .34, 2, 4], ['Cosmética H', 'Perfumería y cosmética', .22, -1, -2], ['Dermocosmética C', 'Farmacia', .41, -1.5, 5], ['Farmacia K', 'Farmacia', .2, 1, -6], ['Óptica B', 'Óptica', .46, 0, -1], ['Lujo F', 'Lujo y joyería', .52, 1.5, 4], ['Relojería J', 'Lujo y joyería', .3, -1, 8], ['Gran consumo G', 'Gran consumo', .31, -.5, -3], ['Bebidas L', 'Gran consumo', .24, 1, 6], ['Tecnología D', 'Tecnología', .5, -1, 1], ['Moda E', 'Textil', .48, 0, -4]];
+const cli = CLI.map(([n, s, sh, mAdj, gAdj]) => { const g = bs[s]; return {n, x: (g.v / g.v25 - 1) * 100 + gAdj, y: g.mg / g.v * 100 + mAdj, r: g.v * sh}; });
+// Lo que cuesta volver a una tienda, según el espacio (dos montadores, fuera de horario, desplazamiento)
+const VUELTA = {'Grandes almacenes': [1400, 400], 'Farmacias': [260, 90], 'Centros comerciales': [420, 120], 'Duty free': [2600, 600], 'Supermercados': [300, 90], 'Escaparates de calle': [280, 90]};
+const perdida = c => { const [cv, km] = VUELTA[c.espacio], ex = EXPRESS.some(e => e.camp === c.id) ? c.fact * .006 : 0, vu = c.vueltas * cv, rp = c.incid * cv * .5, dz = c.vueltas * km, cp = c.fact * .008;
+  const prev = c.fact * c.mPrev / 100, real = prev - vu - rp - dz - ex + cp; return {prev, vu, rp, dz, ex, cp, real, mReal: real / c.fact * 100}; };
+const dic = CAMPANAS.filter(c => c.hechas > 0 && c.fin >= '2026-12-01').map(c => ({c, ...perdida(c)})).sort((a, b) => (a.mReal - a.c.mPrev) - (b.mReal - b.c.mPrev));
+const pc1 = dic[0];
+
+/* Calidad: últimas cuatro semanas */
+const U4 = FACT.filter(r => r.w > HOY - 4 && r.w <= HOY), bd4 = by(U4, 'd'), PRI4 = 100 - sum(U4, 'rep') / sum(U4, 'n') * 100, REP4 = sum(U4, 'rep');
+const TOP = ['Madrid Centro', 'Madrid Este · Alcalá', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Bilbao', 'A Coruña', 'Las Palmas'];
+const SEM8 = [42, 43, 44, 45, 46, 47, 48, 49];
+const cal = TOP.map(d => SEM8.map(w => { const rs = FACT.filter(r => r.d === d && r.w === w); return Math.round((100 - sum(rs, 'rep') / sum(rs, 'n') * 100) * 10) / 10; }));
+const repW = ws.map((_, i) => bw[W0 + i].rep / bw[W0 + i].n * 100), rep25W = ws.map((_, i) => bw[W0 + i].rep25 / bw[W0 + i].n25 * 100);
+const CAUSAS = [['Falta material en la furgoneta', .31], ['Pieza distinta del diseño', .17], ['Pieza rota en el transporte', .15], ['Tienda cerrada o sin permiso', .14], ['Pieza olvidada sin montar', .09], ['Luz o motor que no funciona', .08]];
+const fotosFalta = dic.reduce((a, x) => a + x.c.fotosFalta, 0), cerr4 = Math.round(sum(U4, 'n'));
+
+K.pbi.informe('#informe', {
+  sub: 'Semana 50 · del 7 al 11 de diciembre de 2026 · Zona Viva · datos de demostración',
+  botones: ['S47', 'S48', 'S49', 'S50'], boton: 3,
+  filtros: [{t: 'Año', v: '2026', medio: 1}, {t: 'Semana', v: '50', medio: 1}, {t: 'Delegación', v: 'Todas'}, {t: 'Sector del cliente', v: 'Todos'}],
+  paginas: [
+    {id: 'campanas', t: 'Campañas de la semana',
+      kpis: [
+        {l: 'Tiendas montadas', v: K.num(N, 0), d: sg((N / N0 - 1) * 100, 0) + ' % vs semana 49'},
+        {l: 'Bien a la primera', v: pc(PRI), d: 'objetivo 95 %', tono: PRI >= 95 ? 'ok' : 'aviso'},
+        {l: 'Informe en 24 horas', v: pc(INF, 0), d: 'con todas las fotos', tono: INF >= 95 ? 'ok' : 'aviso'},
+        {l: 'Tiendas por montar', v: K.num(pend), d: 'en ' + curso.length + ' campañas en curso', tono: 'm'},
+        {l: 'No llegan a tiempo', v: peor.nollegan + ' tiendas', d: 'Navidad perfumería', tono: 'mal', c: '#b8432f'}],
+      filas: [
+        {h: 236, v: [
+          {span: 8, tipo: 'linea', t: `La red monta ${K.num(N, 0)} tiendas a la semana: el ${K.num(N / CAP * 100, 0)} % de lo que puede.`, s: 'Tiendas montadas cada semana · las semanas 51 y 52 son lo planificado', cats: ws,
+            series: [{n: '2026', v: v26}, {n: 'Planificado', v: plan, estilo: 'discontinua', c: K.pbi.mix(K.pbi.tema().s1, '#ffffff', .35), marcas: false}, {n: '2025', v: serie('n25'), estilo: 'puntos'}],
+            lineas: [{v: Math.round(CAP), t: 'Lo que pueden montar las delegaciones · ' + K.num(CAP, 0), izq: 1}], fmt: v => K.num(v, 0), min: 0, etiquetas: hi},
+          {span: 4, tipo: 'barras', t: 'Campañas en curso: cuánto llevan', s: 'Tiendas montadas sobre el total · en rojo, no llega', items: curso.map(x => ({n: nombre(x.c), v: x.c.hechas / x.c.tiendas * 100, c: x.nollegan ? '#b8432f' : null, cv: x.nollegan ? '#b8432f' : null, nota: x.c.hechas + ' / ' + x.c.tiendas})).sort((a, b) => b.v - a.v), fmt: v => K.num(v, 0) + ' %', max: 100, notas: 1, ancho: 118}]},
+        {v: [
+          {span: 4, tipo: 'barras', t: 'Madrid Centro lleva la semana.', s: 'Tiendas montadas por delegación en la semana 50', items: Object.entries(bd).map(([n, g]) => ({n, v: g.n, nota: sg((g.n / bd0[n].n - 1) * 100, 0) + ' %'})).sort((a, b) => b.v - a.v).slice(0, 7), fmt: v => K.num(v, 0), notas: 1},
+          {span: 4, tipo: 'gofres', t: `Navidad perfumería: faltan ${peor.falta} tiendas.`, s: `${peor.c.tiendas} grandes almacenes · termina el ${K.fecha(peor.c.fin, {day: 'numeric', month: 'long'})}`, cols: 8,
+            grupos: [{n: 'no llegan al ritmo de hoy', v: peor.nollegan}, {n: 'por montar a tiempo', v: peor.falta - peor.nollegan}, {n: 'montadas y firmadas', v: peor.c.hechas}]},
+          {span: 4, tipo: 'lista', t: 'Lo que hay que decidir', s: 'Para esta semana', items: [
+            {t: `Navidad perfumería no llega`, s: `Faltan ${peor.falta} tiendas en ${peor.quedan} días: hace falta refuerzo de Madrid Centro`, tono: 'mal'},
+            {t: 'La lona de telefonía, repetida', s: 'Llegó con la medida antigua: fábrica la repone en 6 horas', tono: 'aviso'},
+            {t: `${fotosFalta} informes sin todas las fotos`, s: 'Hay que cerrarlos antes de que la marca los pida', tono: 'aviso'},
+            {t: 'Gafas de sol, terminada', s: '120 tiendas en plazo y el informe ya en la marca', tono: 'ok'}]}]}]},
+
+    {id: 'rentabilidad', t: 'Rentabilidad',
+      kpis: [
+        {l: 'Facturación hasta S50', v: Mk(V), d: sg((V / V25 - 1) * 100) + ' % vs 2025'},
+        {l: 'Margen bruto', v: pc(MG / V * 100), d: sg((MG / V - MG25 / V25) * 100) + ' pts vs 2025', tono: MG / V >= MG25 / V25 ? 'ok' : 'mal'},
+        {l: 'Por tienda montada', v: K.num(V / NT, 0) + ' €', d: 'facturación media', tono: 'm'},
+        {l: 'Montajes repetidos', v: K.num(REP, 0), d: 'cada uno resta margen', tono: 'aviso'},
+        {l: 'Peor campaña', v: '−' + K.num(pc1.c.mPrev - pc1.mReal, 1) + ' pts', d: nombre(pc1.c) + ' vs previsto', tono: 'mal', c: '#b8432f'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'columnas', t: 'Noviembre, el mejor mes del año.', s: 'Facturación de cada mes · la línea es 2025 · diciembre, rayado, es la previsión con lo ya firmado', cats: MESES,
+            series: [{n: '2026', v: vm}], linea: {n: '2025', v: v25m}, prev: 11, fmt: v => K.num(v / 1e6, 1), fmtEje: v => K.num(v / 1e6, 1) + ' M€'},
+          {span: 5, tipo: 'dispersion', t: 'Tres marcas crecen y dejan margen.', s: 'Cada burbuja es una marca cliente (demo) · el tamaño es lo que factura', items: cli, ejeX: 'Crecimiento vs 2025', ejeY: 'Margen bruto', fx: v => K.num(v, 0) + ' %', fy: v => K.num(v, 0) + ' %', fr: v => 'Facturación ' + Mk(v), cortes: [8, 28]}]},
+        {v: [
+          {span: 7, tipo: 'matriz', t: 'Margen de cada campaña de diciembre frente al previsto', s: 'Lo que se presupuestó y lo que está dejando · las vueltas a tienda son la diferencia', cols: [
+            {t: 'Campaña', k: 'n'}, {t: 'Facturación', k: 'f', fmt: Mk, al: 'right'}, {t: 'Previsto', k: 'p', fmt: v => K.num(v, 0) + ' %', al: 'right'}, {t: 'Real', k: 'r', tipo: 'calor', rango: [15, 36], fmt: v => K.num(v, 1) + ' %'}, {t: 'Diferencia', k: 'd', tipo: 'delta', fmt: v => K.num(Math.abs(v), 1) + ' pts'}, {t: 'Vueltas', k: 'vu', al: 'right'}],
+            filas: dic.map(x => ({n: nombre(x.c), f: x.c.fact, p: x.c.mPrev, r: x.mReal, d: x.mReal - x.c.mPrev, vu: x.c.vueltas})), alto: 36},
+          {span: 5, tipo: 'cascada', t: `${nombre(pc1.c)}: del ${K.num(pc1.c.mPrev, 0)} % al ${K.num(pc1.mReal, 1)} %.`, s: 'Margen de la campaña en euros · qué se lo ha comido', ancho: 140,
+            items: [{n: 'Margen previsto', v: pc1.prev, tipo: 'total'}, {n: 'Volver a tiendas', v: pc1.vu, tipo: 'menos', nota: pc1.c.vueltas + ' vueltas'}, {n: 'Material repuesto', v: pc1.rp, tipo: 'menos'}, {n: 'Kilómetros de más', v: pc1.dz, tipo: 'menos'}, {n: 'Mejores compras', v: pc1.cp, tipo: 'mas'}, {n: 'Margen real', v: pc1.real, tipo: 'total'}], fmt: v => K.num(v / 1e3, 1) + ' k€', cFinal: '#b8432f'}]}]},
+
+    {id: 'calidad', t: 'Calidad de montaje',
+      kpis: [
+        {l: 'Bien a la primera', v: pc(PRI4), d: 'objetivo 95 %', tono: PRI4 >= 95 ? 'ok' : 'aviso'},
+        {l: 'Montajes repetidos', v: K.num(REP4, 0), d: 'en 4 semanas', tono: 'mal'},
+        {l: 'Informes completos', v: pc(INF, 0), d: 'con fotos y firma', tono: 'aviso'},
+        {l: 'La que más repite', v: 'Las Palmas', d: 'una de cada 9 tiendas', tono: 'mal', c: '#b8432f'},
+        {l: 'Se verían en la foto', v: '34 %', d: 'de las vueltas a tienda', tono: 'ok'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'calor', t: 'Las Palmas y A Coruña repiten más que nadie.', s: 'Montajes bien a la primera por delegación y semana · verde desde el 95 %, rojo por debajo del 90 %', filas: TOP.map(d => d.replace(' · Alcalá', '')),
+            cols: SEM8.map(w => 'S' + (w + 1)), v: cal, umbral: [90, 95], total: TOP.map(d => 100 - bd4[d].rep / bd4[d].n * 100), fmt: v => K.num(v, 0), fmtTotal: v => K.num(v, 1) + ' %', totalT: '4 sem.'},
+          {span: 5, tipo: 'medidor', t: 'Informes enviados a la marca en 24 horas', s: 'Con las fotos de antes y después y la firma del encargado', v: INF, objetivo: 95, min: 50, max: 100, fmt: v => K.num(v, 0) + ' %', bajo: 'objetivo 95 %',
+            componentes: [{n: 'Foto de antes', v: 97.4, delta: 'casi siempre', tono: 'ok', fmt: v => K.num(v, 1) + ' %'}, {n: 'Foto de después', v: 93.8, delta: fotosFalta + ' sin foto', tono: 'mal', fmt: v => K.num(v, 1) + ' %'}, {n: 'Firma del encargado', v: 95.6, delta: '+1,2 pts', tono: 'ok', fmt: v => K.num(v, 1) + ' %'}]}]},
+        {v: [
+          {span: 4, tipo: 'barras', t: 'Falta material: un tercio de las vueltas.', s: 'En oscuro, lo que se ve en la foto de después', items: CAUSAS.map(([n, s], i) => ({n, v: REP4 * s, c: i === 1 || i === 4 || i === 5 ? K.pbi.tema().s1 : K.pbi.mix(K.pbi.tema().s1, '#ffffff', .55)})), fmt: v => K.num(v, 0), ancho: 168},
+          {span: 4, tipo: 'linea', t: 'Lejos del objetivo de 4 por cada 100.', s: 'Montajes repetidos por cada 100 · semanas 27 a 50', cats: ws.slice(0, hi + 1), series: [{n: '2026', v: repW.slice(0, hi + 1), marcas: false}, {n: '2025', v: rep25W.slice(0, hi + 1), estilo: 'puntos'}], lineas: [{v: 4, t: 'Objetivo · 4', izq: 1}], fmt: v => K.num(v, 1), min: 0, marcas: false, ultima: true},
+          {span: 4, tipo: 'embudo', t: 'Del montaje al informe de la marca', s: 'Montajes de las últimas 4 semanas', items: [{n: 'Montajes', v: cerr4}, {n: 'Con fotos', v: Math.round(cerr4 * .953)}, {n: 'Con firma', v: Math.round(cerr4 * .931)}, {n: 'En 24 horas', v: Math.round(cerr4 * INF / 100 * .985)}], fmt: v => K.num(v, 0)}]}]}
+  ]
+});
+</script>
+</body></html>

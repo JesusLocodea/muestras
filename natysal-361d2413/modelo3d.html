@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planta en 3D · Natysal</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/k3d.js"></script>
+<style>
+#v-planta,#v-blis{height:min(72vh,680px)}
+#v-blis{display:none}
+.info{z-index:5}#info{top:16px;bottom:auto}.info .card{box-shadow:var(--sh-lift)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.leg span{display:flex;gap:6px;align-items:center}
+.sl{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:var(--rb);box-shadow:var(--sh-lift);padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:13.5px}
+.sl input{width:180px;min-height:0;padding:0;box-shadow:none;accent-color:var(--m)}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap">
+  <div class="row sp" style="align-items:flex-end;margin-bottom:24px;gap:24px">
+    <div class="sec-h left" style="margin:0">
+      <span class="chip">Modelo 3D · prototipo</span>
+      <h2>La planta de Meco, por dentro.</h2>
+      <p class="lead">Resuelve que para enseñar la planta a una marca, a un auditor o a alguien nuevo haya que entrar con bata. Del almacén de materias primas a la expedición, siguiendo el recorrido de un lote: cada sala muestra qué fabrica y si hay algo pendiente. Gira, acerca y pulsa.</p>
+    </div>
+    <div class="tabs" id="modo"><button data-v="planta" aria-selected="true">Planta</button><button data-v="blis">El estuche por dentro</button></div>
+  </div>
+  <div id="v-planta" data-captura><div class="hud" style="top:auto;bottom:16px"><span class="chip" style="background:#fff;box-shadow:var(--sh-card)">Planta de demostración · distribución orientativa</span></div><div class="info" id="info"></div></div>
+  <div id="v-blis"><div class="hud"><span class="chip" style="background:#fff;box-shadow:var(--sh-card)">Estuche de 60 cápsulas · Magnesio Bisglicinato + Vitamina B6</span></div><div class="info" id="info2"></div><div class="sl"><span>Despiece</span><input type="range" id="exp" min="0" max="1" step="0.01" value="0.65" aria-label="Despiece"></div></div>
+  <div class="leg" style="margin-top:14px"><span><i class="dot"></i>Funcionando</span><span><i class="dot warn"></i>Limpieza, análisis o firma pendiente</span><span><i class="dot bad"></i>Lote retenido</span><span>El estado de cada sala sale del registro de lote electrónico.</span></div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Para la dirección</h4><p class="mut" style="margin-top:8px">Ver de un vistazo qué sala está fabricando, cuál está en limpieza y qué lote espera a calidad, sin bajar a planta.</p></div>
+    <div class="card sand"><h4>Para auditorías y clientes</h4><p class="mut" style="margin-top:8px">Explicar el recorrido GMP (materias primas, pesada, mezcla, encapsulado, acondicionamiento, cuarentena y liberación) a un auditor o a una marca que quiere fabricar con vosotros.</p></div>
+    <div class="card sand"><h4>Para formar</h4><p class="mut" style="margin-top:8px">Que una persona nueva conozca las salas, los vestuarios y las normas de cada zona antes de entrar por primera vez.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script type="module">
+K.boot('3d');
+const {escena, THREE} = await K3D.load();
+const VE = K.css('--m') || '#006441';
+const MAQ = {
+  mp: {t: 'Almacén de materias primas', e: 'warn', d: [['Palés', '214'], ['En cuarentena', '6 entradas'], ['Pendiente de análisis', 'Citrato de magnesio · MP-26-0861']], n: 'Ninguna materia prima pasa a pesada sin la etiqueta verde de «Aprobado».'},
+  pes: {t: 'Sala de pesada', e: 'ok', d: [['Báscula', 'BAL-03 · calibrada 02/12'], ['Preparando', 'Pesada del lote L26-1216'], ['Doble verificación', 'Elena Prieto y Sergio Blanco']]},
+  mez: {t: 'Mezcla y llenado de polvo', e: 'bad', d: [['Equipo', 'Mezclador en V de 300 litros'], ['Lote', 'L26-1208 · Colágeno'], ['Estado', 'Retenido por humedad 6,8 %']], n: 'Desviación DV-26-041 abierta. Se revisa el deshumidificador.'},
+  enc: {t: 'Encapsulado 2', e: 'warn', d: [['Último lote', 'L26-1211 · ProtecSapin Vit. C'], ['Estado', 'Limpieza entre productos'], ['Siguiente', 'Magnesio Bisglicinato a las 12:00']], n: 'Faltan 35 minutos de limpieza y el despeje de línea.'},
+  com: {t: 'Compresión 1', e: 'ok', d: [['Lote', 'L26-1214 · Magnesio Complex'], ['Velocidad', '1.150 comprimidos/min'], ['Peso medio', '1.312 mg · dentro'], ['Paso', 'Controles en proceso']]},
+  bli: {t: 'Acondicionamiento · blíster', e: 'ok', d: [['Línea', 'Blisteadora y estuchadora'], ['Hoy', '4.860 estuches'], ['Conciliación', 'Etiquetas y estuches cuadran']]},
+  cos: {t: 'Cosmética · emulsión y llenado', e: 'ok', d: [['Equipo', 'Emulsionadora al vacío de 500 kg'], ['Producto', 'Sérum Vitamina C 10 %'], ['Temperatura', '38 °C']]},
+  lab: {t: 'Laboratorio de control de calidad', e: 'warn', d: [['Análisis hoy', '11'], ['Microbiología pendiente', 'L26-1203'], ['Muestras de retención', '1.284 en archivo']], n: 'Abre el registro de lote para ver los resultados.'},
+  pt: {t: 'Producto terminado y tienda online', e: 'ok', d: [['Pedidos web hoy', '186'], ['Pedidos profesionales', '23'], ['Rotura', 'ProtecSapin 250 ml']]},
+  sol: {t: 'Marquesina de placas solares', e: 'ok', d: [['Autoconsumo noviembre', '9,8 MWh'], ['Cubre', '28 % del consumo del mes'], ['Programa', 'Autoconsumo NextGenerationEU']], n: 'Dato de la web: proyecto acogido al programa de autoconsumo con renovables.'}
+};
+const ficha = (id, el) => { const m = MAQ[id]; K.$(el).innerHTML = `<div class="card"><div class="row sp"><h4>${m.t}</h4><span class="dot ${m.e === 'ok' ? '' : m.e}"></span></div><table class="tbl" style="margin-top:8px;font-size:14px">${m.d.map(([a, b]) => `<tr><td class="mut">${a}</td><td style="text-align:right">${b}</td></tr>`).join('')}</table>${m.n ? `<p class="small" style="margin-top:10px">${m.n}</p>` : ''}</div>`; };
+ficha('com', '#info');
+function sel(id){ ficha(id, '#info'); }
+
+const v = await escena('#v-planta', {cam: [32, 30, 40], mira: [7, 0, 5], extension: 26, radioSuelo: 50, max: 75, min: 8, velGiro: .45});
+const acero = v.mat('#c3c8cc', {metal: .75, rugo: .28}), inox = v.mat('#dfe3e6', {metal: .85, rugo: .2}), osc = v.mat('#3a3f3c', {metal: .3, rugo: .55}), suelo = v.mat('#e7e9e6', {rugo: .9}), limpio = v.mat('#e3efe8', {rugo: .7});
+const verde = v.mat(VE, {rugo: .45}), blanco = v.mat('#f7f8f6', {rugo: .6}), vidrio = v.mat('#d3e8e2', {opacidad: .3, rugo: .08}), madera = v.mat('#c9a36d', {rugo: .8}), carton = v.mat('#d8c3a0', {rugo: .85}), ambar = v.mat('#e9a20b', {rugo: .5});
+// Nave y zonas
+v.caja(44, .2, 28, suelo, [0, -.1, 2], {sombra: false});
+v.caja(26, .03, 9, limpio, [1, .01, -6], {sombra: false});
+v.caja(44, 1.1, .25, blanco, [0, .55, -12]); v.caja(.25, 1.1, 28, blanco, [-22, .55, 2]); v.caja(.25, 1.1, 28, blanco, [22, .55, 2]);
+// Salas limpias: zócalo blanco y paneles de vidrio
+function sala(x, z, w, d, id){ v.caja(w, .9, .12, blanco, [x, .45, z + d / 2]); v.caja(w, 1.3, .06, vidrio, [x, 1.55, z + d / 2], {sombra: false, click: () => sel(id)}); v.caja(.12, .9, d, blanco, [x - w / 2, .45, z]); v.caja(.06, 1.3, d, vidrio, [x - w / 2, 1.55, z], {sombra: false}); }
+sala(-9, -6.5, 5.5, 8, 'pes'); sala(-3.25, -6.5, 6, 8, 'mez'); sala(3, -6.5, 6.5, 8, 'enc'); sala(9.5, -6.5, 6.5, 8, 'com');
+v.caja(.12, .9, 8, blanco, [12.75, .45, -6.5]);
+// Almacén de materias primas con zona de cuarentena
+for (let r = 0; r < 3; r++) { const z = -9.5 + r * 3; for (let b = 0; b < 3; b++) { v.caja(5, .1, 1, osc, [-17.5, .7 + b * 1.4, z]); for (let k = 0; k < 4; k++) if ((r + b + k) % 4) v.caja(1, .8, .85, (r === 0 && b === 0) ? ambar : (k + r) % 2 ? carton : blanco, [-19.4 + k * 1.25, 1.18 + b * 1.4, z], {radio: .03, click: () => sel('mp')}); } [-20.1, -14.9].forEach(x => v.caja(.1, 4.3, 1, acero, [x, 2.15, z])); }
+v.caja(4.2, .03, 3, v.mat('#f3d27a', {rugo: .8}), [-17.5, .02, -1.8], {sombra: false}); [[-18.6, -1.8], [-16.4, -1.8]].forEach(([x, z]) => { v.caja(1.2, .14, 1, madera, [x, .07, z]); v.caja(1.05, .9, .9, carton, [x, .6, z], {radio: .03, click: () => sel('mp')}); });
+v.etiqueta([-17.5, 5.2, -6.5], 'Materias primas', () => sel('mp'), {punto: 'warn'});
+// Pesada: cabina de flujo laminar y báscula
+v.caja(2.6, 2.4, 1.4, blanco, [-9.6, 1.2, -9.6], {radio: .06, click: () => sel('pes')}); v.caja(2.4, .5, .05, vidrio, [-9.6, 1.6, -8.88]); v.caja(.9, .12, .7, inox, [-9.6, .95, -8.6]); v.caja(.9, .9, .6, inox, [-9.6, .45, -8.6]);
+v.cil(.35, .3, .5, inox, [-7.8, .25, -7.5]); v.cil(.35, .3, .5, inox, [-7.8, .25, -6.6]);
+v.etiqueta([-9, 3.4, -6.5], 'Pesada', () => sel('pes'));
+// Mezclador en V que gira
+const mz = v.grupo([-3.2, 2.1, -7]); v.caja(.25, 2.1, .25, osc, [-1.6, -1.05, 0]); v.caja(.25, 2.1, .25, osc, [1.6, -1.05, 0]);
+const vm = v.grupo([0, 0, 0], mz); vm.rotation.z = 0;
+const brazo1 = v.cil(.42, .42, 2.2, inox, [-.55, .4, 0], {en: vm, rot: [0, 0, .5], click: () => sel('mez')}), brazo2 = v.cil(.42, .42, 2.2, inox, [.55, .4, 0], {en: vm, rot: [0, 0, -.5], click: () => sel('mez')});
+v.cil(.12, .12, 3.3, acero, [0, 0, 0], {en: mz, rot: [0, 0, Math.PI / 2]});
+v.cada(t => vm.rotation.x = MAQ.mez.e === 'bad' ? 0 : t * 1.3);
+v.etiqueta([-3.2, 4.4, -7], 'Mezcla', () => sel('mez'), {punto: 'bad'});
+// Encapsuladora con torreta
+const enc = v.grupo([3, 0, -7]); v.caja(2.4, 1.3, 1.6, blanco, [0, .65, 0], {en: enc, radio: .08, click: () => sel('enc')}); v.cil(.8, .8, .25, inox, [0, 1.42, 0], {en: enc}); v.cil(.45, .25, .9, inox, [-.7, 2.1, -.3], {en: enc}); v.cil(.35, .2, .8, verde, [.6, 2.05, -.3], {en: enc});
+v.caja(1.4, .5, .08, vidrio, [0, 1.7, .82], {en: enc}); v.etiqueta([3, 3.6, -7], 'Encapsulado 2', () => sel('enc'), {punto: 'warn'});
+// Compresora rotativa
+const com = v.grupo([9.5, 0, -7]); v.caja(2.2, 1.4, 2, blanco, [0, .7, 0], {en: com, radio: .08, click: () => sel('com')}); const torr = v.grupo([0, 1.6, 0], com);
+v.cil(.9, .9, .3, inox, [0, 0, 0], {en: torr, seg: 32}); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; v.cil(.07, .07, .5, acero, [Math.cos(a) * .72, .35, Math.sin(a) * .72], {en: torr}); }
+v.cil(.4, .2, .9, inox, [.6, 2.4, -.5], {en: com}); v.caja(2.3, 1.2, .06, vidrio, [0, 2.1, 1.05], {en: com, sombra: false});
+v.cada(t => torr.rotation.y = t * 2.4);
+v.etiqueta([9.5, 3.6, -7], 'Compresión 1', () => sel('com'));
+// Laboratorio de control de calidad
+v.caja(6.5, 2.4, 7, vidrio, [17.5, 1.2, -7.5], {sombra: false, click: () => sel('lab')}); v.caja(4.5, .9, .8, blanco, [17.5, .45, -10]); v.caja(.8, .6, .5, osc, [16.3, 1.2, -10]); v.cil(.12, .12, .4, vidrio, [17.6, 1.1, -10]); v.cil(.12, .12, .4, verde, [18, 1.1, -10]); v.caja(1.4, 1.8, .6, blanco, [19.8, .9, -6]);
+v.etiqueta([17.5, 3.6, -7.5], 'Laboratorio', () => sel('lab'), {punto: 'warn'});
+// Cosmética: emulsionadora con agitador
+const cos = v.grupo([-13, 0, 6.5]); v.cil(1.3, 1.3, 2, inox, [0, 1.6, 0], {en: cos, click: () => sel('cos')}); v.esfera(1.3, inox, [0, .6, 0], {en: cos, esc: [1, .45, 1]}); v.cil(1.35, 1.35, .22, verde, [0, 2.7, 0], {en: cos});
+const ag = v.grupo([0, 3.1, 0], cos); v.cil(.3, .3, .6, osc, [0, 0, 0], {en: ag}); v.caja(.9, .1, .12, verde, [0, .35, 0], {en: ag}); v.cada(t => ag.rotation.y = t * 3);
+[[-.9, -.9], [.9, -.9], [-.9, .9], [.9, .9]].forEach(([a, b]) => v.cil(.07, .07, 1.2, osc, [a, .6, b], {en: cos}));
+v.caja(5, .5, .9, osc, [-8.5, .8, 6.5]); v.caja(1.4, 1.8, 1.2, blanco, [-9.8, 1, 6.5], {radio: .06});
+const tubos = new THREE.InstancedMesh(new THREE.CylinderGeometry(.09, .12, .5, 14), blanco, 14); tubos.castShadow = true; v.scene.add(tubos);
+v.etiqueta([-13, 4.3, 6.5], 'Cosmética', () => sel('cos'));
+// Acondicionamiento: blisteadora con cápsulas que avanzan y estuchadora
+v.caja(10, .9, 1.4, blanco, [2, .45, 6], {radio: .05, click: () => sel('bli')}); v.caja(10, .05, 1.1, inox, [2, .93, 6]); v.caja(1.6, 1.5, 1.6, blanco, [-2.4, 1.2, 6], {radio: .06}); v.cil(.45, .45, 1.3, v.mat('#c9ccd0', {metal: .9, rugo: .2}), [-2.4, 2.3, 5.4], {rot: [Math.PI / 2, 0, 0]});
+v.caja(2.4, 1.6, 1.8, blanco, [8.4, .8, 6], {radio: .06, click: () => sel('bli')}); v.caja(2.42, .3, 1.82, verde, [8.4, 1.5, 6]);
+const caps = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.07, .16, 4, 10), v.mat('#f1ede4', {rugo: .4}), 48), est = new THREE.InstancedMesh(new THREE.BoxGeometry(.5, .35, .25), verde, 10); caps.castShadow = est.castShadow = true; v.scene.add(caps); v.scene.add(est);
+const o = new THREE.Object3D();
+v.cada(t => {
+  for (let i = 0; i < 48; i++) { const x = -1.4 + ((i % 24) * .36 + t * .9) % 8.6; o.position.set(x, 1.02, 5.8 + Math.floor(i / 24) * .4); o.rotation.set(0, 0, Math.PI / 2); o.updateMatrix(); caps.setMatrixAt(i, o.matrix); } caps.instanceMatrix.needsUpdate = true;
+  for (let i = 0; i < 10; i++) { const z = 7.2 + ((i * .7 + t * .6) % 6.8); o.position.set(10.2, .55, z); o.rotation.set(0, 0, 0); o.updateMatrix(); est.setMatrixAt(i, o.matrix); } est.instanceMatrix.needsUpdate = true;
+  for (let i = 0; i < 14; i++) { const x = -10.8 + ((i * .36 + t * .5) % 4.6); o.position.set(x, 1.3, 6.5); o.updateMatrix(); tubos.setMatrixAt(i, o.matrix); } tubos.instanceMatrix.needsUpdate = true;
+});
+v.caja(.9, .4, 7, osc, [10.2, .2, 10.5]);
+v.etiqueta([2.5, 3, 6], 'Acondicionamiento', () => sel('bli'));
+// Producto terminado y preparación de la tienda online
+for (let r = 0; r < 2; r++) { const z = 3 + r * 3.2; for (let b = 0; b < 3; b++) { v.caja(5.5, .1, 1, osc, [17.5, .7 + b * 1.4, z]); for (let k = 0; k < 4; k++) if ((r + b + k) % 3) v.caja(1.1, .8, .85, k % 2 ? carton : verde, [15.5 + k * 1.35, 1.18 + b * 1.4, z], {radio: .03, click: () => sel('pt')}); } [14.6, 20.4].forEach(x => v.caja(.1, 4.3, 1, acero, [x, 2.15, z])); }
+v.caja(3, .9, 1.2, blanco, [16, .45, 12.2], {click: () => sel('pt')}); [[15.2, 12], [16.2, 12.3], [16.9, 11.9]].forEach(([x, z]) => v.caja(.45, .3, .35, carton, [x, 1.05, z]));
+const fur = v.grupo([19.5, 0, 14.6]); v.caja(4.2, 2, 1.9, blanco, [0, 1.25, 0], {en: fur, radio: .12, click: () => sel('pt')}); v.caja(1.4, 1.5, 1.85, v.mat('#2c3a33', {rugo: .4}), [2.6, 1, 0], {en: fur, radio: .2}); v.caja(4.22, .35, 1.92, verde, [0, 1.3, 0], {en: fur});
+[[-1.3], [1.9]].forEach(([x]) => [-.95, .95].forEach(z => v.cil(.38, .38, .3, osc, [x, .38, z], {en: fur, rot: [Math.PI / 2, 0, 0]})));
+v.etiqueta([17.5, 5.6, 4.6], 'Producto terminado · tienda online', () => sel('pt'));
+// Marquesina solar en el aparcamiento
+const sol = v.grupo([-6, 0, 19]); [-6, 0, 6].forEach(x => [[-1.4], [1.4]].forEach(([z]) => v.cil(.1, .1, 3, acero, [x, 1.5, z], {en: sol})));
+const pv = v.mat('#1d3557', {metal: .6, rugo: .25});
+for (let i = 0; i < 8; i++) { const p = v.caja(1.6, .06, 3.6, pv, [-5.6 + i * 1.6, 3.15, 0], {en: sol, rot: [.18, 0, 0], click: () => sel('sol')}); }
+v.caja(13, .04, 3.7, acero, [0, 3.08, 0], {en: sol, rot: [.18, 0, 0]});
+v.etiqueta([-6, 4.6, 19], 'Placas solares', () => sel('sol'));
+
+// El estuche por dentro (se monta al abrir la pestaña)
+let blis = null;
+function etiquetaTex(){
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#f7f8f6'; x.fillRect(0, 0, 1024, 512); x.fillStyle = VE; x.fillRect(0, 380, 1024, 132);
+  x.beginPath(); x.arc(96, 110, 42, 0, Math.PI * 2); x.fill(); x.beginPath(); x.moveTo(96, 210); x.quadraticCurveTo(40, 200, 34, 150); x.quadraticCurveTo(86, 150, 96, 210); x.fill(); x.beginPath(); x.moveTo(96, 210); x.quadraticCurveTo(152, 200, 158, 150); x.quadraticCurveTo(106, 150, 96, 210); x.fill();
+  x.font = '600 64px Montserrat, sans-serif'; x.fillText('NATYSAL', 186, 132); x.font = '500 26px Montserrat, sans-serif'; x.fillText('L A B O R A T O R I O S', 190, 176);
+  x.fillStyle = '#1b4332'; x.font = '600 54px Montserrat, sans-serif'; x.fillText('Magnesio Bisglicinato', 60, 282); x.font = '400 36px Montserrat, sans-serif'; x.fillText('+ Vitamina B6 · Complemento alimenticio', 60, 334);
+  x.fillStyle = '#fff'; x.font = '600 44px Montserrat, sans-serif'; x.fillText('60 cápsulas vegetales', 60, 462); x.font = '400 26px Montserrat, sans-serif'; x.fillText('Lote L26-1203 · Cons. pref. 12/2028', 600, 462);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+async function montarBlis(){
+  if (blis) return; blis = await escena('#v-blis', {cam: [5.5, 4.2, 7.5], mira: [0, 1.1, 0], gira: false, extension: 6, min: 4, max: 18});
+  const tex = etiquetaTex(), lado = blis.mat('#f7f8f6', {rugo: .7});
+  const caraE = new THREE.MeshStandardMaterial({map: tex, roughness: .6});
+  const g = blis.grupo([0, 0, 0]);
+  const estuche = blis.malla(new THREE.BoxGeometry(3.2, 1.6, 1.1), [lado, lado, lado, lado, caraE, lado], [0, .8, 0], {en: g, click: () => info('estuche')});
+  const pvc = blis.mat('#e9f1ee', {rugo: .15, opacidad: .55}), alu = blis.mat('#cfd3d6', {metal: .9, rugo: .3}), cap = blis.mat('#efe9dc', {rugo: .35}), hojaBlanca = blis.mat('#ffffff', {rugo: .9});
+  const B = [0, 1].map(k => { const b = blis.grupo([0, .9, 0], g); blis.caja(2.9, .03, 1.2, alu, [0, -.06, 0], {en: b, click: () => info('alu')}); blis.caja(2.9, .05, 1.2, pvc, [0, 0, 0], {en: b, click: () => info('pvc')}); for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) { blis.malla(new THREE.CapsuleGeometry(.11, .3, 6, 14), cap, [-1.15 + i * .46, .1, -.27 + j * .54], {en: b, rot: [Math.PI / 2, 0, Math.PI / 2], click: () => info('cap')}); } return b; });
+  const pros = blis.grupo([0, .9, 0], g); blis.caja(2.7, .02, 1.4, hojaBlanca, [0, 0, 0], {en: pros, click: () => info('pros')}); blis.caja(2.7, .02, 1.4, hojaBlanca, [0, .025, 0], {en: pros, rot: [0, 0, .04]});
+  const etE = blis.etiqueta([0, 0, 0], 'Estuche', () => info('estuche'), {obj: estuche}); etE.pos.set(0, 1.05, 0);
+  const etB = blis.etiqueta([0, 0, 0], 'Blíster', () => info('pvc'), {obj: B[1]}); etB.pos.set(1.6, .25, 0);
+  const etP = blis.etiqueta([0, 0, 0], 'Prospecto', () => info('pros'), {obj: pros}); etP.pos.set(-1.6, .2, 0);
+  const ex = () => { const e = +K.$('#exp').value; estuche.position.set(0, .8, -e * 1.4); B[0].position.set(0, .9 + e * 1.2, e * .9); B[1].position.set(0, .9 + e * 2.1, e * 1.7); pros.position.set(0, .9 + e * .35, e * 2.6); B.forEach((b, i) => b.rotation.x = e * (.35 + i * .1)); pros.rotation.x = e * .2; };
+  K.$('#exp').oninput = ex; ex(); info('estuche');
+}
+const PIEZA = {
+  estuche: ['Estuche', 'Lleva impresos el lote y el consumo preferente. En la conciliación se cuentan los estuches entregados, usados y destruidos: si no cuadra, el lote no se libera.'],
+  pvc: ['Blíster de PVC y PVDC', 'La cavidad que protege cada cápsula de la humedad. Su lote de proveedor queda unido al lote de producto en el registro electrónico.'],
+  alu: ['Lámina de aluminio', 'Cierra el blíster por debajo y se sella en caliente. La temperatura de sellado es un control en proceso.'],
+  cap: ['Cápsula vegetal', 'Cápsula de HPMC, apta para veganos, con la mezcla de bisglicinato de magnesio y vitamina B6. Su peso medio se controla cada 30 minutos.'],
+  pros: ['Prospecto', 'Modo de empleo, dosis diaria, advertencias obligatorias y composición. Se revisa con cada cambio de fórmula o de declaración.']
+};
+function info(k){ K.$('#info2').innerHTML = `<div class="card"><h4>${PIEZA[k][0]}</h4><p class="mut small" style="margin-top:8px">${PIEZA[k][1]}</p></div>`; }
+K.tabs(K.$('#modo'), m => { K.$('#v-planta').style.display = m === 'planta' ? '' : 'none'; K.$('#v-blis').style.display = m === 'blis' ? 'block' : 'none'; if (m === 'blis') montarBlis(); });
+</script>
+</body></html>

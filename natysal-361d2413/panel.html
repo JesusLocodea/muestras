@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Producción, calidad y ventas · Power BI · Natysal</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pbi.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1560px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Power BI · fábrica, calidad y ventas</span>
+    <h2>Del lote a la venta, en tres páginas de Power BI.</h2>
+    <p class="lead">Producción y stock, calidad y liberación, y ventas por canal. Cambia de página en la barra de la izquierda y pasa el ratón por los gráficos para ver cada dato, como en Power BI.</p>
+  </div>
+  <div id="informe" data-captura></div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Es Power BI, con vuestra marca</h4><p class="mut" style="margin-top:8px">Vuestro logo, vuestros colores y vuestras páginas. Se abre en el ordenador, en el móvil y en Teams, y cada persona ve solo lo que le toca.</p></div>
+    <div class="card sand"><h4>Sale de vuestros datos</h4><p class="mut" style="margin-top:8px">Del registro de lote de la app de fabricación, del programa de facturación y de la tienda online. Se actualiza solo cada mañana.</p></div>
+    <div class="card sand"><h4>Lo hecho, a la venta antes</h4><p class="mut" style="margin-top:8px">Se ve qué lote está terminado y qué le falta para liberarse. Si una referencia se va a agotar en la tienda, se sabe antes de que pase.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('panel');
+/* ---------- Datos de demostración ---------- */
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const Mk = v => Math.abs(v) >= 1e6 ? K.num(v / 1e6, 2) + ' M€' : K.num(v / 1e3, 0) + ' mil €', pc = v => K.num(v, 0) + ' %';
+const GRIS = '#c3cbc5', ROJO = '#b8432f', AVI = '#c08a1e', VERDE = EMPRESA.marca.primario, OSC = EMPRESA.marca.oscuro;
+/* Producción */
+const SEM = ['S40','S41','S42','S43','S44','S45','S46','S47','S48','S49','S50','S51','S52'];
+const VEN = [3.1, 3.4, 3.9, 4.4, 4.9, 5.3, 5.8, 6.6, 6.2, 6.5, 6.9, 7.2, 6.4], FAB = [4.2, 4.4, 4.6, 4.8, 5.0, 5.2, 5.4, 5.6, 5.6, 5.8, 5.6, 5.8, 5.8];
+const SALAS = [['Pesada', 84], ['Mezcla', 81], ['Compresión 1', 80], ['Encapsulado 1', 79], ['Cosmética', 77], ['Líquidos', 72], ['Envasado', 70], ['Encapsulado 2', 61]];
+const NOMBRE = {'MAG-5F': 'Magnesio Complex 5F', 'MAG-BIS': 'Magnesio Bisglicinato', 'PSP-250': 'ProtecSapin 250 ml', 'PSP-C1000': 'ProtecSapin C 1000', 'LEV-60': 'Levacol', 'MUJ-30': 'Multivitaminas Mujer', 'ASH-60': 'Ashwagandha', 'COL-SI': 'Colágeno con silicio', 'HAR-CAP': 'Harpasul cápsulas', 'HAR-GEL': 'Harpasul gel', 'SER-C10': 'Sérum vitamina C', 'RET-30': 'RetinDual', 'RMQ-30': 'Rosa mosqueta'};
+const COB = Object.entries(STOCK).map(([r, [u, , vm]]) => ({n: NOMBRE[r], v: Math.round(u / vm * 30)})).sort((a, b) => a.v - b.v);
+/* Calidad */
+const LIB = [6.8, 6.6, 6.2, 6.0, 6.1, 5.9, 5.8, 6.3, 7.1, 8.4, 9.4, 9.1];
+const CAUSAS = [['Falta una firma o un dato', 44], ['Etiquetado', 21], ['Pesada fuera de rango', 18], ['Despeje de línea', 15], ['Equipo o calibración', 15], ['Humedad o temperatura', 13], ['Materia prima', 12], ['Dato mal copiado', 10]];
+const ESPERA = [['ProtecSapin 250 ml', 6, 'Revisión', 'aviso'], ['ProtecSapin C 1000', 8, 'Desviación', 'mal'], ['Colágeno con silicio', 11, 'Retenido', 'mal'], ['Magnesio Bisglicinato', 8, 'Laboratorio', 'aviso'], ['Levacol', 3, 'Firma', 'ok']];
+/* Ventas: 4,12 M€ hasta noviembre */
+const S = [1.08, 1.0, .95, .9, .92, .88, .8, .62, .98, 1.12, 1.22, 1.05], KV = 4.12e6 / S.slice(0, 11).reduce((a, b) => a + b, 0);
+const V26 = S.map((v, i) => v * KV), V25 = S.map((v, i) => v * KV / (1.078 + Math.sin(i * 1.7) * .02));
+const CAN = [{n: 'Farmacia', y: 5, x: 52, r: 1.24e6}, {n: 'Otras marcas', y: 9, x: 27, r: 1.11e6}, {n: 'Tienda online', y: 16, x: 58, r: .62e6}, {n: 'Parafarmacia', y: 3, x: 48, r: .49e6}, {n: 'Herbolario', y: -5, x: 51, r: .37e6}, {n: 'Gran almacén', y: 7, x: 43, r: .29e6}];
+const GAMAS = [['Magnesio y minerales', .70, 12], ['Própolis y defensas', .54, 6], ['Vitamina C y sérums', .45, 18], ['Vitaminas', .41, 4], ['Harpasul', .41, 5], ['Colágeno', .37, 9], ['Cremas faciales', .37, 7], ['Rosa mosqueta', .33, -2], ['Descanso y estrés', .29, 15], ['Metabolismo', .25, -3]];
+const MARCAS = [['Herbolarios Sol (demo)', 312e3, 31], ['GymFit (demo)', 248e3, 22], ['Parafarma Online (demo)', 196e3, 29], ['Cosmética Brisa (demo)', 152e3, 24], ['Dietética Norte (demo)', 118e3, 28], ['Distribuidor Lisboa (demo)', 84e3, 30]];
+
+K.pbi.informe('#informe', {
+  sub: 'Año 2026 · hasta el 30 de noviembre · Natysal · datos de demostración',
+  botones: ['T1', 'T2', 'T3', 'T4'], boton: 3,
+  filtros: [{t: 'Año', v: '2026', medio: 1}, {t: 'Mes', v: 'Todos', medio: 1}, {t: 'Línea', v: 'Todas'}, {t: 'Canal', v: 'Todos'}],
+  paginas: [
+    {id: 'produccion', t: 'Producción y stock',
+      kpis: [
+        {l: 'Lotes fabricados', v: '27', d: '+3 frente a octubre'},
+        {l: 'Rendimiento de las salas', v: '74 %', d: 'objetivo 75 %', tono: 'aviso'},
+        {l: 'Unidades fabricadas', v: '412 mil', d: 'en noviembre · +9 %'},
+        {l: 'ProtecSapin 250 ml', v: '4 días', d: 'de stock en la tienda', tono: 'mal'},
+        {l: 'Bajo un mes de stock', v: String(COB.filter(c => c.v < 30).length), d: 'referencias de 13', tono: 'aviso'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'columnas', t: 'ProtecSapin se vende más rápido de lo que se fabrica', s: 'Miles de envases por semana · columnas, lo fabricado; la línea, lo vendido · desde la S51, previsión', cats: SEM,
+            series: [{n: 'Fabricado', v: FAB, c: GRIS}], linea: {n: 'Vendido', v: VEN, c: ROJO}, prev: 11, fmt: v => K.num(v, 1), fmtEje: v => K.num(v, 0) + ' mil', etiquetas: false},
+          {span: 5, tipo: 'barras', t: 'Encapsulado 2 frena: rinde el 61 %', s: 'Lo que fabrica cada sala frente a lo que podría · objetivo 75 %', items: SALAS.map(([n, v]) => ({n, v, c: v < 65 ? ROJO : v < 75 ? AVI : VERDE, cv: v < 65 ? ROJO : null})), fmt: pc, max: 100, alto: 22}]},
+        {v: [
+          {span: 4, tipo: 'barras', t: 'Cinco referencias, bajo un mes de stock', s: 'Días de venta que cubre el stock liberado · objetivo 30', items: COB.slice(0, 8).map(d => ({...d, c: d.v < 10 ? ROJO : d.v < 30 ? AVI : GRIS, cv: d.v < 10 ? ROJO : null})), fmt: v => v + ' días', alto: 20},
+          {span: 4, tipo: 'matriz', t: 'Hoy en planta: una sala, parada', s: 'Encapsulado 2, parada por un cambio de formato', alto: 25, cols: [
+            {t: 'Sala', k: 'n'}, {t: 'Producto', k: 'p'}, {t: 'Estado', k: 'e', tipo: 'estado'}],
+            filas: [{n: 'Pesada', p: 'Magnesio 5F', e: 'En marcha', eTono: 'ok'}, {n: 'Encapsulado 2', p: 'ProtecSapin C', e: 'Parada', eTono: 'mal'}, {n: 'Líquidos', p: 'ProtecSapin', e: 'En marcha', eTono: 'ok'}, {n: 'Compresión 1', p: 'Magnesio 5F', e: 'Espera', eTono: 'aviso'}, {n: 'Cosmética', p: 'Sérum C', e: 'En marcha', eTono: 'ok'}, {n: 'Envasado', p: 'Levacol', e: 'En marcha', eTono: 'ok'}]},
+          {span: 4, tipo: 'lista', t: 'Lo que hay que decidir', s: 'Para la reunión de producción del lunes', items: [
+            {t: 'Liberar hoy ProtecSapin 250 ml', s: '9.600 envases esperan la revisión del registro', tono: 'mal'},
+            {t: 'Un turno más en Líquidos hasta enero', s: 'La campaña vende 7.200 envases a la semana', tono: 'aviso'},
+            {t: 'Encapsulado 2: cambios de formato', s: 'Rinde el 61 %; el objetivo es el 75 %', tono: 'aviso'},
+            {t: 'Ashwagandha: stock hasta febrero', s: 'No hace falta fabricar este trimestre', tono: 'ok'}]}]}]},
+
+    {id: 'calidad', t: 'Calidad y liberación',
+      kpis: [
+        {l: 'Días hasta liberar', v: '9,4', d: 'en noviembre · objetivo 6', tono: 'mal'},
+        {l: 'Lotes esperando firma', v: String(ESPERA.length), d: '64.200 envases sin vender', tono: 'aviso'},
+        {l: 'Lotes a la primera', v: '71 %', d: 'objetivo 85 %', tono: 'aviso'},
+        {l: 'Desviaciones en 2026', v: '148', d: '−12 % frente a 2025', tono: 'ok'},
+        {l: 'Desviaciones abiertas', v: '2', d: 'DV-26-040 y DV-26-041'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'linea', t: 'En campaña, un lote tarda 9 días en poder venderse', s: 'Días de media desde que termina la fabricación hasta que se libera · diciembre, previsión', cats: MESES,
+            series: [{n: 'Días hasta liberar', v: LIB, prev: 11, area: 1}], lineas: [{v: 6, t: 'Objetivo · 6 días'}], fmt: v => K.num(v, 1) + ' días', fmtEje: v => K.num(v, 0), min: 0, max: 11, leyenda: false, etiquetas: [6, 10]},
+          {span: 5, tipo: 'progreso', t: 'La revisión del registro se lleva 3,6 días', s: 'En qué se van los días de un lote de noviembre', l: 'De terminar a poder venderse', v: '9,4 días', pct: '', pctT: '',
+            segs: [{n: 'Fabricar y esperar', v: 3.1, c: GRIS}, {n: 'Laboratorio', v: 2.2, c: VERDE}, {n: 'Revisar el registro', v: 3.6, c: ROJO}, {n: 'Firmar', v: .5, c: OSC}],
+            objetivo: {v: 6, t: 'Objetivo · 6 días'}, fmt: v => K.num(v, 1)}]},
+        {v: [
+          {span: 4, tipo: 'barras', t: 'Una de cada tres: falta una firma', s: 'Desviaciones de 2026 por causa', items: CAUSAS.map(([n, v], i) => ({n, v, c: i ? GRIS : ROJO, cv: i ? null : ROJO})), fmt: v => String(v), alto: 20},
+          {span: 4, tipo: 'matriz', t: 'Cinco lotes hechos, sin poder venderse', s: 'Días desde que se terminaron y qué les falta', alto: 27, cols: [
+            {t: 'Lote', k: 'n'}, {t: 'Días', k: 'd', tipo: 'num', al: 'right'}, {t: 'Falta', k: 'f', tipo: 'estado'}],
+            filas: ESPERA.map(([n, d, f, t]) => ({n, d, f, fTono: t}))},
+          {span: 4, tipo: 'medidor', t: 'Siete de cada diez lotes, a la primera', s: 'Lotes de 2026 sin ninguna desviación · objetivo 85 %', v: 71, min: 0, max: 100, objetivo: 85, fmt: v => K.num(v, 0) + ' %', bajo: 'a la primera',
+            componentes: [{n: 'Complementos', v: 74, delta: '+3 pts', tono: 'ok'}, {n: 'Dermocosmética', v: 64, delta: '−4 pts', tono: 'mal'}]}]}]},
+
+    {id: 'ventas', t: 'Ventas y canales',
+      kpis: [
+        {l: 'Ventas hasta noviembre', v: Mk(4.12e6), d: '+7,8 % frente a 2025', tono: 'ok'},
+        {l: 'Margen bruto', v: '49,6 %', d: '−0,6 pts frente a 2025', tono: 'aviso'},
+        {l: 'Tienda online', v: '+16 %', d: '15 % de las ventas', tono: 'ok'},
+        {l: 'Otras marcas', v: '27 %', d: 'de las ventas'},
+        {l: 'Pedidos web, noviembre', v: '1.840', d: '+21 % frente a 2025', tono: 'ok'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'linea', t: 'La campaña de invierno tira: noviembre, el mejor mes', s: 'Ventas de cada mes · la línea de puntos es 2025 · diciembre, previsión', cats: MESES,
+            series: [{n: '2026', v: V26, prev: 11, area: 1}, {n: '2025', v: V25, estilo: 'puntos'}], fmt: Mk, fmtEje: v => K.num(v / 1e3, 0) + ' mil', min: 0, max: 5.2e5, etiquetas: [10]},
+          {span: 5, tipo: 'dispersion', t: 'La tienda online crece y deja margen', s: 'Crecimiento frente a margen, por canal · el tamaño son las ventas',
+            items: CAN.map(c => ({n: c.n, x: c.y, y: c.x, r: c.r, c: c.n === 'Otras marcas' ? ROJO : c.n === 'Tienda online' ? VERDE : null})), ejeX: 'Crecimiento vs 2025', ejeY: 'Margen', fx: v => K.num(v, 0) + ' %', fy: v => K.num(v, 0) + ' %', fr: v => 'Ventas ' + Mk(v), cortes: [6, 45], nombres: ['', '', '', 'Otras marcas']}]},
+        {v: [
+          {span: 4, tipo: 'barras', t: 'Vitamina C y descanso crecen más', s: 'Ventas por gama · a la derecha, frente a 2025', items: GAMAS.map(([n, v, g]) => ({n, v: v * 1e6, nota: (g > 0 ? '+' : '−') + Math.abs(g) + ' %', c: g >= 15 ? VERDE : g < 0 ? ROJO : GRIS})), notas: 1, fmt: Mk, alto: 18},
+          {span: 4, tipo: 'anillo', t: 'Un 27 % viene de otras marcas', s: 'De dónde vienen las ventas, por canal', items: CAN.map((c, i) => ({n: c.n, v: c.r, c: [VERDE, ROJO, '#5c8f72', '#a8c59a', GRIS, OSC][i]})), centro: {t: 'ventas', v: Mk(4.12e6)}, fmt: Mk},
+          {span: 4, tipo: 'matriz', t: 'Dos marcas dejan poco margen', s: 'Lo que fabricáis para otras marcas · margen por cliente', alto: 27, cols: [
+            {t: 'Cliente', k: 'n'}, {t: 'Ventas', k: 'v', tipo: 'num', al: 'right', fmt: Mk}, {t: 'Margen', k: 'm', tipo: 'calor', rango: [24, 30], fmt: v => K.num(v, 0) + ' %'}],
+            filas: MARCAS.map(([n, v, m]) => ({n, v, m}))}]}]}
+  ]
+});
+</script>
+</body></html>

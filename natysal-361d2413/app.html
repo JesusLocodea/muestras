@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natysal Producción · app · Natysal</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-app.js"></script>
+<style>
+.p4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.p4 button{border:0;font:inherit;text-align:left;color:inherit;background:#fff;border-radius:22px;padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 0 0 1px rgba(27,24,22,.05)}
+.p4 button.on{box-shadow:0 0 0 2px var(--m)}
+.p4 .k{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f3efe9;font-weight:600;font-size:15px;flex:none;color:#4a4541}
+.p4 .k.ok{background:var(--m);color:#fff}.p4 .k.mal{background:#b8432f;color:#fff}
+.p4 b{display:block;font-weight:500;font-size:16px}.p4 small{display:block;font-size:13px;color:#7a736c;margin-top:1px}
+.mp{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:5px 10px;border-radius:14px;cursor:pointer}
+.mp.on{background:color-mix(in oklab,var(--m) 11%,#fff)}
+.mp .k{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;background:#f3efe9;color:#4a4541}
+.mp .k.ok{background:var(--m);color:#fff}.mp .k.mal{background:#b8432f;color:#fff}.mp .k.med{background:#fbeccb;color:#8a5a00}
+.mp b{font-weight:500;font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp small{display:block;font-size:12.5px;color:#7a736c}
+.lec{font-size:60px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin:14px 0 0}
+.lec small{font-size:22px;opacity:.6;margin-left:8px;letter-spacing:0}
+.tol{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.12);margin:18px 0 30px}
+.tol b{position:absolute;top:0;bottom:0;border-radius:99px;background:rgba(140,230,170,.45)}
+.tol i{position:absolute;top:-6px;width:5px;height:24px;border-radius:3px;background:#fff;transform:translateX(-50%)}
+.tol i.mal{background:#ff8a73}
+.tol span{position:absolute;top:20px;font-size:11.5px;color:rgba(255,255,255,.6);transform:translateX(-50%);white-space:nowrap}
+.nmsg{border-radius:20px;padding:14px 18px;font-size:14.5px;display:flex;gap:12px;align-items:flex-start;margin-top:14px;line-height:1.45}
+.nmsg svg{flex:none;margin-top:1px}
+.nmsg.mal{background:#fbefec}.nmsg.mal b,.nmsg.mal svg{color:#b8432f}.nmsg.ok{background:#e6f2ea}.nmsg.ok b,.nmsg.ok svg{color:#2e7d4f}.nmsg.av{background:#fcf1d8}.nmsg.av b,.nmsg.av svg{color:#8a5a00}
+.nmsg b{font-weight:500}.nmsg span{color:#5f5a54}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dos .ca-btn.xl{height:74px;border-radius:26px;font-size:18px}
+.quien{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.quien button{border:0;font:inherit;background:#fff;border-radius:20px;padding:12px 14px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:10px;text-align:left;box-shadow:0 0 0 1px rgba(27,24,22,.08);min-height:64px}
+.quien button small{display:block;color:#7a736c;font-size:12px}
+.fr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid #f3eee8}
+.fr:last-child{border-bottom:0}
+.fr .k{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f3efe9;color:#a39b92}
+.fr .k.ok{background:var(--m);color:#fff}.fr .k svg{width:16px;height:16px}
+.fr b{font-weight:500;font-size:15px;display:block}.fr small{display:block;font-size:12.5px;color:#7a736c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.ens .ca-card{padding:18px 20px}
+.ens .v{font-size:30px;letter-spacing:-.04em;margin:8px 0 10px}
+.rng{height:8px;border-radius:99px;background:#f0ebe5;position:relative}
+.rng b{position:absolute;top:0;bottom:0;background:#cfe6d7;border-radius:99px}.rng i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#1b1816}
+.firma{height:150px;border-radius:18px;background:#f6f2ed;touch-action:none;width:100%;display:block}
+.ex{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #f3eee8;font-size:15px}
+.ex:last-child{border-bottom:0}.ex i{width:10px;height:10px;border-radius:50%}.ex span:last-child{color:#7a736c;font-size:13.5px;text-align:right}
+.pr{display:flex;gap:4px}.pr i{width:22px;height:6px;border-radius:3px;background:#ece6df}.pr i.ok{background:var(--m)}
+.lts td{padding:11px 12px}
+.fo .ca-item{padding:8px 0}
+.fo h3{margin-bottom:6px}
+.mat{width:100%;border-collapse:collapse;font-size:14px}
+.mat th{font-weight:500;font-size:12.5px;color:#7a736c;text-align:center;padding:0 8px 8px;border-bottom:1px solid #ece6df}.mat th:first-child{text-align:left}
+.mat td{padding:6px 8px;border-bottom:1px solid #f3eee8;text-align:center}.mat td:first-child{text-align:left}
+.mat tr:last-child td{border-bottom:0}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="row sp" style="align-items:flex-end;margin-bottom:28px;gap:24px">
+    <div class="sec-h left" style="margin:0">
+      <span class="chip">Power Apps · vuestro programa de producción</span>
+      <h2>Cada lote, de la pesada a la liberación.</h2>
+      <p class="lead">El lote en curso, los lotes y las desviaciones son vuestros, hechos a medida: cada lote con su pesada, sus firmas y sus controles, listo para liberar el mismo día. Mantenimiento y formación son apps de nuestro catálogo, con vuestra marca. Se abre en la tablet desde el navegador o desde Teams, sin instalar nada.</p>
+    </div>
+    <button class="btn s sm noprint" id="reset">Dejar como al principio</button>
+  </div>
+  <div id="app" data-captura></div>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card sand"><h4>Lote en curso · a medida</h4><p class="mut" style="margin-top:8px">La báscula pasa el peso sola, otra persona lo verifica con su tarjeta y la app no deja seguir si un contenedor está en cuarentena o un peso se sale de tolerancia. Calidad revisa solo las excepciones.</p></div>
+    <div class="card sand"><h4>Mantenimiento · del catálogo</h4><p class="mut" style="margin-top:8px">Quien ve una avería la avisa con una foto. Las calibraciones de básculas y equipos avisan antes de caducar, y cada máquina guarda su historial para la auditoría.</p></div>
+    <div class="card sand"><h4>Formación · del catálogo</h4><p class="mut" style="margin-top:8px">Los cursos obligatorios de cada persona y cuándo caducan. Si a alguien se le caduca la formación de pesada, la app no le deja verificar pesadas hasta que la renueve.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('app');
+/* ---------- Datos de demostración: orden de fabricación de Magnesio Complex 5 Fuentes (fórmula orientativa) ---------- */
+const OF = {of: 'OF-26-0418', lote: 'L26-1219', prod: 'Magnesio Complex 5 Fuentes', uds: 18400, sala: 'Compresión 1', hora: '10:30'};
+const MATS = [
+  {cod: 'MP-0101', n: 'Bisglicinato de magnesio', teo: 8.6, tol: .5, bal: 'BAL-03', cont: [['MP-26-0871', 'Aprobado']], lect: [1.0011]},
+  {cod: 'MP-0102', n: 'Citrato de magnesio', teo: 5.4, tol: .5, bal: 'BAL-03', cont: [['MP-26-0855', 'Cuarentena'], ['MP-26-0829', 'Aprobado']], lect: [.9991]},
+  {cod: 'MP-0105', n: 'Malato de magnesio', teo: 1.9, tol: .5, bal: 'BAL-03', cont: [['MP-26-0812', 'Aprobado']], lect: [1.0021]},
+  {cod: 'MP-0230', n: 'L-leucina', teo: 2.25, tol: 1, bal: 'BAL-03', cont: [['MP-26-0703', 'Aprobado']], lect: [.9969]},
+  {cod: 'MP-0120', n: 'Ácido L-ascórbico (vitamina C)', teo: 1.42, tol: .5, bal: 'BAL-03', cont: [['MP-26-0802', 'Aprobado']], lect: [1.0134, 1.0014]},
+  {cod: 'MP-0310', n: 'Piridoxal 5-fosfato (vitamina B6)', teo: .048, tol: 1, bal: 'BAL-01', cont: [['MP-26-0790', 'Aprobado']], lect: [1.0035]},
+  {cod: 'EX-0010', n: 'Celulosa microcristalina', teo: 4.53, tol: 1, bal: 'BAL-03', cont: [['EX-26-0312', 'Aprobado']], lect: [.9958]},
+  {cod: 'EX-0021', n: 'Estearato de magnesio vegetal', teo: .252, tol: 1, bal: 'BAL-01', cont: [['EX-26-0298', 'Aprobado']], lect: [1.0028]}
+];
+const VERIF = [['Sergio Blanco', 'Producción'], ['Lucía Navarro', 'Jefa de turno'], ['Elena Prieto', 'Ha pesado']];
+const FIRMAS = [
+  {k: 'despeje', t: 'Despeje de línea', q: 'Elena Prieto', v: 'Sergio Blanco'},
+  {k: 'pesada', t: 'Pesada de materias primas'},
+  {k: 'entrega', t: 'Entrega a mezcla', q: 'Elena Prieto', s: 'Etiquetas de los contenedores pesados impresas'},
+  {k: 'mezcla', t: 'Tamizado y mezcla', q: 'Sergio Blanco', s: 'Mezclador en V · 20 minutos a 12 rpm'},
+  {k: 'homog', t: 'Control de homogeneidad', q: 'Ana Gil · laboratorio', s: 'Muestra de la mezcla al laboratorio'},
+  {k: 'ctl', t: 'Controles en proceso'},
+  {k: 'concil', t: 'Conciliación de material', q: 'Elena Prieto', s: 'Etiquetas y estuches entregados, usados y devueltos'},
+  {k: 'revision', t: 'Revisión del registro', q: 'Raquel Soto · calidad', s: 'Revisión por excepción: solo lo que se ha salido'}
+];
+const CT = [{peso: 1302, dureza: 126, desint: 13}, {peso: 1309, dureza: 131, desint: 14}, {peso: 1297, dureza: 124, desint: 12}, {peso: 1305, dureza: 129, desint: 13}];
+const ESPC = {peso: [1235, 1365, 'mg', 'Peso medio'], dureza: [100, 160, 'N', 'Dureza'], desint: [0, 30, 'min', 'Disgregación'], hum: [0, 5, '%', 'Humedad de la mezcla']};
+const INIT = {lin: MATS.map(() => ({c: null, bloq: null, intento: 0, val: null, hora: null, verif: null, horaV: null})), sel: 0, nov: null,
+  f: {despeje: ['08:04', '08:06']}, ctl: [], lib: null, reloj: 8 * 60 + 12,
+  dv: [
+    {id: 'DV-26-041', f: '2026-12-08', lote: 'L26-1208', t: 'Humedad o temperatura', d: 'Humedad del colágeno en polvo del 6,8 %, por encima del 5 %. Lote retenido; se revisa el deshumidificador de la sala de polvo.', resp: 'Raquel Soto', estado: 'Abierta'},
+    {id: 'DV-26-040', f: '2026-12-07', lote: 'L26-1211', t: 'Despeje de línea', d: 'En Encapsulado 2 la etiqueta de estado «Limpio» no llevaba fecha. Se comprueba el registro de limpieza de la sala.', resp: 'Lucía Navarro', estado: 'En curso'},
+    {id: 'DV-26-038', f: '2026-12-01', lote: 'L26-1187', t: 'Pesada fuera de tolerancia', d: 'Primera lectura de la celulosa por encima de tolerancia. Se retiró material, se repitió la lectura y quedó dentro.', resp: 'Lucía Navarro', estado: 'Cerrada'}],
+  av: [
+    {id: 'AV-233', maq: 'Encapsulado 2', t: 'Cambio de formato largo', prio: 'Alta', estado: 'En curso', quien: 'Jorge Peña', cuando: 'hoy, 7:40'},
+    {id: 'AV-232', maq: 'Báscula BAL-02', t: 'Calibración: caduca el viernes', prio: 'Media', estado: 'Nueva', quien: 'Sin asignar', cuando: 'hoy, 6:00'},
+    {id: 'AV-231', maq: 'Blisteadora', t: 'Falla la fotocélula del estuche', prio: 'Media', estado: 'Nueva', quien: 'Sin asignar', cuando: 'ayer, 18:10'},
+    {id: 'AV-228', maq: 'Deshumidificador', t: 'Revisión del filtro', prio: 'Baja', estado: 'Hecha', quien: 'Jorge Peña', cuando: 'martes'}],
+  apunt: false};
+const st = K.store('produccion', INIT), CAP = /[?&]captura=1/.test(location.search);
+let D = CAP ? structuredClone(INIT) : st.get();
+if (CAP) { [0, 1, 2, 3].forEach(j => Object.assign(D.lin[j], {c: MATS[j].cont[MATS[j].cont.length - 1][0], val: MATS[j].teo * MATS[j].lect[0], hora: ['08:15', '08:24', '08:31', '08:37'][j], verif: 'Sergio Blanco', horaV: ['08:16', '08:26', '08:32', '08:39'][j], intento: 1}));
+  Object.assign(D.lin[4], {c: 'MP-26-0802', val: MATS[4].teo * MATS[4].lect[0], hora: '08:44', intento: 1}); D.sel = 4; D.reloj = 8 * 60 + 44; }
+const guardar = () => { if (!CAP) st.set(D); }, ico = K.capp.ico;
+const hora = () => { D.reloj += 3 + Math.round(Math.random() * 3); return String(Math.floor(D.reloj / 60)).padStart(2, '0') + ':' + String(D.reloj % 60).padStart(2, '0'); };
+const fmtP = (m, v) => m.bal === 'BAL-01' ? K.num(v * 1000, 2) + ' g' : K.num(v, 3) + ' kg';
+const lim = m => [m.teo * (1 - m.tol / 100), m.teo * (1 + m.tol / 100)];
+const dentro = (m, v) => v >= lim(m)[0] && v <= lim(m)[1];
+const hechas = () => D.lin.filter(l => l.verif).length;
+const pesadaOk = () => hechas() === MATS.length;
+const firmado = k => k === 'pesada' ? pesadaOk() : k === 'ctl' ? D.ctl.length >= CT.length : !!D.f[k];
+const nFirmas = () => FIRMAS.filter(f => firmado(f.k)).length;
+const listo = () => FIRMAS.every(f => firmado(f.k));
+const tg = e => `<span class="ca-tag ${({Abierta: 'mal', 'En curso': 'av', Cerrada: 'ok', Nueva: 'mal', Hecha: 'ok', Alta: 'mal', Media: 'av', Baja: '', 'Al día': 'ok', Caduca: 'av', Falta: 'mal', Liberado: 'ok', 'Listo para firmar': 'ok', Cuarentena: 'av', Retenido: 'mal', Desviación: 'mal', Revisión: 'av', 'En curso ': 'm'})[e] || ''}">${e}</span>`;
+const msg = (cls, b, s, i = 'aviso') => `<div class="nmsg ${cls}">${ico(i, 22)}<div><b>${b}</b> <span>${s}</span></div></div>`;
+
+let app, paso = 'pesada';
+const V = {};
+
+/* ---------- Lote en curso: pesada, firmas, controles y liberación ---------- */
+V.lote = (m, a) => {
+  if (a.arg && ['pesada', 'firmas', 'controles', 'liberar'].includes(a.arg)) { paso = a.arg; a.arg = null; }
+  const P = [
+    ['pesada', 'Pesada', pesadaOk() ? '8 de 8 verificadas' : hechas() + ' de 8 verificadas', pesadaOk() ? 'ok' : D.lin.some((l, j) => l.val != null && !dentro(MATS[j], l.val)) ? 'mal' : ''],
+    ['firmas', 'Firmas', nFirmas() + ' de ' + FIRMAS.length + ' del registro', listo() ? 'ok' : ''],
+    ['controles', 'Controles', D.ctl.length + ' de ' + CT.length + ' en proceso', D.ctl.length >= CT.length ? 'ok' : ''],
+    ['liberar', 'Liberar', D.lib ? 'liberado a las ' + D.lib : listo() ? 'listo para firmar' : 'cuando todo esté', D.lib ? 'ok' : '']];
+  const estado = D.lib ? '<span class="ca-tag ok">Liberado</span>' : listo() ? '<span class="ca-tag ok">Listo para liberar</span>' : '<span class="ca-tag m">En fabricación</span>';
+  m.innerHTML = `<div class="ca-head" style="margin-bottom:16px"><div><h1 class="ca-h1">Lote ${OF.lote}.</h1><p class="ca-sub">${OF.prod} · ${K.num(OF.uds)} comprimidos · ${OF.of} · ${OF.sala} a las ${OF.hora}</p></div><div class="row" style="gap:10px">${estado}${D.lib ? '' : '<button class="ca-btn bl sm" id="demo">Completar el lote (demo)</button>'}</div></div>
+  <div class="p4">${P.map(([id, t, s, c], i) => `<button data-p="${id}" class="${id === paso ? 'on' : ''}"><span class="k ${c}">${c === 'ok' ? ico('check', 18) : c === 'mal' ? '!' : i + 1}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('')}</div>
+  <div id="paso"></div>`;
+  K.$$('[data-p]', m).forEach(b => b.onclick = () => { paso = b.dataset.p; app.ir('lote'); });
+  const dm = K.$('#demo', m); if (dm) dm.onclick = () => { completar(); paso = 'liberar'; K.toast('Pesada, firmas y controles completados (demostración)'); app.ir('lote'); };
+  ({pesada, firmas, controles, liberar})[paso](K.$('#paso', m));
+};
+function completar(){
+  D.lin.forEach((l, j) => { if (!l.verif) { const x = MATS[j]; l.c = x.cont[x.cont.length - 1][0]; l.bloq = null; l.val = x.teo * x.lect[x.lect.length - 1]; l.hora = hora(); l.verif = 'Sergio Blanco'; l.horaV = hora(); if (!l.intento) l.intento = 1; } });
+  ['entrega', 'mezcla', 'homog'].forEach(k => { if (!D.f[k]) D.f[k] = [hora()]; });
+  while (D.ctl.length < CT.length) D.ctl.push({...CT[D.ctl.length], h: ['10:58', '11:28', '11:58', '12:28'][D.ctl.length]});
+  D.reloj = Math.max(D.reloj, 12 * 60 + 31); ['concil', 'revision'].forEach(k => { if (!D.f[k]) D.f[k] = [hora()]; }); guardar();
+}
+
+function pesada(z){
+  const i = D.sel, mt = MATS[i], L = D.lin[i], [lo, hi] = lim(mt), c = L.c, k = (l, j) => l.verif ? ['ok', ico('check', 15)] : l.val != null && !dentro(MATS[j], l.val) ? ['mal', '!'] : l.c ? ['med', j + 1] : ['', j + 1];
+  z.innerHTML = `<div class="ca-grid" style="grid-template-columns:400px minmax(0,1fr)">
+    <div class="ca-card" style="padding:18px 14px 12px"><h3 style="padding:0 10px;margin-bottom:6px">Materias primas. <small>${hechas()} de 8</small></h3>
+      ${MATS.map((x, j) => { const [cl, t] = k(D.lin[j], j), l = D.lin[j]; return `<div class="mp ${j === i ? 'on' : ''}" data-j="${j}"><span class="k ${cl}">${t}</span><div style="min-width:0"><b>${x.n}</b><small>${l.verif ? fmtP(x, l.val) + ' · ' + l.c + ' · verificada' : fmtP(x, x.teo) + ' · báscula ' + x.bal}</small></div></div>`; }).join('')}</div>
+    <div id="bas"></div></div>`;
+  K.$$('[data-j]', z).forEach(b => b.onclick = () => { D.sel = +b.dataset.j; D.nov = null; guardar(); app.ir('lote'); });
+  const B = K.$('#bas', z);
+  if (pesadaOk()) {
+    B.innerHTML = `<div class="ca-hero"><div class="ey">Pesada terminada</div><h2>8 de 8, verificadas.</h2><div class="mt"><span>Despeje firmado a las ${D.f.despeje[0]}</span><span>${D.lin.filter(l => l.intento > 1).length} lectura repetida</span><span>Ningún contenedor en cuarentena</span></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:18px 0 20px">Todo está dentro de tolerancia y con dos firmas. Al entregar se imprimen las etiquetas y ${OF.sala} lo tiene en su lista.</p>
+      ${D.f.entrega ? `<button class="ca-btn bl xl" id="afir" style="height:74px;font-size:18px">Entregado a las ${D.f.entrega[0]} · ver las firmas ${ico('flecha', 18)}</button>` : `<button class="ca-btn ac xl" id="ent" style="height:74px;font-size:18px">${ico('check', 22)} Entregar a mezcla</button>`}</div>`;
+    const e = K.$('#ent', B); if (e) e.onclick = () => { D.f.entrega = [hora()]; guardar(); K.toast('Entregado a mezcla. ' + OF.sala + ' lo ve en su lista'); paso = 'firmas'; app.ir('lote'); };
+    const f = K.$('#afir', B); if (f) f.onclick = () => { paso = 'firmas'; app.ir('lote'); };
+    return;
+  }
+  const v = L.val, pc = x => Math.max(3, Math.min(97, (x - mt.teo * (1 - mt.tol * 2.6 / 100)) / (mt.teo * mt.tol * 5.2 / 100) * 100)), fuera = v != null && !dentro(mt, v);
+  const ud = mt.bal === 'BAL-01' ? 'g' : 'kg', num = x => fmtP(mt, x).replace(/ (kg|g)$/, '');
+  B.innerHTML = `<div class="ca-hero" style="padding:24px 28px 22px"><div class="ey">Báscula ${mt.bal} · ${v == null ? (c ? 'tara hecha, esperando' : 'esperando el contenedor') : 'lectura estable'}</div>
+      <div class="row sp" style="align-items:flex-end;margin-top:10px"><h2 style="font-size:30px;margin:0">${mt.n}.</h2><span style="color:rgba(255,255,255,.55);font-size:14px">${mt.cod}</span></div>
+      <div class="lec" id="lec" style="${fuera ? 'color:#ffb4a3' : ''}">${v == null ? num(0) : num(v)}<small>${ud}</small></div>
+      <div class="tol"><b style="left:${pc(lo)}%;right:${100 - pc(hi)}%"></b><i id="ag" class="${fuera ? 'mal' : ''}" style="left:${v == null ? 3 : pc(v)}%"></i><span style="left:${pc(lo)}%">−${K.num(mt.tol, 1)} %</span><span style="left:${pc(mt.teo)}%">teórico</span><span style="left:${pc(hi)}%">+${K.num(mt.tol, 1)} %</span></div>
+      <div class="mt"><span>Pesa Elena Prieto</span><span>Teórico ${fmtP(mt, mt.teo)}</span><span>Admitido ${fmtP(mt, lo)} a ${fmtP(mt, hi)}</span><span>${c ? 'Contenedor ' + c : 'Sin contenedor'}</span></div></div>
+    <div id="acc"></div>`;
+  const A = K.$('#acc', B);
+  if (!c) {
+    A.innerHTML = `${L.bloq ? msg('mal', `Contenedor ${L.bloq} bloqueado: está en cuarentena.`, `El laboratorio aún no lo ha aprobado. Usa el ${mt.cont[mt.cont.length - 1][0]}, que es el aprobado.`) : msg('av', 'Escanea la etiqueta del contenedor.', 'La app comprueba que está aprobado por calidad y apunta su lote sola.', 'buscar')}
+      <div class="dos"><button class="ca-btn ac xl" id="scan">${ico('buscar', 22)} Escanear ${L.bloq ? 'otro contenedor' : 'el contenedor'}</button><button class="ca-btn bl xl" id="dv">${ico('foto', 22)} Abrir desviación</button></div>`;
+    K.$('#scan', A).onclick = () => { const cand = mt.cont.length > 1 && !L.bloq ? mt.cont[0] : mt.cont[mt.cont.length - 1];
+      if (cand[1] !== 'Aprobado') { L.bloq = cand[0]; K.toast('Bloqueado: el contenedor ' + cand[0] + ' está en cuarentena'); } else { L.c = cand[0]; L.bloq = null; K.toast('Contenedor ' + cand[0] + ' aprobado por calidad'); } guardar(); app.ir('lote'); };
+  } else if (v == null) {
+    A.innerHTML = `${msg('ok', `Contenedor ${c} aprobado.`, 'Echa el material y lee la báscula: el peso pasa solo al registro, con la hora.', 'check')}
+      <div class="dos"><button class="ca-btn ac xl" id="leer">${ico('check', 22)} Leer la báscula</button><button class="ca-btn bl xl" id="dv">${ico('foto', 22)} Abrir desviación</button></div>`;
+    K.$('#leer', A).onclick = () => { const obj = mt.teo * mt.lect[Math.min(L.intento, mt.lect.length - 1)], t0 = performance.now(), el = K.$('#lec', B); K.$('#leer', A).disabled = true;
+      (function an(t){ const f = Math.min(1, (t - t0) / 900), x = obj * (1 - Math.pow(1 - f, 3)) + (f < 1 ? (Math.random() - .5) * obj * .004 : 0); el.firstChild.textContent = num(x); K.$('#ag', B).style.left = pc(x) + '%'; if (f < 1) requestAnimationFrame(an); else { L.val = obj; L.hora = hora(); L.intento++; guardar(); app.ir('lote'); } })(t0); };
+  } else if (fuera) {
+    const dif = v - mt.teo;
+    A.innerHTML = `${msg('mal', `Fuera de tolerancia: ${dif > 0 ? 'sobran' : 'faltan'} ${fmtP(mt, dif > 0 ? v - hi : lo - v)}.`, 'La app no deja verificar este peso. Retira material y vuelve a leer, o abre una desviación.')}
+      <div class="dos"><button class="ca-btn ac xl" id="rep">He retirado material: volver a leer</button><button class="ca-btn bl xl" id="dv">${ico('foto', 22)} Abrir desviación</button></div>`;
+    K.$('#rep', A).onclick = () => { L.val = null; guardar(); app.ir('lote'); };
+  } else if (!L.verif) {
+    A.innerHTML = `${msg('ok', 'Peso dentro de tolerancia.', `Registrado a las ${L.hora}${L.intento > 1 ? '; la primera lectura se salió y queda anotada para calidad' : ''}. Ahora otra persona acerca su tarjeta.`, 'check')}
+      <div class="quien">${VERIF.map(([n, r], j) => `<button data-v="${j}"><span class="ca-av" style="width:38px;height:38px;font-size:12px">${K.ini(n)}</span><span><b style="font-weight:500">${n}</b><small>${r}</small></span></button>`).join('')}</div>${D.nov ? msg('mal', 'Elena no puede verificar su propia pesada.', 'La norma pide que lo compruebe otra persona: la app no deja firmar.') : ''}`;
+    K.$$('[data-v]', A).forEach(b => b.onclick = () => { const [n] = VERIF[+b.dataset.v]; if (n === 'Elena Prieto') { D.nov = 1; app.ir('lote'); return; }
+      D.nov = null; L.verif = n; L.horaV = hora(); const sg = D.lin.findIndex(l => !l.verif); if (sg >= 0) D.sel = sg; guardar(); K.toast(sg < 0 ? 'Pesada completa: 8 de 8 verificadas' : 'Verificado por ' + n); app.ir('lote'); });
+  } else {
+    A.innerHTML = msg('ok', 'Pesada y verificada.', `Pesa Elena Prieto a las ${L.hora} · verifica ${L.verif} a las ${L.horaV} · contenedor ${L.c}.`, 'check');
+  }
+  const dv = K.$('#dv', A); if (dv) dv.onclick = () => { D.dv.unshift({id: 'DV-26-0' + (42 + D.dv.length - 3), f: '2026-12-10', lote: OF.lote, t: fuera ? 'Pesada fuera de tolerancia' : 'Materia prima', d: fuera ? `${mt.n}: lectura de ${fmtP(mt, v)} con ${fmtP(mt, mt.teo)} teóricos en ${mt.bal}.` : `${mt.n}: incidencia con el contenedor, con foto.`, resp: 'Lucía Navarro', estado: 'Abierta'}); guardar(); K.toast('Desviación abierta con foto. Aviso a calidad por Teams'); };
+}
+
+function firmas(z){
+  const prev = i => FIRMAS.slice(0, i).every(f => firmado(f.k));
+  const det = f => f.k === 'despeje' ? `Elena Prieto a las ${D.f.despeje[0]} · verifica Sergio Blanco a las ${D.f.despeje[1]}` : f.k === 'pesada' ? `${hechas()} de 8 pesadas, cada una con la firma de quien pesa y de quien verifica` : f.k === 'ctl' ? `${D.ctl.length} de ${CT.length} controles de peso, dureza y disgregación` : D.f[f.k] ? `${f.q} a las ${D.f[f.k][0]} · ${f.s}` : `${f.q} · ${f.s}`;
+  z.innerHTML = `<div class="ca-grid" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+    <div class="ca-card" style="padding:18px 24px 10px"><h3 style="margin-bottom:4px">Firmas del registro. <small>${nFirmas()} de ${FIRMAS.length}</small></h3>
+      ${FIRMAS.map((f, i) => { const ok = firmado(f.k), puede = !ok && prev(i) && !['pesada', 'ctl'].includes(f.k); return `<div class="fr"><span class="k ${ok ? 'ok' : ''}">${ok ? ico('check') : ico('reloj')}</span><div style="min-width:0"><b>${f.t}</b><small>${det(f)}</small></div>${ok ? '<span class="ca-tag ok">Firmado</span>' : puede ? `<button class="ca-btn sm" data-f="${f.k}">Firmar</button>` : f.k === 'pesada' ? '<button class="ca-btn bl sm" data-ir="pesada">Ir a la pesada</button>' : f.k === 'ctl' && prev(i) ? '<button class="ca-btn bl sm" data-ir="controles">Ir a controles</button>' : '<span class="ca-tag">Pendiente</span>'}</div>`; }).join('')}</div>
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Firma electrónica</div><h2>Nadie va a buscar a nadie.</h2>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:14px 0 20px">Cada paso se firma en la tablet con la tarjeta de la persona. Queda con su nombre y la hora y no se puede borrar.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto">${[[nFirmas() + ' de ' + FIRMAS.length, 'firmas del registro'], ['2', 'personas en cada pesada'], ['0', 'datos copiados'], [listo() ? 'Hoy' : '—', 'listo para liberar']].map(([x, y]) => `<div style="background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px"><div style="font-size:26px;letter-spacing:-.04em">${x}</div><div style="font-size:12.5px;color:rgba(255,255,255,.6)">${y}</div></div>`).join('')}</div>
+      ${listo() ? `<button class="ca-btn ac" id="alib" style="margin-top:16px;justify-content:center">Ir a liberar ${ico('flecha', 18)}</button>` : ''}</div></div>`;
+  K.$$('[data-f]', z).forEach(b => b.onclick = () => { const f = FIRMAS.find(x => x.k === b.dataset.f); D.f[f.k] = [hora()]; if (f.k === 'mezcla' || f.k === 'homog') D.reloj = Math.max(D.reloj, f.k === 'homog' ? 10 * 60 + 41 : 9 * 60 + 52); guardar(); K.toast(f.t + ': firmado por ' + f.q.split(' · ')[0]); app.ir('lote'); });
+  K.$$('[data-ir]', z).forEach(b => b.onclick = () => { paso = b.dataset.ir; app.ir('lote'); });
+  const al = K.$('#alib', z); if (al) al.onclick = () => { paso = 'liberar'; app.ir('lote'); };
+}
+
+function rango(k, v){ const [a, b, u, n] = ESPC[k];
+  if (v == null) return `<div class="ca-card"><div class="small mut">${n}</div><div class="v" style="color:#a39b92">—</div><div class="small mut">Pendiente</div></div>`;
+  const ok = v >= a && v <= b, lo = a - (b - a) * .4, hi = b + (b - a) * .4, X = x => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100)), d = k === 'hum' ? 1 : 0;
+  return `<div class="ca-card"><div class="small mut">${n}</div><div class="v" style="color:${ok ? 'inherit' : '#b8432f'}">${K.num(v, d)} <small style="font-size:14px;color:#7a736c">${u}</small></div><div class="rng"><b style="left:${X(a)}%;right:${100 - X(b)}%"></b><i style="left:${X(v)}%"></i></div><div class="small mut" style="margin-top:8px">Admitido ${K.num(a, d)} a ${K.num(b, d)}</div></div>`; }
+function controles(z){
+  const u = D.ctl[D.ctl.length - 1] || {}, puede = !!D.f.homog && D.ctl.length < CT.length;
+  z.innerHTML = `<div class="ens">${rango('peso', u.peso)}${rango('dureza', u.dureza)}${rango('desint', u.desint)}${rango('hum', D.f.homog ? 2.9 : null)}</div>
+  <div class="ca-grid" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+    <div class="ca-card"><h3>Controles cada 30 minutos. <small>${OF.sala}</small></h3>${D.ctl.length ? `<table class="ca-tbl"><thead><tr><th>Hora</th><th class="n">Peso medio</th><th class="n">Dureza</th><th class="n">Disgregación</th><th>Quién</th></tr></thead><tbody>${D.ctl.map(c => `<tr><td>${c.h}</td><td class="n">${K.num(c.peso)} mg</td><td class="n">${c.dureza} N</td><td class="n">${c.desint} min</td><td>Sergio Blanco</td></tr>`).join('')}</tbody></table>` : `<p class="mut" style="margin:0">Todavía no hay controles. Empiezan cuando arranca la compresión, a las ${OF.hora}.</p>`}</div>
+    <div class="ca-hero"><div class="ey">${D.f.homog ? 'Comprimiendo' : 'Esperando la mezcla'}</div><h2>${OF.sala}.</h2><div class="mt"><span>1.150 comprimidos por minuto</span><span>Peso teórico 1.300 mg</span></div>
+      ${puede ? `<button class="ca-btn ac xl" id="reg" style="height:74px;font-size:18px;margin-top:22px">${ico('mas', 22)} Registrar control</button>` : D.ctl.length >= CT.length ? msg('ok', 'Controles completos.', 'Todos dentro de lo admitido.', 'check').replace('class="nmsg ok"', 'class="nmsg ok" style="margin-top:22px"') : `<p style="color:rgba(255,255,255,.75);font-size:15px;margin:18px 0 0">Antes faltan la pesada, la mezcla y el control de homogeneidad. La app no deja registrar controles de un lote que no ha empezado.</p>`}</div></div>`;
+  const r = K.$('#reg', z); if (r) r.onclick = () => { D.ctl.push({...CT[D.ctl.length], h: ['10:58', '11:28', '11:58', '12:28'][D.ctl.length]}); guardar(); K.toast('Control registrado: dentro de lo admitido'); app.ir('lote'); };
+}
+
+function liberar(z){
+  const rep = D.lin.filter(l => l.intento > 1).length, dvl = D.dv.filter(x => x.lote === OF.lote && x.estado !== 'Cerrada').length;
+  const ex = [[firmado('despeje') ? 'ok' : 'mal', 'Despeje de línea', 'firmado y verificado'], [pesadaOk() ? 'ok' : 'mal', 'Pesadas', pesadaOk() ? '8 de 8 dentro y verificadas' : 'faltan ' + (8 - hechas())], ['ok', 'Contenedor en cuarentena', 'MP-26-0855 bloqueado: no se usó'], [rep ? 'av' : 'ok', 'Lecturas repetidas', rep ? rep + ' · vitamina C, se retiró material' : 'ninguna'], [D.ctl.length >= CT.length ? 'ok' : 'mal', 'Controles en proceso', D.ctl.length + ' de ' + CT.length + ' dentro'], [nFirmas() === FIRMAS.length ? 'ok' : 'mal', 'Firmas del registro', nFirmas() + ' de ' + FIRMAS.length], [dvl ? 'mal' : 'ok', 'Desviaciones del lote', dvl ? dvl + ' abierta' : 'ninguna']];
+  const col = {ok: '#2e7d4f', av: '#c08a1e', mal: '#b8432f'};
+  z.innerHTML = `<div class="ca-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="ca-card"><h3>Lo que ve calidad. <small>solo lo que se ha salido de lo normal</small></h3>${ex.map(([c, a, b]) => `<div class="ex"><i style="background:${col[c]}"></i><span>${a}</span><span>${b}</span></div>`).join('')}</div>
+    ${D.lib ? `<div class="ca-hero"><div class="ey">Lote liberado</div><h2>A la venta hoy.</h2><div class="mt"><span>Carmen Vidal · directora técnica</span><span>${D.lib}</span></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:18px 0 0">El stock sube en la tienda online, almacén lo ve en Teams y la marca que lo encargó recibe su certificado. Del final de la fabricación a la venta, el mismo día.</p></div>`
+    : `<div class="ca-card"><h3>Firma de liberación. <small>Carmen Vidal · directora técnica</small></h3><p class="small mut" style="margin:-6px 0 12px">Firma con el dedo. Se guarda con su nombre, la fecha y la hora.</p><canvas class="firma" id="firma"></canvas>
+      ${listo() ? '' : msg('av', 'Todavía no se puede liberar.', 'Faltan pasos del registro: la app lo deja cuando todo esté firmado y dentro.')}
+      <div class="row" style="margin-top:14px;gap:10px"><button class="ca-btn ac" id="lib" ${listo() ? '' : 'disabled'}>${ico('check', 18)} Liberar lote</button><button class="ca-btn bl" id="ret">Retener y abrir desviación</button></div></div>`}</div>`;
+  if (D.lib) return;
+  const cv = K.$('#firma', z), x = cv.getContext('2d'); cv.width = cv.clientWidth; cv.height = 150; x.lineWidth = 2.4; x.lineCap = 'round'; let d = false, fir = false;
+  cv.onpointerdown = e => { d = true; x.beginPath(); x.moveTo(e.offsetX, e.offsetY); }; cv.onpointermove = e => { if (d) { x.lineTo(e.offsetX, e.offsetY); x.stroke(); fir = true; } }; cv.onpointerup = () => d = false;
+  K.$('#lib', z).onclick = () => { if (!fir) { K.toast('Falta la firma'); return; } D.lib = hora(); guardar(); K.toast('Lote ' + OF.lote + ' liberado. La tienda online y almacén ya lo ven'); app.ir('lote'); };
+  K.$('#ret', z).onclick = () => { D.dv.unshift({id: 'DV-26-0' + (42 + D.dv.length - 3), f: '2026-12-10', lote: OF.lote, t: 'Revisión del registro', d: 'Lote retenido desde la liberación, pendiente de análisis.', resp: 'Raquel Soto', estado: 'Abierta'}); guardar(); K.toast('Lote retenido. Desviación abierta y calidad avisada'); };
+};
+
+/* ---------- Lotes: qué le falta a cada uno para poder venderse ---------- */
+V.lotes = m => {
+  const curso = D.lib ? ['Liberado hoy', 'Liberado'] : listo() ? ['Firma de la directora técnica', 'Listo para firmar'] : ['Pesada: ' + hechas() + ' de 8', 'En curso '];
+  const L = [[OF.lote, 'Magnesio Complex 5F', 'Cabina de pesadas 1', curso[0], 'hoy', curso[1], 1, D.lib ? 4 : listo() ? 3 : 1],
+    ['L26-1209', 'Levacol', 'Encapsulado 1', 'Firma de la directora técnica', '3', 'Listo para firmar', 0, 3],
+    ['L26-1216', 'ProtecSapin 250 ml', 'Líquidos', 'Revisión del registro', '6', 'Revisión', 0, 3],
+    ['L26-1211', 'ProtecSapin C 1000', 'Encapsulado 2', 'Cerrar la DV-26-040', '8', 'Desviación', 0, 2],
+    ['L26-1203', 'Magnesio Bisglicinato', 'Encapsulado 1', 'Resultado del laboratorio', '8', 'Cuarentena', 0, 2],
+    ['L26-1208', 'Colágeno con silicio', 'Polvo', 'Humedad 6,8 %: DV-26-041', '11', 'Retenido', 0, 2]];
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Buenos días, Lucía.</h1><p class="ca-sub">Jueves 10 de diciembre · turno de mañana · lo que le falta a cada lote para poder venderse</p></div><button class="ca-btn" id="act">Lote en curso ${ico('flecha', 16)}</button></div>
+  <div class="ca-kpis">${K.capp.kpi('fabrica', 'En fabricación', '1', 'el L26-1219, en pesada')}${K.capp.kpi('reloj', 'Hechos, sin poder venderse', '5', '64.200 envases esperando', 'mal')}${K.capp.kpi('check', 'Listos para firmar', '1', 'Levacol, desde hace 3 días')}${K.capp.kpi('grafico', 'Días hasta liberar', '9,4', 'media de noviembre · objetivo 6')}</div>
+  <div class="ca-card" style="padding:14px 16px 6px"><table class="ca-tbl lts"><thead><tr><th>Lote</th><th>Sala</th><th>Pasos</th><th>Le falta</th><th class="n">Días</th><th>Estado</th></tr></thead><tbody>
+    ${L.map(([l, p, s, f, d, e, cl, n]) => `<tr class="${cl ? 'cl' : ''}" ${cl ? 'data-l' : ''}><td><b style="font-weight:500">${l}</b> <span class="mut">· ${p}</span></td><td>${s}</td><td><span class="pr">${[0, 1, 2, 3].map(i => `<i class="${i < n ? 'ok' : ''}"></i>`).join('')}</span></td><td>${f}</td><td class="n">${d}</td><td>${tg(e)}</td></tr>`).join('')}</tbody></table></div>`;
+  K.$$('[data-l]', m).forEach(x => x.onclick = () => app.ir('lote'));
+  K.$('#act', m).onclick = () => app.ir('lote');
+};
+
+/* ---------- Desviaciones ---------- */
+V.desv = m => {
+  const ab = D.dv.filter(n => n.estado !== 'Cerrada').length;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Desviaciones.</h1><p class="ca-sub">Cada una con su lote, su causa y quien la cierra</p></div><button class="ca-btn" id="nueva">${ico('foto', 18)} Nueva con foto</button></div>
+  <div class="ca-kpis">${K.capp.kpi('aviso', 'Abiertas', ab, 'con responsable', ab ? 'mal' : '')}${K.capp.kpi('grafico', 'En 2026', '148', '−12 % frente a 2025')}${K.capp.kpi('doc', 'Causa más frecuente', '44', 'falta una firma o un dato')}${K.capp.kpi('reloj', 'Tiempo de cierre', '4,2 <small>días</small>', 'media de noviembre')}</div>
+  <div class="ca-grid">${D.dv.map(n => `<div class="ca-card" style="padding:18px 22px"><div class="row sp"><div class="row" style="gap:10px"><b style="font-weight:500;font-size:17px">${n.id}</b><span class="ca-tag">${K.esc(n.t)}</span>${tg(n.estado)}</div><span class="small mut">${K.fecha(n.f, {day: 'numeric', month: 'long'})} · lote ${n.lote}</span></div><p style="margin:10px 0 0;font-size:15px" class="mut">${K.esc(n.d)}</p><div class="row sp" style="margin-top:12px"><span class="row small mut" style="gap:10px"><span class="ca-av" style="width:32px;height:32px;font-size:11px">${K.ini(n.resp)}</span>${K.esc(n.resp)}</span>${n.estado !== 'Cerrada' ? `<button class="ca-btn bl sm" data-cerrar="${n.id}">Cerrar con acción correctiva</button>` : ''}</div></div>`).join('')}</div>`;
+  K.$$('[data-cerrar]', m).forEach(b => b.onclick = () => { const n = D.dv.find(x => x.id === b.dataset.cerrar); n.estado = 'Cerrada'; guardar(); K.toast(n.id + ' cerrada. Queda en el registro del lote'); app.ir('desv'); });
+  K.$('#nueva', m).onclick = () => { D.dv.unshift({id: 'DV-26-0' + (42 + D.dv.length - 3), f: '2026-12-10', lote: OF.lote, t: 'Etiquetado y acondicionamiento', d: 'Abierta desde la tablet de la cabina, con foto.', resp: 'Lucía Navarro', estado: 'Abierta'}); guardar(); K.toast('Desviación abierta. Aviso al canal de Calidad en Teams'); app.ir('desv'); };
+};
+
+/* ---------- Mantenimiento y calibraciones (catálogo) ---------- */
+V.mant = m => {
+  const ab = D.av.filter(a => a.estado !== 'Hecha');
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Mantenimiento.</h1><p class="ca-sub">Avisos de avería, calibraciones y el historial de cada equipo</p></div><button class="ca-btn" id="nuevo">${ico('foto', 18)} Avisar de una avería</button></div>
+  <div class="ca-kpis">${K.capp.kpi('aviso', 'Avisos abiertos', ab.length, ab.filter(a => a.prio === 'Alta').length + ' de prioridad alta', ab.some(a => a.prio === 'Alta') ? 'mal' : '')}${K.capp.kpi('escudo', 'Calibraciones al día', '11 <small>de 12</small>', 'la BAL-02 caduca el viernes')}${K.capp.kpi('reloj', 'Tiempo de respuesta', '18 <small>min</small>', 'media de este mes')}${K.capp.kpi('fabrica', 'Horas de paro', '9,5 <small>h</small>', 'en diciembre')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.55fr 1fr">
+    <div class="ca-card"><h3>Avisos. <small>de más a menos urgente</small></h3><table class="ca-tbl"><thead><tr><th>Equipo</th><th>Qué pasa</th><th>Prioridad</th><th>Estado</th></tr></thead><tbody>${D.av.map(a => `<tr><td><b style="font-weight:500">${a.maq}</b><div class="small mut">${a.id} · ${a.cuando}</div></td><td>${a.t}</td><td>${tg(a.prio)}</td><td>${a.estado === 'Nueva' ? `<button class="ca-btn sm ac" data-coger="${a.id}">Me lo quedo</button>` : tg(a.estado)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="ca-hero"><div class="ey">Ahora en curso</div><h2>Encapsulado 2.</h2><div class="mt"><span>AV-233</span><span>Jorge Peña</span><span>desde las 7:40</span></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:18px 0">Tercer cambio de formato largo este mes. El historial apunta al juego de discos de las cápsulas del 0.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">${[['3', 'cambios largos este mes'], ['61 %', 'rendimiento de la sala'], ['2 h 40', 'de paro hoy']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px"><div style="font-size:26px;letter-spacing:-.04em">${a}</div><div style="font-size:12px;color:rgba(255,255,255,.6)">${b}</div></div>`).join('')}</div>
+      <div class="row" style="gap:10px"><button class="ca-btn ac" id="cerrar">${ico('check', 18)} Cerrar aviso</button><button class="ca-btn bl">${ico('doc', 18)} Historial</button></div></div>
+  </div>`;
+  K.$$('[data-coger]', m).forEach(b => b.onclick = () => { const a = D.av.find(x => x.id === b.dataset.coger); a.estado = 'En curso'; a.quien = 'Lucía Navarro'; guardar(); K.toast(a.id + ' asignado'); app.ir('mant'); });
+  K.$('#nuevo', m).onclick = () => { D.av.unshift({id: 'AV-' + (234 + D.av.length - 4), maq: 'Cabina de pesadas 1', t: 'La extracción de polvo hace ruido (con foto)', prio: 'Media', estado: 'Nueva', quien: 'Sin asignar', cuando: 'ahora'}); guardar(); K.toast('Aviso enviado a mantenimiento con la foto'); app.ir('mant'); };
+  K.$('#cerrar', m).onclick = () => { const a = D.av.find(x => x.id === 'AV-233'); a.estado = 'Hecha'; guardar(); K.toast('AV-233 cerrado. Encapsulado 2 en marcha'); app.ir('mant'); };
+};
+
+/* ---------- Formación (catálogo) ---------- */
+V.formacion = m => {
+  const C = ['Buenas prácticas', 'Pesada y verificación', 'Higiene y vestuario', 'Limpieza de salas', 'Carretilla'];
+  const P = [['Elena Prieto', 'Producción', ['Al día', 'Al día', 'Al día', 'Al día', '—']], ['Sergio Blanco', 'Producción', ['Al día', 'Caduca', 'Al día', 'Al día', 'Al día']], ['Ana Gil', 'Laboratorio', ['Al día', 'Al día', 'Caduca', '—', '—']], ['Daniel Ortiz', 'Producción · nuevo', ['Falta', 'Falta', 'Falta', 'Falta', '—']]];
+  m.innerHTML = `<div class="ca-head" style="margin-bottom:14px"><div><h1 class="ca-h1">Formación.</h1><p class="ca-sub">Los cursos obligatorios de tu turno y cuándo caducan</p></div><div class="ca-seg"><button class="on">Mi turno</button><button>Mis cursos</button><button>Calendario</button></div></div>
+  <div class="ca-grid" style="grid-template-columns:1.2fr 1fr">
+    <div class="ca-card fo"><h3>Necesita tu atención. <small>3 cosas</small></h3><div class="ca-items">
+      ${K.capp.item({cls: 'mal', ico: 'aviso', t: 'Sergio Blanco · pesada y verificación', s: 'Caduca el día 15: sin ella, la app no le deja verificar pesadas', go: 'Apuntar'})}
+      ${K.capp.item({cls: 'av', ico: 'reloj', t: 'Ana Gil · higiene y vestuario', s: 'Caduca el día 22: hay plaza en el curso del martes 15', go: 'Apuntar'})}
+      ${K.capp.item({ico: 'personas', t: 'Daniel Ortiz empieza el lunes', s: 'Cuatro cursos antes de entrar en sala: ya tiene el plan', go: 'Ver plan'})}
+    </div></div>
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Próximo curso</div><h2>Buenas prácticas.</h2><div class="mt"><span>Repaso anual</span><span>Martes 15 · 9:00</span><span>${D.apunt ? 9 : 8} de 12 plazas</span></div>
+      <div style="margin-top:auto;padding-top:22px">${D.apunt ? '<button class="ca-btn bl xl" disabled style="height:74px;font-size:18px">Apuntada · te llega a Outlook</button>' : `<button class="ca-btn ac xl" id="ap" style="height:74px;font-size:18px">${ico('cal', 22)} Apuntarme</button>`}</div></div>
+  </div>
+  <div class="ca-card" style="margin-top:14px;padding:16px 22px 6px"><h3 style="margin-bottom:8px">Quién puede hacer qué. <small>turno de mañana</small></h3><table class="mat"><thead><tr><th>Persona</th>${C.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${P.map(([n, r, v]) => `<tr><td><span class="row" style="gap:10px"><span class="ca-av" style="width:32px;height:32px;font-size:11px">${K.ini(n)}</span><span><b style="font-weight:500">${n}</b> <span class="small mut">· ${r}</span></span></span></td>${v.map(x => `<td>${x === '—' ? '<span class="mut">—</span>' : tg(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const ap = K.$('#ap', m); if (ap) ap.onclick = () => { D.apunt = true; guardar(); K.toast('Apuntada al curso del martes 15. Te llega la cita a Outlook'); app.ir('formacion'); };
+};
+
+app = K.capp.shell('#app', {usuario: {n: 'Lucía Navarro', rol: 'Jefa de turno · planta de Meco'}, inicio: 'lote',
+  modulos: [{id: 'lote', t: 'Lote en curso', ico: 'matraz'}, {id: 'lotes', t: 'Lotes', ico: 'caja', aviso: 5}, {id: 'desv', t: 'Desviaciones', ico: 'aviso', aviso: 2}, {id: 'mant', t: 'Mantenimiento', ico: 'llave', aviso: 2}, {id: 'formacion', t: 'Formación', ico: 'personas'}],
+  pintar(id, m, a){ (V[id] || V.lote)(m, a); }});
+
+K.$('#reset').onclick = () => { D = st.reset(); paso = 'pesada'; app.ir('lote'); K.toast('Datos como al principio'); };
+</script>
+</body></html>

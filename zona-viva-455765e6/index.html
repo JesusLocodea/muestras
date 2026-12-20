@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta de locodea. para Zona Viva</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.hero h1{margin:22px 0 22px}
+.collage{position:relative;aspect-ratio:1.18}
+.collage .win{position:absolute;width:78%}
+.collage .win img{display:block;width:100%}
+.collage .w1{left:0;top:0}.collage .w2{right:0;top:30%;width:58%}.collage .w3{left:8%;bottom:0;width:52%}
+.find{display:flex;flex-direction:column;gap:10px}
+.find .src{font-size:12.5px;color:var(--faint);margin-top:auto}
+.sol{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.sol.inv{grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr)}.sol.inv>.txt{order:2}
+.sol .num{font-size:13.5px;font-weight:500;color:var(--mt)}
+.sol h3{margin:10px 0 14px}
+.hoy{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:18px 0;font-size:15.5px}
+.hoy b{font-weight:500}
+.lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.lista li{display:flex;gap:10px;font-size:15px}.lista li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m);margin-top:9px;flex:none}
+.prev{display:block;text-decoration:none;color:inherit}
+.prev img{display:block;width:100%}
+.prev:hover .win{transform:translateY(-3px)}.prev .win{transition:transform .22s var(--ease)}
+.arq{display:grid;grid-template-columns:1fr auto 1.1fr auto 1fr;gap:14px;align-items:stretch}
+.arq .col{display:flex;flex-direction:column;gap:10px}
+.arq .n{background:#fff;border-radius:var(--rf);box-shadow:var(--sh-card);padding:12px 14px;font-size:14.5px}
+.arq .n small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.arq .mid{background:var(--osc);color:#fff;border-radius:var(--rc);padding:18px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.arq .mid .n{background:rgba(255,255,255,.08);box-shadow:none;color:#fff}.arq .mid .n small{color:var(--on7)}
+.arq .ar{display:grid;place-items:center;color:var(--faint);font-size:22px}
+.fase{display:flex;flex-direction:column;gap:10px}
+.fase .k{width:40px;height:40px;border-radius:50%;background:var(--m);color:var(--mon);display:grid;place-items:center;font-weight:500}
+.glos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.glos div{padding:14px 0;border-bottom:1px solid var(--line)}.glos b{display:block;margin-bottom:2px}
+@media(max-width:900px){.hero,.sol,.sol.inv{grid-template-columns:1fr}.sol.inv>.txt{order:0}.arq{grid-template-columns:1fr}.arq .ar{transform:rotate(90deg)}.glos{grid-template-columns:1fr}.collage{margin-top:16px}}
+@media print{.collage{aspect-ratio:auto;height:330px}.sol,.sol.inv{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:18px 0;gap:22px;break-inside:avoid}.sol.inv>.txt{order:2}.sol h3{font-size:14pt}.hero{gap:24px}.band.pb{break-before:page}}
+.tiras{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:-34px 0 64px}.tiras.t3{grid-template-columns:repeat(3,1fr)}.tiras a{display:block;text-decoration:none;color:inherit}.tiras img{width:100%;display:block;border-radius:12px;box-shadow:0 0 0 1px rgba(30,24,18,.08),0 14px 30px -18px rgba(30,24,18,.35)}.tiras span{display:block;font-size:13.5px;color:var(--mut);margin-top:10px}
+@media(max-width:800px){.tiras,.tiras.t3{grid-template-columns:1fr}}
+.para{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 0;font-size:15.5px}.para b{font-weight:500}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.pasos{grid-template-columns:1fr}}
+@media print{.tiras{margin:6px 0 18px;grid-template-columns:1fr 1fr;gap:12px}.tiras.t3{grid-template-columns:repeat(3,1fr)}.tiras span{font-size:9pt;margin-top:4px}.pasos{grid-template-columns:repeat(3,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}.tiras,.sol{break-inside:avoid}}
+</style></head>
+<body>
+<div id="nav"></div>
+
+<!-- Portada -->
+<section class="band" style="padding-top:28px">
+<div class="wrap"><div class="panel grad" style="padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)">
+  <div class="hero">
+    <div>
+      <span class="chip">Propuesta de locodea. para Zona Viva · diciembre de 2026</span>
+      <h1>Vuestros montajes, en digital y a medida.</h1>
+      <p class="lead">Programas y análisis de datos hechos para cómo trabaja Zona Viva, dentro de vuestro Microsoft 365. Os hemos preparado cuatro ejemplos con vuestra marca que funcionan: pulsad y probad.</p>
+      <div class="row" style="margin-top:28px"><a class="btn lg" href="panel.html">Ver el Power BI <span class="ar">→</span></a><a class="btn g lg" href="#propuestas">Las cuatro propuestas</a></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="win w1"><div class="bar"><i></i><i></i><i></i><span>Power BI · Campañas de la semana</span></div><img src="capturas/panel-campanas.png" alt=""></div>
+      <div class="win w2"><div class="bar"><i></i><i></i><i></i><span>Power Apps · Montaje de hoy</span></div><img src="capturas/app-hoy.png" alt=""></div>
+      <div class="win w3"><div class="bar"><i></i><i></i><i></i><span>Claude con vuestros datos</span></div><img src="capturas/conecta.png" alt=""></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- Lo que hemos visto -->
+<section class="band" style="padding-top:24px">
+<div class="wrap">
+  <div class="sec-h"><span class="chip">Antes de proponer, hemos mirado</span><h2>Lo que hemos visto.</h2></div>
+  <div class="grid g3">
+    <div class="card find"><span class="ico">30</span><h4>Treinta delegaciones con almacén.</h4><p class="mut">Montáis en toda España, las islas, Portugal y Andorra, con instalaciones simultáneas en cientos de tiendas.</p><span class="src">zona-viva.com</span></div>
+    <div class="card find"><span class="ico">FT</span><h4>La foto final, vuestro sello.</h4><p class="mut">Verificación final y reporte fotográfico de cada instalación: lo que la marca espera recibir en cuanto termina.</p><span class="src">zona-viva.com</span></div>
+    <div class="card find"><span class="ico">CA</span><h4>Una consejera delegada nueva.</h4><p class="mut">Consejo renovado en mayo de 2026, que pedirá cada mes la misma foto: campañas, margen y delegaciones.</p><span class="src">BORME 22/05/2026</span></div>
+  </div>
+</div>
+</section>
+
+<!-- Propuestas -->
+<section class="band pb" id="propuestas" style="padding-top:24px">
+<div class="wrap">
+  <div class="sec-h"><span class="chip">Cuatro propuestas con vuestra marca</span><h2>Lo que os proponemos.</h2></div>
+
+  <div class="sol">
+    <div class="txt"><span class="num">01 · Power BI</span><h3>Toda la red, sola cada lunes.</h3>
+      <p class="mut">Cómo va cada campaña, qué deja cada marca y qué delegación repite montajes, en un informe con vuestros colores que se actualiza solo.</p>
+      <div class="para"><b>Para</b><span>el consejo, dirección y gestores de cuenta.</span><b>Ganáis</b><span>todos ven las mismas cifras y sabéis a tiempo qué campaña no llega.</span></div>
+      <a class="btn" href="panel.html" style="margin-top:22px">Abrir el Power BI <span class="ar">→</span></a></div>
+    <a class="prev" href="panel.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Power BI · Campañas de la semana</span></div><img src="capturas/panel-campanas.png" alt="Power BI de campañas de Zona Viva"></div></a>
+  </div>
+  <div class="tiras"><a href="panel.html?pagina=rentabilidad"><img src="capturas/panel-rentabilidad.png" alt=""><span>Rentabilidad: qué campaña pierde margen y por qué</span></a><a href="panel.html?pagina=calidad"><img src="capturas/panel-calidad.png" alt=""><span>Calidad de montaje: qué delegación repite y por qué</span></a></div>
+
+  <div class="sol inv">
+    <div class="txt"><span class="num">02 · Power Apps</span><h3>Cada montaje, con su informe.</h3>
+      <p class="mut">Vuestro programa de montajes, a vuestra medida: el montador lleva la tienda del día, el checklist y las fotos, y el informe le llega solo al cliente. Con dos apps más de nuestro catálogo: almacén y personas.</p>
+      <div class="para"><b>Para</b><span>montadores y delegaciones, en el móvil y sin instalar nada.</span><b>Ganáis</b><span>menos vueltas a tienda y el informe en la marca el mismo día.</span></div>
+      <a class="btn" href="app.html" style="margin-top:22px">Probar la app <span class="ar">→</span></a></div>
+    <a class="prev" href="app.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Power Apps · Montaje de hoy</span></div><img src="capturas/app-hoy.png" alt="App de montajes de Zona Viva"></div></a>
+  </div>
+  <div class="tiras t3"><a href="app.html?modulo=informe"><img src="capturas/app-informe.png" alt=""><span>El informe que recibe la marca</span></a><a href="app.html?modulo=almacen"><img src="capturas/app-almacen.png" alt=""><span>Almacén: la furgoneta sale completa</span></a><a href="app.html?modulo=personas"><img src="capturas/app-personas.png" alt=""><span>Personas: fichajes y vacaciones</span></a></div>
+
+  <div class="sol">
+    <div class="txt"><span class="num">03 · Claude y ChatGPT</span><h3>Preguntad a vuestra empresa.</h3>
+      <p class="mut">Conectamos vuestro programa de gestión y la app de montajes a Claude o a ChatGPT, de forma segura. Cada persona pregunta con sus palabras y la IA consulta, resume y prepara el trabajo.</p>
+      <div class="para"><b>Para</b><span>gestores de cuenta, delegaciones y dirección, con sus permisos de siempre.</span><b>Ganáis</b><span>lo que llevaba una mañana (el cierre de una campaña, el estado para una marca) se hace en minutos.</span></div>
+      <a class="btn" href="conecta.html" style="margin-top:22px">Ver cómo funciona <span class="ar">→</span></a></div>
+    <a class="prev" href="conecta.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude con los datos de Zona Viva</span></div><img src="capturas/conecta.png" alt="Claude conectado a los datos de Zona Viva"></div></a>
+  </div>
+
+  <div class="sol inv">
+    <div class="txt"><span class="num">04 · La propuesta loca</span><h3>Del encargo al 3D, en una frase.</h3>
+      <p class="mut">El gestor de cuenta escribe lo que pide la marca y Claude lo convierte en un expositor en 3D, con medidas, piezas y despiece para el taller. Y un corner en 3D que la marca recorre antes de fabricarlo.</p>
+      <div class="para"><b>Para</b><span>gestores de cuenta, diseño y taller.</span><b>Ganáis</b><span>la primera propuesta sale en la misma llamada con la marca.</span></div>
+      <div class="row" style="margin-top:22px"><a class="btn" href="gemelo.html">Diseñar con Claude <span class="ar">→</span></a><a class="btn g" href="modelo3d.html">Ver el corner en 3D</a></div></div>
+    <a class="prev" href="gemelo.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Diseña con Claude</span></div><img src="capturas/gemelo.png" alt="Diseña con Claude"></div></a>
+  </div>
+</div>
+</section>
+
+<!-- Cómo empezamos -->
+<section class="band" style="padding-top:24px">
+<div class="wrap">
+  <div class="sec-h"><span class="chip">Sin cambiar de programa</span><h2>Cómo empezamos.</h2><p class="lead">Todo vive en vuestro Microsoft 365: entráis con el usuario de siempre y los datos son vuestros.</p></div>
+  <div class="pasos">
+    <div class="card fase"><span class="k">1</span><h4>Una hora juntos.</h4><p class="mut">Os enseñamos los ejemplos y elegimos por dónde empezar.</p></div>
+    <div class="card fase"><span class="k">2</span><h4>Lo primero, funcionando.</h4><p class="mut">Con vuestros datos reales y el equipo formado.</p></div>
+    <div class="card fase"><span class="k">3</span><h4>Lo siguiente, cuando queráis.</h4><p class="mut">Cada paso se entrega terminado. Podéis parar en cualquier momento.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- Cierre -->
+<section class="band" style="padding-top:24px">
+<div class="wrap"><div class="panel noche" style="text-align:center">
+  <span class="chip">El siguiente paso</span>
+  <h2 style="margin:20px auto 16px;max-width:16ch">Una hora, sin compromiso.</h2>
+  <p class="lead" style="margin:0 auto">Vamos a Alcalá de Henares, os enseñamos los ejemplos con calma y salís con un plan por escrito, os encaje o no trabajar con nosotros.</p>
+  <div class="row" style="justify-content:center;margin-top:28px"><a class="btn od lg" href="mailto:info@locodea.com?subject=Reuni%C3%B3n%20Zona%20Viva">Reservar la reunión <span class="ar">→</span></a><span style="color:var(--on7);font-size:14px">info@locodea.com · locodea.com</span></div>
+  <p class="small" style="color:var(--on7);margin-top:28px">locodea. es una consultora de Madrid especializada en Power Platform e inteligencia artificial para pymes.</p>
+</div></div>
+</section>
+<div id="foot"></div>
+<script>K.boot('propuesta');</script>
+</body></html>

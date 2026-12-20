@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vuestros datos en Claude o ChatGPT · Natysal</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-conecta.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Claude y ChatGPT · con vuestros datos</span>
+    <h2>Preguntad a vuestra empresa.</h2>
+    <p class="lead">Conectamos vuestro programa de gestión, la app de fabricación y la tienda online a Claude o a ChatGPT, de forma segura. Así cualquiera del equipo consulta un lote, un pedido o las ventas con sus palabras y prepara el trabajo en un minuto.</p>
+  </div>
+  <div id="cx" data-captura></div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('conecta');
+K.conecta('#cx', {
+  usuario: 'Raquel, de calidad',
+  sistemas: [{n: 'Programa de gestión'}, {n: 'App de fabricación'}, {n: 'Tienda online'}],
+  tareas: [
+    {corto: '¿Cómo va el pedido de Herbolarios Sol?', p: 'Herbolarios Sol pregunta por su pedido de magnesio. ¿En qué paso está y cuándo sale?',
+      pasos: [{s: 'Programa de gestión', t: 'Busco el pedido y su lote'}, {s: 'App de fabricación', t: 'Miro qué le falta al lote'}],
+      r: 'El pedido PV-26-3371 (<b>20.000 cápsulas</b> de Magnesio Bisglicinato) va con el lote <span style="white-space:nowrap">L26-1203</span>. Pesada, firmas y controles están completos: <b>solo falta el laboratorio</b>, que da el resultado mañana. Si sale bien, el pedido sale el lunes 14.',
+      tabla: {cols: ['Paso', 'Estado'], filas: [['Pesada, firmas y controles', 'Completos'], ['Laboratorio', 'Resultado mañana'], ['Envío a Herbolarios Sol', 'Previsto el lunes 14']]},
+      accion: {t: 'Prepara la respuesta', pide: '¿Preparo un correo para Herbolarios Sol con el estado y la fecha? No se envía nada hasta que lo revises.', hecho: 'Tienes el borrador en tu Outlook, con la fecha prevista de salida.'}, antes: '20 minutos', ahora: '1 minuto'},
+    {corto: 'Una farmacia reclama el lote L26-1187', p: 'Una farmacia dice que un bote de Magnesio Complex 5 Fuentes del lote L26-1187 trae comprimidos partidos. ¿A quién más le llegó y qué dice su registro?',
+      pasos: [{s: 'Programa de gestión', t: 'Busco los pedidos con ese lote'}, {s: 'App de fabricación', t: 'Miro los controles y las desviaciones'}],
+      r: 'El lote L26-1187 (18.250 comprimidos) salió en <b>4 pedidos</b>. Su dureza media fue de 131 N, dentro de lo admitido (100 a 160 N), y no tuvo ninguna desviación. Es el único aviso: apunta a un golpe en el transporte.',
+      tabla: {cols: ['Pedido', 'Cliente', 'Envases'], filas: [['PV-26-3318', 'Farmacia Plaza Mayor (demo)', '240'], ['PV-26-3322', 'Cadena de parafarmacias Norte (demo)', '1.800'], ['WEB-18342', 'Tienda online', '610'], ['PV-26-3341', 'Distribuidor farmacéutico Levante (demo)', '2.400']]},
+      accion: {t: 'Abre la reclamación', pide: '¿Abro la reclamación en la app de fabricación y preparo la respuesta a la farmacia? No se envía nada hasta que lo revises.', hecho: 'Reclamación RC-26-019 abierta y borrador de respuesta en tu Outlook.'}, antes: 'media mañana', ahora: '2 minutos'},
+    {corto: '¿Qué se va a agotar en la tienda?', p: '¿Qué referencias se van a agotar en la tienda online antes de Navidad?',
+      pasos: [{s: 'Tienda online', t: 'Miro el stock y lo que se vende cada día'}, {s: 'App de fabricación', t: 'Busco lotes a punto de liberarse'}],
+      r: 'Dos referencias se agotan antes de Navidad: <b>ProtecSapin 250 ml</b> (185 envases, 4 días) y <b>Colágeno con silicio</b> (96 envases, 5 días).\nProtecSapin tiene el lote L26-1216 con 9.600 envases terminados que solo esperan la revisión del registro: si se revisa hoy, no se agota. El colágeno está retenido por la humedad (DV-26-041).',
+      accion: {t: 'Avisa a calidad', pide: '¿Aviso a calidad por Teams para que revise hoy el lote L26-1216?', hecho: 'Aviso enviado al canal de Calidad con el lote y los pedidos que esperan.'}, antes: '1 hora', ahora: '1 minuto'},
+    {corto: 'Resumen de noviembre para dirección', p: 'Hazme el resumen de noviembre para dirección: ventas, lotes y lo que hay que decidir.',
+      pasos: [{s: 'Programa de gestión', t: 'Sumo ventas y margen por canal'}, {s: 'App de fabricación', t: 'Cuento lotes y días hasta liberar'}],
+      r: 'Noviembre ha sido el mejor mes del año: las ventas suben un 7,8 % hasta noviembre y la tienda online crece un 16 %. Se fabricaron 27 lotes, pero un lote tarda <b>9,4 días</b> de media en poder venderse, frente a un objetivo de 6.\nHay que decidir una cosa: <b>un turno más en Líquidos</b> hasta enero, porque ProtecSapin se vende más rápido de lo que se fabrica.',
+      accion: {t: 'Haz el documento', pide: '¿Te lo preparo en Word con la plantilla de dirección?', hecho: 'Documento «Dirección · noviembre 2026» guardado en el equipo de Dirección de Teams.'}, antes: '2 días', ahora: '5 minutos'}
+  ]
+});
+</script>
+</body></html>

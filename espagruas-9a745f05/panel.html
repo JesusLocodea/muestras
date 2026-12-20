@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negocio, flota y horas · Power BI · Espagruas</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pbi.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1560px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Power BI · dirección y tráfico</span>
+    <h2>Lo que deja cada grúa.</h2>
+    <p class="lead">Negocio, flota y horas de gruista en tres páginas de Power BI, Madrid y Granada juntas. Cambia de página en la barra de la izquierda y pasa el ratón por los gráficos para ver cada dato, como en Power BI.</p>
+  </div>
+  <div id="informe" data-captura></div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Es Power BI, con vuestra marca</h4><p class="mut" style="margin-top:8px">Vuestro logo, vuestros colores y vuestras páginas. Se abre en el ordenador, en el móvil y en Teams, y cada persona ve solo lo que le toca.</p></div>
+    <div class="card sand"><h4>Sale de vuestros datos</h4><p class="mut" style="margin-top:8px">La facturación de vuestro programa de gestión, la agenda de tráfico, el taller y los partes de la app del gruista. Se actualiza solo cada mañana.</p></div>
+    <div class="card sand"><h4>Separa la hora que se cobra</h4><p class="mut" style="margin-top:8px">Como el gruista marca la llegada, el inicio y el fin en la app, se ve qué parte del día es grúa trabajando, carretera o espera en obra.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('panel');
+/* ---------- Datos de demostración: mes × grúa × cliente ---------- */
+const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const S = [.84,.9,1.0,.97,1.04,1.07,1.03,.72,1.0,1.08,1.05,.82];
+const CL = ['Camiones grúa', 'Hasta 40 t', '50 a 70 t', '100 a 130 t', 'Más de 160 t', 'Transporte especial'];
+const U = [
+  ['CG-27', 'Camión grúa 8 t', 'Madrid', 0, 64, .58, 3], ['CG-44', 'Camión grúa 12 t', 'Madrid', 0, 70, .63, 3.2], ['CG-72', 'Camión grúa 18 t', 'Madrid', 0, 78, .57, 3.5], ['CG-110', 'Camión grúa 25 t', 'Madrid', 0, 88, .66, 3.8], ['MG-03', 'Minigrúa 3 t', 'Madrid', 0, 58, .34, 5],
+  ['IR-30', 'Intervención rápida 30 t', 'Madrid', 1, 90, .71, 3.4], ['AP-40', 'Autopropulsada 40 t', 'Madrid', 1, 100, .67, 4],
+  ['AP-60', 'Autopropulsada 60 t', 'Madrid', 2, 122, .79, 4.6], ['AP-70', 'Autopropulsada 70 t', 'Madrid', 2, 136, .84, 5],
+  ['AP-100', 'Autopropulsada 100 t', 'Madrid', 3, 176, .66, 6], ['AP-120', 'Autopropulsada 120 t', 'Madrid', 3, 198, .49, 6.5],
+  ['AP-160', 'Autopropulsada 160 t', 'Madrid', 4, 246, .52, 7], ['AP-220', 'Autopropulsada 220 t', 'Madrid', 4, 312, .41, 8], ['AP-250', 'Autopropulsada 250 t', 'Madrid', 4, 340, .31, 9],
+  ['CT-01', 'Cabeza tractora con grúa', 'Madrid', 5, 96, .42, 6],
+  ['CG-G1', 'Camión grúa 12 t (Gr)', 'Granada', 0, 68, .6, 3.2], ['CG-G2', 'Camión grúa 25 t (Gr)', 'Granada', 0, 86, .56, 3.8],
+  ['GR-40', 'Autopropulsada 40 t (Gr)', 'Granada', 1, 98, .66, 4], ['GR-50', 'Autopropulsada 50 t (Gr)', 'Granada', 2, 116, .7, 4.5], ['GR-70', 'Autopropulsada 70 t (Gr)', 'Granada', 2, 132, .72, 5],
+  ['GR-130', 'Autopropulsada 130 t (Gr)', 'Granada', 3, 205, .5, 6.5], ['GR-200', 'Autopropulsada 200 t (Gr)', 'Granada', 4, 290, .38, 8], ['CT-G1', 'Cabeza tractora (Gr)', 'Granada', 5, 94, .4, 6]
+];
+const CLX = [[.17, 1.0, 54, 1, [2, 1, 2.2, 1, .4, .3]], [.1, .9, 21, 12, [2.4, 2.4, .8, .3, .1, .2]], [.15, 1.4, 27, 19, [.6, .8, 2, 2.2, 1, .8]], [.09, .8, 17, 6, [2.4, 1, .6, .3, .2, 2.4]],
+  [.11, 2.2, 33, 15, [.4, .4, .8, 2, 3, 1]], [.05, .7, 44, -4, [.8, 2.2, .8, .2, .1, .2]], [.08, 2.6, 48, -7, [1, .6, 2, 1, .5, 1.6]], [.07, 1.8, 24, 9, [.5, .6, 1, 2, 2.6, .4]],
+  [.3, 1.1, 29, -2, [2, 1, 2.2, 1, .4, .3]], [.22, 1.6, 15, 12, [2.4, 1, .6, .3, .2, 2.4]], [.26, 2.8, 21, 26, [.4, .4, .8, 2, 3, 1]], [.22, 1.2, 25, 8, [.6, .8, 2, 2.2, 1, .8]]];
+let seed = 14; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const FACT = [];
+MESES.forEach((_, m) => U.forEach(([u, un, del, cl, tar, oc, hps]) => {
+  const cs = CLIENTES.map((c, i) => [i, c]).filter(([, c]) => c.del === del), w = cs.map(([i]) => CLX[i][0] * CLX[i][4][cl]), tw = w.reduce((a, b) => a + b, 0), nz = .9 + rnd() * .2;
+  const ocm = u === 'AP-120' && m === 10 ? .22 : oc;
+  cs.forEach(([ci, c], k) => { const sh = w[k] / tw, [, dsp, esp, gr] = CLX[ci], hd = 189 * sh, hf = hd * ocm * S[m] * nz * (.94 + rnd() * .12), serv = hf / hps;
+    const desp = serv * dsp, despC = desp * .5, e = serv * esp * (.8 + .4 * m / 11) / 60, ing = hf * tar + despC * tar * .8, cost = (hf + desp + e) * tar * (del === 'Madrid' ? .57 : .535);
+    FACT.push({m, u, del, cl, ci, sec: c.sector, hd, hf, serv, desp, despC, esp: e, ing, ing25: ing / (1 + (gr + (rnd() - .5) * 6) / 100), cost, tar}); });
+}));
+const SUBC = [16, 22, 47, 11, 4, 3];                                     // servicios pasados a otra empresa hasta noviembre, por tamaño
+const sum = (rs, k) => rs.reduce((a, r) => a + r[k], 0);
+const by = (rs, key) => { const o = {}; rs.forEach(r => { const g = o[r[key]] || (o[r[key]] = {hd: 0, hf: 0, serv: 0, desp: 0, despC: 0, esp: 0, ing: 0, ing25: 0, cost: 0}); for (const k in g) g[k] += r[k]; }); return o; };
+const N = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'), P1 = v => K.num(v, 1) + ' %', P0 = v => K.num(v, 0) + ' %', Mk = v => Math.abs(v) >= 1e6 ? K.num(v / 1e6, 2) + ' M€' : K.num(v / 1e3, 0) + ' mil €';
+const ROJO = '#ca1f26', CLARO = K.pbi.mix('#ca1f26', '#ffffff', .55), AMBAR = '#c08a1e';
+const ytd = FACT.filter(r => r.m <= 10), mm = by(FACT, 'm');
+
+/* 01 · Negocio */
+const V = sum(ytd, 'ing'), V25 = sum(ytd, 'ing25'), HF = sum(ytd, 'hf'), HD = sum(ytd, 'hd'), SV = sum(ytd, 'serv'), gr = (V / V25 - 1) * 100;
+const nov = ytd.filter(r => r.m === 10), pend = Math.round(sum(nov, 'serv') * .11), imp = sum(nov, 'ing') * .11;
+const v26 = MESES.map((_, i) => mm[i].ing), v25 = MESES.map((_, i) => mm[i].ing25), dN = v26[10] - v25[10];
+const bs = by(ytd, 'sec'), dS = n => bs[n].ing - bs[n].ing25;
+const bd = by(ytd, 'del'), eh = g => (g.ing - g.cost) / g.hf;
+const sec = Object.entries(bs).map(([n, g]) => ({n, v: (g.ing / g.ing25 - 1) * 100})).sort((a, b) => b.v - a.v);
+
+/* 02 · Flota */
+const bc = by(ytd, 'cl'), ocC = CL.map((n, i) => ({n, v: bc[i].hf / bc[i].hd * 100})), tope = ocC.slice().sort((a, b) => b.v - a.v)[0];
+const bu = by(ytd, 'u'), REV = {'AP-120': ['Taller', 'mal'], 'AP-40': ['Revisión 21/12', 'aviso'], 'CG-72': ['Revisión 29/12', 'aviso']};
+const gruas = U.filter(x => x[2] === 'Madrid').map(([u, n]) => { const g = bu[u], e = REV[u] || ['Al día', 'ok']; return {n: u + ' · ' + n.replace('Autopropulsada', 'Autoprop.').replace('Intervención rápida', 'Interv. rápida').replace('Cabeza tractora con grúa', 'Cabeza tractora'), oc: g.hf / g.hd * 100, h: g.hf, mg: (g.ing - g.cost) / g.hf, rev: e[0], revTono: e[1]}; }).sort((a, b) => b.oc - a.oc);
+const SUB = SUBC.reduce((a, b) => a + b, 0);
+
+/* 03 · Horas y clientes */
+const DS = sum(ytd, 'desp'), DC = sum(ytd, 'despC'), ES = sum(ytd, 'esp'), TOT = HF + DS + ES, PEN = HF * .03, COB = TOT - (DS - DC) - ES - PEN;
+const espM = del => { const m2 = by(FACT.filter(r => r.del === del), 'm'); return MESES.map((_, i) => i <= 10 ? m2[i].esp / m2[i].serv * 60 : null); };
+const eMad = espM('Madrid'), eGra = espM('Granada');
+const bcl = by(ytd, 'ci'), cli = Object.entries(bcl).map(([i, g]) => ({n: CLIENTES[i].c, s: g.serv, e: g.esp / g.serv * 60, eh: g.esp, mg: (g.ing - g.cost) / (g.hf + g.desp + g.esp)})).sort((a, b) => b.e - a.e);
+
+K.pbi.informe('#informe', {
+  sub: 'Año 2026 · hasta el 30 de noviembre · Espagruas · datos de demostración',
+  botones: ['T1', 'T2', 'T3', 'T4'], boton: 3,
+  filtros: [{t: 'Año', v: '2026', medio: 1}, {t: 'Mes', v: 'Todos', medio: 1}, {t: 'Base', v: 'Madrid y Granada'}, {t: 'Tamaño de grúa', v: 'Todos'}, {t: 'Cliente', v: 'Todos'}],
+  paginas: [
+    {id: 'negocio', t: 'Negocio',
+      kpis: [
+        {l: 'Facturación hasta noviembre', v: Mk(V), d: '+' + K.num(gr, 1) + ' % vs 2025', tono: 'ok'},
+        {l: 'Servicios', v: N(SV), d: 'más de 6.500 al año'},
+        {l: 'Ocupación de la flota', v: P1(HF / HD * 100), d: 'objetivo 65 %', tono: 'aviso'},
+        {l: 'Días hasta facturar', v: '9', d: 'del servicio a la factura', tono: 'mal', c: ROJO},
+        {l: 'Partes sin firmar', v: N(pend), d: Mk(imp) + ' de noviembre', tono: 'aviso'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'linea', t: 'Noviembre cierra ' + Mk(dN) + ' por encima de 2025', s: 'Facturación de cada mes · la punteada es 2025 · agosto, obras paradas', cats: MESES,
+            series: [{n: '2026', v: v26.map((v, i) => i <= 10 ? v : null)}, {n: '2025', v: v25, estilo: 'puntos'}], fmt: Mk, fmtEje: v => K.num(v / 1e3, 0) + ' mil', ultima: true},
+          {span: 5, tipo: 'cascadaV', t: 'Energía y montaje tiran del año', s: 'Qué ha movido la facturación de 2025 a 2026, por sector del cliente', items: [
+            {n: '2025', v: V25, total: 1}, {n: 'Energía', v: dS('Energía y telecomunicaciones')}, {n: 'Montaje', v: dS('Montaje industrial')}, {n: 'Naves e instal.', v: dS('Industria y naves') + dS('Instalaciones')},
+            {n: 'Construcción', v: dS('Construcción') + dS('Administración y eventos')}, {n: '2026', v: V, total: 1}], fmt: Mk, desde: V25 * .9}]},
+        {v: [
+          {span: 4, tipo: 'matriz', t: 'Granada deja más por cada hora', s: 'Margen en euros por hora, hasta noviembre', cols: [
+            {t: 'Base', k: 'n'}, {t: 'Factura', k: 'v', fmt: Mk}, {t: 'Crece', k: 'd', tipo: 'delta', fmt: v => K.num(v, 1) + ' %'}, {t: 'Espera', k: 'e', tipo: 'calor', inv: 1, rango: [15, 40], fmt: v => K.num(v, 0) + ' min'}, {t: 'Por hora', k: 'h', fmt: v => K.num(v, 0)}],
+            filas: ['Madrid', 'Granada'].map(d => { const g = bd[d]; return {n: d, v: g.ing, d: (g.ing / g.ing25 - 1) * 100, e: g.esp / g.serv * 60, h: eh(g)}; }), total: {n: 'Total', v: V, d: gr, e: ES / SV * 60, h: (V - sum(ytd, 'cost')) / HF}, alto: 30},
+          {span: 4, tipo: 'barras', t: sec[0].n.split(' ')[0] + ' crece un ' + P1(sec[0].v), s: 'Facturación frente a 2025, por sector del cliente', items: sec.map((x, i) => ({n: x.n, v: x.v, c: x.v < 0 ? '#8a8886' : i === 0 ? ROJO : CLARO})), fmt: v => (v > 0 ? '+' : '') + K.num(v, 1) + ' %', ancho: 170},
+          {span: 4, tipo: 'lista', t: 'Lo que hay que decidir', s: 'Para la reunión de dirección de diciembre', items: [
+            {t: N(pend) + ' partes sin firmar', s: 'Frenan ' + Mk(imp) + ' de noviembre que aún no se pueden cobrar', tono: 'mal'},
+            {t: 'Las de 50 a 70 t, al ' + P0(tope.v), s: 'Se pasaron 47 servicios a otra empresa: ¿otra grúa de 60 t?', tono: 'aviso'},
+            {t: 'Cobrar la espera en obra', s: 'Madrid ya espera ' + K.num(eMad[10], 0) + ' minutos por servicio', tono: 'aviso'},
+            {t: 'Energía, +' + K.num(sec[0].v, 0) + ' %', s: 'El sector que más crece pide grúa grande', tono: 'ok'}]}]}]},
+
+    {id: 'flota', t: 'Flota',
+      kpis: [
+        {l: 'Ocupación de la flota', v: P1(HF / HD * 100), d: 'facturadas / disponibles', tono: 'aviso'},
+        {l: 'Grúas de 50 a 70 t', v: P1(tope.v), d: 'no dan abasto', tono: 'mal', c: ROJO},
+        {l: 'Pasados a otra empresa', v: String(SUB), d: '47 de 50 a 70 t', tono: 'aviso'},
+        {l: 'En el taller', v: '1', d: 'la AP-120 vuelve el lunes 21'},
+        {l: 'Revisiones pendientes', v: '3', d: 'AP-120, AP-40 y CG-72', tono: 'aviso'}],
+      filas: [
+        {h: 236, v: [
+          {span: 6, tipo: 'barras', t: 'Las de 50 a 70 t trabajan el ' + P0(tope.v) + ' del tiempo', s: 'Horas facturadas frente a las disponibles, por tamaño de grúa · objetivo 65 %', items: ocC.map(x => ({n: x.n, v: x.v, c: x.v >= 72 ? ROJO : x.v < 45 ? '#8a8886' : CLARO, cv: x.v >= 72 ? ROJO : null})), fmt: P1, ancho: 150},
+          {span: 6, tipo: 'columnas', t: 'Se pasaron ' + SUBC[2] + ' servicios de 50 a 70 t a otra empresa', s: 'Servicios que no se pudieron hacer con grúa propia, hasta noviembre', cats: ['Camiones', 'Hasta 40 t', '50 a 70 t', '100 a 130 t', 'Más de 160 t', 'Transporte'], series: [{n: 'Servicios', v: SUBC}], fmt: v => K.num(v, 0), colores: SUBC.map((v, i) => i === 2 ? null : CLARO)}]},
+        {v: [
+          {span: 8, tipo: 'matriz', t: 'La AP-70 trabaja el ' + P0(gruas[0].oc) + '; la AP-250, el ' + P0(gruas[gruas.length - 1].oc), s: 'Grúas de la base de Alcalá · margen en euros por hora facturada', cols: [
+            {t: 'Grúa', k: 'n'}, {t: 'Ocupación', k: 'oc', tipo: 'calor', rango: [30, 85], fmt: P0}, {t: 'Horas', k: 'h', tipo: 'barra', fmt: N, ancho: 70}, {t: 'Por hora', k: 'mg', fmt: v => K.num(v, 0)}, {t: 'Revisión', k: 'rev', tipo: 'estado', al: 'left'}],
+            filas: gruas.slice(0, 8), alto: 22},
+          {span: 4, tipo: 'lista', t: 'Esta semana en el taller', s: 'Revisiones del fabricante e inspecciones', items: [
+            {t: 'AP-120 · revisión del fabricante', s: 'En el taller desde el 17; vuelve el lunes 21', tono: 'mal'},
+            {t: 'AP-40 · revisión el lunes 21', s: '9.870 horas de motor: tráfico ya la ha quitado de la agenda', tono: 'aviso'},
+            {t: 'CG-72 · revisión el 29', s: 'Sin servicios ese día', tono: 'aviso'},
+            {t: 'AP-250 · 31 % de ocupación', s: 'La que más deja por hora, pero la que menos sale', tono: 'm'}]}]}]},
+
+    {id: 'horas', t: 'Horas y clientes',
+      kpis: [
+        {l: 'Horas de gruista', v: N(TOT), d: 'de la salida a la vuelta'},
+        {l: 'Se cobran', v: P0(COB / TOT * 100), d: K.num(COB / TOT * 10, 1) + ' de cada 10 horas', tono: 'aviso'},
+        {l: 'Espera en obra', v: N(ES) + ' h', d: K.num(ES / SV * 60, 0) + ' min por servicio', tono: 'mal', c: ROJO},
+        {l: 'Carretera sin cobrar', v: N(DS - DC) + ' h', d: 'la mitad del desplazamiento'},
+        {l: 'Partes sin firmar', v: N(PEN) + ' h', d: 'hechas y aún sin cobrar', tono: 'aviso'}],
+      filas: [
+        {h: 236, v: [
+          {span: 5, tipo: 'cascada', t: 'De cada 10 horas de gruista se cobran ' + K.num(COB / TOT * 10, 1), s: 'Horas de gruista hasta noviembre y en qué se quedan', ancho: 138, notas: false, items: [
+            {n: 'Horas de gruista', v: TOT, tipo: 'total'}, {n: 'Carretera sin cobrar', v: DS - DC, tipo: 'menos'}, {n: 'Espera en obra', v: ES, tipo: 'menos'}, {n: 'Partes sin firmar', v: PEN, tipo: 'menos'}, {n: 'Se cobran', v: COB, tipo: 'total'}], fmt: N},
+          {span: 7, tipo: 'linea', t: 'Madrid ya espera ' + K.num(eMad[10], 0) + ' minutos en cada obra', s: 'Minutos de espera por servicio · la punteada es Granada · a partir de 30 se podría cobrar', cats: MESES.slice(0, 11),
+            series: [{n: 'Madrid', v: eMad.slice(0, 11)}, {n: 'Granada', v: eGra.slice(0, 11), estilo: 'puntos'}], lineas: [{v: 30, t: ''}], fmt: v => K.num(v, 0) + ' min', fmtEje: v => K.num(v, 0) + ' min', min: 10, max: 45, ultima: true}]},
+        {v: [
+          {span: 7, tipo: 'matriz', t: cli[0].n.replace(' (demo)', '') + ' os hace esperar ' + K.num(cli[0].e, 0) + ' minutos', s: 'Espera por servicio y margen en euros por hora de gruista, por cliente', cols: [
+            {t: 'Cliente', k: 'n'}, {t: 'Servicios', k: 's', fmt: N}, {t: 'Espera', k: 'e', tipo: 'calor', inv: 1, rango: [15, 50], fmt: v => K.num(v, 0) + ' min'}, {t: 'Horas de espera', k: 'eh', tipo: 'barra', fmt: N, ancho: 60}, {t: 'Por hora', k: 'mg', fmt: v => K.num(v, 0)}],
+            filas: cli.slice(0, 8), alto: 22},
+          {span: 5, tipo: 'columnas', t: 'Con el parte en la app, se factura el mismo día', s: 'Días del servicio a la factura · enero y febrero, con la app', cats: ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Ene', 'Feb'], series: [{n: 'Días', v: [11, 13, 10, 9, 9, 1, 0]}], prev: 5, fmt: v => v === 0 ? 'el mismo día' : v === 1 ? '1 día' : K.num(v, 0) + ' días', fmtEje: v => K.num(v, 0)}]}]}
+  ]
+});
+</script>
+</body></html>

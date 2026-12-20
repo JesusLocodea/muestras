@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vuestros datos en Claude o ChatGPT · Espagruas</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-conecta.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Claude y ChatGPT · con vuestros datos</span>
+    <h2>Preguntad a vuestra empresa.</h2>
+    <p class="lead">Conectamos vuestro programa de facturación, la agenda de tráfico y la app del gruista a Claude o a ChatGPT, de forma segura. Así cualquiera de la oficina pregunta por partes, grúas o clientes con sus palabras y tiene el trabajo preparado en un minuto.</p>
+  </div>
+  <div id="cx" data-captura></div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('conecta');
+K.conecta('#cx', {
+  usuario: 'Pilar, de tráfico',
+  sistemas: [{n: 'Programa de facturación', s: 'clientes, tarifas y facturas'}, {n: 'Agenda de tráfico', s: 'servicios, grúas y gruistas'}, {n: 'App del gruista', s: 'partes, horas, esperas y fotos'}],
+  tareas: [
+    {corto: '¿Qué partes faltan por firmar?', p: '¿Qué partes de esta semana siguen sin firmar y qué nos frenan?',
+      pasos: [{s: 'App del gruista', t: 'Busco los partes cerrados sin la firma del encargado'}, {s: 'Programa de facturación', t: 'Miro qué queda sin facturar por ellos'}],
+      r: 'Esta semana quedan <b>2 partes</b> sin firmar, con 12 horas de grúa que todavía no se pueden facturar. En los dos el encargado no estaba al terminar.',
+      tabla: {cols: ['Parte', 'Cliente', 'Grúa', 'Horas'], filas: [['PT-26-6398', 'Estructuras Metálicas Centro (demo)', 'AP-100', '8,5'], ['PT-26-6408', 'Prefabricados del Tajo (demo)', 'CG-44', '3,5']]},
+      accion: {t: 'Pide las firmas', pide: '¿Mando a cada encargado su parte para que lo firme desde el móvil? No se envía nada hasta que lo revises.', hecho: 'Tienes 2 correos preparados en tu Outlook, cada uno con su parte y el enlace para firmar.'}, antes: '1 hora', ahora: '1 minuto'},
+    {corto: '¿Qué grúa de 60 t está libre el jueves?', p: 'Un cliente pide una grúa de unas 60 t para el jueves por la mañana en Meco. ¿Cuál tenemos libre?',
+      pasos: [{s: 'Agenda de tráfico', t: 'Miro las grúas de 50 a 70 t el jueves 17'}, {s: 'App del gruista', t: 'Compruebo revisiones y gruistas con carnet'}],
+      r: 'La <b>AP-60</b> está libre el jueves desde las 8:00, con Marta Gallego. La AP-70 está todo el día en Toledo. Si la maniobra pasa de 16 m de radio con 4 t, la siguiente que cumple es la AP-100, libre a partir de las 14:00.',
+      accion: {t: 'Resérvala', pide: '¿Reservo la AP-60 con Marta en la agenda y preparo la confirmación para el cliente?', hecho: 'Reserva provisional en la agenda de tráfico y borrador de confirmación en tu Outlook.'}, antes: '20 minutos', ahora: '30 segundos'},
+    {corto: '¿Qué clientes nos hacen esperar más?', p: '¿Qué clientes nos hacen esperar más en obra este año?',
+      pasos: [{s: 'App del gruista', t: 'Sumo las esperas firmadas en los partes'}, {s: 'Programa de facturación', t: 'Miro cuánta espera se ha cobrado'}],
+      r: '<b>Constructora Henares (demo)</b> es la que más os hace esperar: 53 minutos por servicio y 866 horas en lo que va de año. Le siguen Prefabricados del Tajo y el Ayuntamiento.',
+      tabla: {cols: ['Cliente', 'Espera por servicio', 'Horas de espera'], filas: [['Constructora Henares (demo)', '53 min', '866'], ['Prefabricados del Tajo (demo)', '47 min', '261'], ['Ayuntamiento de la zona (demo)', '43 min', '138']]},
+      accion: {t: 'Prepara la carta', pide: '¿Preparo una carta para Constructora Henares que proponga cobrar la espera a partir de 30 minutos?', hecho: 'Borrador en Word guardado en Teams, en el equipo de Dirección.'}, antes: 'media mañana', ahora: '2 minutos'},
+    {corto: 'Resumen de noviembre para dirección', p: 'Hazme el resumen de noviembre para la reunión de dirección.',
+      pasos: [{s: 'Programa de facturación', t: 'Sumo la facturación y los servicios de noviembre'}, {s: 'App del gruista', t: 'Miro horas, esperas y ocupación de la flota'}],
+      r: 'Noviembre cierra con <b>379 mil €</b> facturados, 30 mil más que en 2025, y el año va un 8,7 % por encima. Energía es el sector que más crece.\nHay que decidir una cosa: las grúas de <b>50 a 70 t</b> trabajan el 75 % del tiempo y se han pasado 47 servicios a otra empresa. ¿Otra grúa de 60 t?',
+      accion: {t: 'Haz el documento', pide: '¿Te lo preparo en Word con la plantilla de dirección?', hecho: 'Documento «Dirección · noviembre 2026» guardado en Teams, en el equipo de Dirección.'}, antes: '1 día', ahora: '5 minutos'}
+  ]
+});
+</script>
+</body></html>

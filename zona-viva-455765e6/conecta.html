@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vuestros datos en Claude o ChatGPT · Zona Viva</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-conecta.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Claude y ChatGPT · con vuestros datos</span>
+    <h2>Preguntad a vuestra empresa.</h2>
+    <p class="lead">Conectamos vuestro programa de gestión y la app de montajes a Claude o a ChatGPT, de forma segura. Así cualquiera del equipo consulta campañas, tiendas o material con sus palabras y prepara el trabajo en un minuto.</p>
+  </div>
+  <div id="cx" data-captura></div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('conecta');
+K.conecta('#cx', {
+  usuario: 'Marta, gestora de cuenta',
+  sistemas: [{n: 'Programa de gestión'}, {n: 'App de montajes'}, {n: 'Fichas de campaña'}],
+  tareas: [
+    {corto: '¿Cómo va la campaña de Navidad?', p: 'Me llama la marca de perfumería. ¿Cómo va la campaña de Navidad y qué tiendas faltan?',
+      pasos: [{s: 'App de montajes', t: 'Cuento las tiendas montadas y firmadas'}, {s: 'Fichas de campaña', t: 'Miro la fecha de fin y el ritmo de cada delegación'}],
+      r: 'Van <b>51 de 64 tiendas</b> montadas y firmadas, con su informe ya enviado. Faltan 13 y quedan 3 días. Al ritmo de hoy, <b>2 tiendas no llegan</b>: con un montador de refuerzo de Madrid Centro se termina a tiempo.',
+      tabla: {cols: ['Delegación', 'Faltan', 'Llegan a tiempo'], filas: [['Madrid', '4', '3 de 4'], ['Barcelona', '3', '2 de 3'], ['Otras 4 delegaciones', '6', 'Todas']]},
+      accion: {t: 'Prepara el correo', pide: '¿Preparo un correo a la marca con el estado y el enlace a los 51 informes? No se envía nada hasta que lo revises.', hecho: 'Tienes el borrador en tu Outlook, con el resumen y el enlace a las fotos de las 51 tiendas.'}, antes: '45 minutos', ahora: '1 minuto'},
+    {corto: 'Cierre de la campaña de gafas de sol', p: 'Prepárame el cierre de la campaña de gafas de sol para la marca de óptica.',
+      pasos: [{s: 'App de montajes', t: 'Reúno los 120 informes con sus fotos'}, {s: 'Programa de gestión', t: 'Compruebo pedidos, incidencias y reposiciones'}],
+      r: 'Campaña cerrada: <b>120 de 120 centros comerciales</b> montados en plazo, el 97 % bien a la primera. Hubo 4 incidencias (dos floorstands dañados en el transporte y dos tiendas cerradas), todas resueltas, y solo 3 vueltas a tienda.',
+      accion: {t: 'Haz la presentación', pide: '¿Te preparo la presentación de cierre con una foto de cada centro y las cifras de la campaña?', hecho: 'Presentación «Cierre · gafas de sol de invierno» guardada en Teams, en la carpeta de la campaña.'}, antes: '2 días', ahora: '10 minutos'},
+    {corto: '¿Qué material falta para mañana?', p: '¿Qué material falta en las delegaciones para los montajes de mañana?',
+      pasos: [{s: 'App de montajes', t: 'Miro los montajes de mañana y lo que llevan'}, {s: 'Programa de gestión', t: 'Cruzo con el almacén y los pedidos en fábrica'}],
+      r: 'Faltan piezas en <b>3 delegaciones</b>. Lo más urgente son los 2 podiums del shop-in-shop de fragancias: están en fábrica esperando el motor.',
+      tabla: {cols: ['Delegación', 'Qué falta', 'Cuándo llega'], filas: [['Madrid Centro', '2 podiums giratorios', 'Esperando motor'], ['Sevilla', '12 cabeceras de 100 cm', 'Jueves, en lacado'], ['Madrid Este', 'Lona 300 × 200', 'Hoy a las 16:00']]},
+      accion: {t: 'Avisa a fábrica', pide: '¿Aviso a fábrica por Teams para dar prioridad a los 2 podiums?', hecho: 'Aviso enviado al canal de Fábrica con los pedidos OF-26-0905 y OF-26-0909.'}, antes: '1 hora', ahora: '1 minuto'},
+    {corto: '¿Cuántos montadores para 90 farmacias?', p: 'Un laboratorio pide cabeceras para 90 farmacias en enero. ¿Cuántos montadores y días necesitamos?',
+      pasos: [{s: 'Programa de gestión', t: 'Busco campañas parecidas en farmacias'}, {s: 'App de montajes', t: 'Calculo el tiempo real de cada montaje'}],
+      r: 'En la campaña de dermocosmética cada farmacia llevó <b>1 h 10 min</b> de media. Para 90 farmacias son unas 105 horas: con <b>6 montadores</b> de Madrid, Valencia y Sevilla, cuatro días. Hay hueco del 11 al 15 de enero.',
+      accion: {t: 'Haz la propuesta', pide: '¿Preparo la propuesta en Word con vuestra plantilla y el calendario de montaje?', hecho: 'Propuesta guardada en Teams. La revisas tú antes de enviarla.'}, antes: 'medio día', ahora: '5 minutos'}
+  ]
+});
+</script>
+</body></html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espagruas Servicios · app · Espagruas</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-app.js"></script>
+<style>
+.pas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px}
+.pas div{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 0 0 1px rgba(27,24,22,.05);font-size:13.5px;color:#7a736c;cursor:default}
+.pas div b{display:flex;align-items:center;gap:6px;font-weight:500;font-size:14.5px;color:#1b1816}
+.pas div b svg{width:16px;height:16px}
+.pas div.ok b{color:#2e7d4f}.pas div.on{box-shadow:0 0 0 2px var(--m)}.pas div.cl{cursor:pointer}
+.hrs{display:grid;grid-template-columns:1fr auto;gap:0;font-size:15px}
+.hrs span{padding:9px 14px 9px 0;border-bottom:1px solid #f3eee8;color:#4a4541}.hrs b{padding:9px 0;border-bottom:1px solid #f3eee8;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.hrs .esp{color:#8a5a00}
+.fts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ft{aspect-ratio:1.25;border-radius:18px;background:#f6f2ed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:13px;color:#6f6a64;cursor:pointer;position:relative;overflow:hidden;border:0;font-family:inherit;padding:8px}
+.ft svg{width:26px;height:26px}
+.ft.ok{background:linear-gradient(165deg,#9db0bd 0%,#6f8592 55%,#4c5a63 100%);color:#fff;justify-content:flex-end;align-items:flex-start;text-align:left}
+.ft.ok::after{content:"";position:absolute;left:18%;right:18%;top:22%;height:30%;background:linear-gradient(#d8dcdf,#aab2b8);border-radius:4px;box-shadow:0 -8px 0 -3px #8f9aa2}
+.ft.ok span{position:relative;z-index:1;background:rgba(0,0,0,.38);border-radius:99px;padding:3px 9px;font-size:12px}
+.firma{height:130px;border-radius:18px;background:#f6f2ed;touch-action:none;width:100%;display:block;cursor:crosshair}
+.falta{font-size:13.5px;color:#8a5a00;background:#fbeccb;border-radius:14px;padding:10px 14px;margin-top:12px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat div{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px}.stat b{display:block;font-size:26px;font-weight:400;letter-spacing:-.04em}.stat span{font-size:12px;color:rgba(255,255,255,.62)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.semana div{background:#f6f2ed;border-radius:16px;padding:10px;font-size:12.5px;min-height:96px}
+.semana div.hoy{background:#fff;box-shadow:0 0 0 2px var(--m)}
+.semana b{display:block;font-weight:500;font-size:13.5px;margin-bottom:6px}
+.semana span{display:block;background:#fff;border-radius:8px;padding:3px 7px;margin-top:4px}
+.med{display:flex;align-items:center;gap:16px}
+.med .v{font-size:34px;letter-spacing:-.04em;line-height:1}
+.stop{border-radius:14px;padding:10px 14px;font-size:13.5px;margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.stop.mal{background:#f6e3df;color:#8a2a14}.stop.ok{background:#e0efe5;color:#1f5e3a}.stop.av{background:#fbeccb;color:#6d4700}
+.stp{display:flex;align-items:center;gap:10px}.stp button{width:44px;height:44px;border-radius:50%;border:0;background:#f3efe9;font:inherit;font-size:20px;cursor:pointer}
+.nav li{flex:none} /* arreglo local: en el kit los enlaces del menú se encogen y se pisan en el móvil */
+/* En el móvil: sin marco de tablet, a todo el ancho y con botones grandes */
+@media(max-width:760px){
+  .ca-escala{height:auto!important;overflow:visible!important}
+  .ca-marco{width:100%!important;height:auto!important;transform:none!important;box-shadow:none!important;border-radius:22px!important;overflow:visible!important}
+  .ca-top{position:relative!important;left:auto!important;right:auto!important;top:auto!important;height:auto!important;margin:10px;flex-wrap:wrap;border-radius:24px!important;padding:10px 10px 8px 16px!important}
+  .ca-top .lg{height:24px!important}
+  .ca-top .us{display:none!important}
+  .ca-top .mds{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+  .ca-top .md{height:38px!important;padding:0 12px!important;font-size:13.5px!important;flex:none}.ca-top .md svg{flex:none}
+  .ft span{font-size:11px!important}
+  .ca-main{position:static!important;padding:8px 14px 24px!important;overflow:visible!important}
+  .ca-demo{position:static!important;display:inline-block;margin:0 14px 16px}
+  .ca-head{flex-direction:column;align-items:flex-start!important;gap:12px!important}
+  .ca-h1{font-size:32px!important}
+  .ca-kpis{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .ca-kpi{padding:14px 16px!important}.ca-kpi .v{font-size:28px!important}
+  .ca-grid{grid-template-columns:1fr!important}
+  .ca-seg button{white-space:nowrap;padding:0 12px!important}
+  .ca-card{padding:18px!important}.ca-card h3{flex-wrap:wrap;row-gap:2px}
+  .ca-hero{padding:22px!important;border-radius:26px!important}.ca-hero h2{font-size:34px!important}.ca-hero .mt{flex-wrap:wrap;gap:4px 14px!important}
+  .ca-btn.xl{height:76px!important;font-size:19px!important;border-radius:26px!important}
+  .ca-item small{white-space:normal!important}
+  .pas{grid-template-columns:repeat(5,minmax(112px,1fr));overflow-x:auto;scrollbar-width:none}
+  .semana{grid-template-columns:repeat(2,1fr)}
+  .dos{grid-template-columns:1fr!important}
+}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="row sp" style="align-items:flex-end;margin-bottom:28px;gap:24px">
+    <div class="sec-h left" style="margin:0">
+      <span class="chip">Power Apps · programa de servicios</span>
+      <h2>El parte, firmado en obra.</h2>
+      <p class="lead">Vuestro programa de servicios, hecho a medida y dentro de vuestro Microsoft 365. El gruista apunta horas, esperas y fotos, el encargado firma en el móvil y la oficina factura el mismo día. Taller y personas son apps de nuestro catálogo, con vuestra marca.</p>
+    </div>
+    <button class="btn s sm noprint" id="reset">Dejar como al principio</button>
+  </div>
+  <div id="app" data-captura></div>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card sand"><h4>Parte del servicio · a medida</h4><p class="mut" style="margin-top:8px">Desde que el gruista sale de la base hasta que recoge la grúa: horas con un toque, esperas por la obra, fotos y la firma del encargado. Sin la firma y la foto de la carga, el parte no se envía.</p></div>
+    <div class="card sand"><h4>Taller · del catálogo</h4><p class="mut" style="margin-top:8px">El gruista avisa de una avería con una foto desde la obra. El taller la recibe y cada grúa guarda su historial, sus revisiones y su ITV.</p></div>
+    <div class="card sand"><h4>Personas · del catálogo</h4><p class="mut" style="margin-top:8px">Fichar, ver las guardias del servicio 24 horas y pedir vacaciones. Cumple el registro de jornada y tráfico aprueba desde Teams.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('app');
+const ico = K.capp.ico;
+const INI = {salida: '07:05', llegada: '07:40', comp: '07:58', ini: '08:05', fin: null, rec: null,
+  esperas: [{h: '08:30', min: 20, t: 'El camión con el equipo llegó tarde'}],
+  fotos: {acceso: '07:41', apoyos: '07:56', carga: null}, firmado: null, firmante: 'Raúl Ferrer', enviado: null,
+  izar: {viento: 6.8, vi: 0, lineas: 'no', dist: 6, estab: 100, chk: {lim: 1, cab: 1, niv: 1, ter: 1, chap: 1, acot: 1, jefe: 1}},
+  partes: [
+    {id: 'PT-26-6413', c: 'Climatización Corredor (demo)', u: 'AP-60', op: 'Marta Gallego', h: null, estado: 'En obra'},
+    {id: 'PT-26-6398', c: 'Estructuras Metálicas Centro (demo)', u: 'AP-100', op: 'Javier Montes', h: 8.5, estado: 'Sin firmar', nota: 'sin firma desde el viernes'},
+    {id: 'PT-26-6412', c: 'Constructora Henares (demo)', u: 'AP-70', op: 'Óscar Pineda', h: 6, estado: 'Firmado'},
+    {id: 'PT-26-6415', c: 'Logística Coslada (demo)', u: 'CG-110', op: 'Luis Herrera', h: 5, estado: 'Firmado'},
+    {id: 'PT-26-6414', c: 'Estructuras Metálicas Centro (demo)', u: 'AP-100', op: 'Javier Montes', h: 9, estado: 'Facturado'},
+    {id: 'PT-26-6416', c: 'Ayuntamiento de la zona (demo)', u: 'IR-30', op: 'Rubén Calvo', h: 3, estado: 'Facturado'}],
+  av: [
+    {id: 'AV-231', u: 'AP-40', t: 'Pierde aceite el estabilizador trasero izquierdo', prio: 'Alta', estado: 'Nuevo', quien: 'Iván Robles', cuando: 'hoy, 9:20'},
+    {id: 'AV-229', u: 'CG-44', t: 'El mando a distancia se desconecta a ratos', prio: 'Media', estado: 'En curso', quien: 'Taller', cuando: 'ayer, 17:05'},
+    {id: 'AV-227', u: 'AP-60', t: 'Piloto del limitador parpadea al arrancar', prio: 'Media', estado: 'En curso', quien: 'Taller', cuando: 'lunes'},
+    {id: 'AV-224', u: 'MG-03', t: 'Cambio de una oruga gastada', prio: 'Baja', estado: 'Hecho', quien: 'Taller', cuando: 'viernes'}],
+  vac: {estado: null}};
+const st = K.store('app-servicios', INI);
+let D = st.get(), app;
+const guardar = () => st.set(D);
+const AHORA = '10:45';
+const hm = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; }, mh = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+const dur = n => Math.floor(n / 60) + ' h ' + String(n % 60).padStart(2, '0') + ' min';
+const espera = () => D.esperas.reduce((a, e) => a + e.min, 0);
+const tg = e => `<span class="ca-tag ${({Firmado: 'm', Facturado: 'ok', 'Sin firmar': 'mal', 'En obra': 'av', Nuevo: 'mal', 'En curso': 'av', Hecho: 'ok', Alta: 'mal', Media: 'av', Baja: ''})[e] || ''}">${e}</span>`;
+const bind = (m, sel, fn) => K.$$(sel, m).forEach(x => x.onclick = () => fn(x));
+const V = {};
+
+/* ---------- Parte del servicio (a medida) ---------- */
+V.parte = m => {
+  if (D.enviado) return enviado(m);
+  const fin = D.fin, rec = D.rec, mins = (fin ? hm(fin) : hm(AHORA)) - hm(D.ini), nf = Object.values(D.fotos).filter(Boolean).length;
+  const falta = [!rec && 'terminar y recoger la grúa', !D.fotos.carga && 'la foto de la carga colocada', !D.firmado && 'la firma del encargado'].filter(Boolean);
+  const paso = (t, s, cls, data = '') => `<div class="${cls}" ${data}><b>${cls.includes('ok') ? ico('check') : ''}${t}</b>${s}</div>`;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Parte del servicio.</h1><p class="ca-sub">SV-26-6413 · Climatización Corredor (demo) · equipo de 3,2 t a cubierta · Alcalá</p></div>${tg('En obra')}</div>
+  <div class="pas">${paso('Llegada', 'a las ' + D.llegada, 'ok')}${paso('Antes de izar', 'hecho a las ' + D.comp, 'ok cl', 'data-ir="izar"')}${paso('Maniobra', rec ? 'grúa recogida' : fin ? 'terminada' : 'en marcha', rec ? 'ok' : 'on')}${paso('Fotos', nf + ' de 3', nf === 3 ? 'ok' : rec ? 'on' : '')}${paso('Firma', D.firmado ? 'de ' + D.firmante : 'del encargado', D.firmado ? 'ok' : '')}</div>
+  <div class="ca-grid dos" style="grid-template-columns:1.05fr 1fr">
+    <div class="ca-grid">
+      <div class="ca-hero"><div class="ey">${rec ? 'Grúa recogida a las ' + rec : fin ? 'Maniobra terminada a las ' + fin : 'Maniobra en marcha'}</div><h2>${dur(mins)}.</h2><div class="mt"><span>desde las ${D.ini}</span><span>AP-60 · Marta Gallego</span><span>espera ${espera()} min</span></div>
+        <div class="dos" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">${rec ? `<button class="ca-btn bl xl" id="esp" disabled>${ico('reloj', 26)} Espera por la obra</button><button class="ca-btn ac xl" id="ir-firma">${ico('mano', 26)} A la firma</button>`
+          : `<button class="ca-btn bl xl" id="esp" ${fin ? 'disabled' : ''}>${ico('reloj', 26)} Espera por la obra</button><button class="ca-btn ac xl" id="sig">${ico(fin ? 'camion' : 'check', 26)} ${fin ? 'Grúa recogida' : 'Terminar maniobra'}</button>`}</div></div>
+      <div class="ca-card"><h3>Horas. <small>las pone el móvil, con un toque</small></h3><div class="hrs">
+        ${[['Salida de la base', D.salida], ['Llegada a la obra', D.llegada], ['Inicio de la maniobra', D.ini], ['Fin de la maniobra', fin], ['Grúa recogida', rec]].map(([a, b]) => `<span>${a}</span><b>${b || '—'}</b>`).join('')}
+        ${D.esperas.map(e => `<span class="esp">Espera por la obra · ${K.esc(e.t)}</span><b class="esp">${e.min} min</b>`).join('')}</div></div>
+    </div>
+    <div class="ca-grid" style="align-content:start">
+      <div class="ca-card"><h3>Fotos. <small>${nf} de 3 · con hora y ubicación</small></h3><div class="fts">${[['acceso', 'Acceso', 'acceso'], ['apoyos', 'Apoyos y chapones', 'apoyos'], ['carga', 'Carga colocada', 'carga']].map(([k, t, c]) => D.fotos[k] ? `<div class="ft ok"><span>${D.fotos[k]} · ${c}</span></div>` : `<button class="ft" data-foto="${k}">${ico('foto')}${t}<small>toca para hacer la foto</small></button>`).join('')}</div></div>
+      <div class="ca-card" id="firma-card"><h3>Firma del encargado.</h3><p class="small mut" style="margin:-6px 0 12px">${K.esc(D.firmante)}, encargado de la obra, firma con el dedo: conforme con las horas, la espera y el trabajo.</p>
+        ${D.firmado ? `<div class="stop ok">${ico('check', 18)}<span>Firmado por ${K.esc(D.firmante)} a las ${D.firmado}.</span></div>` : `<canvas class="firma" id="firma"></canvas>`}
+        <button class="ca-btn ac" id="enviar" style="width:100%;justify-content:center;margin-top:14px;height:56px;font-size:16px" ${falta.length ? 'disabled' : ''}>${ico('flecha', 18)} Enviar el parte a la oficina</button>
+        ${falta.length ? `<div class="falta">Falta ${falta.length > 1 ? falta.slice(0, -1).join(', ') + ' y ' + falta.slice(-1) : falta[0]}.</div>` : ''}</div>
+    </div>
+  </div>`;
+  bind(m, '[data-ir]', x => app.ir(x.dataset.ir));
+  bind(m, '[data-foto]', x => { if (x.dataset.foto === 'carga' && !D.fin) { K.toast('La foto de la carga se hace al terminar la maniobra'); return; } D.fotos[x.dataset.foto] = D.rec || D.fin || AHORA; guardar(); app.ir('parte'); });
+  const es = K.$('#esp', m); if (es && !es.disabled) es.onclick = () => { D.esperas.push({h: AHORA, min: 15, t: 'La obra pide parar la maniobra'}); guardar(); K.toast('15 minutos de espera apuntados. El encargado los firma con el parte'); app.ir('parte'); };
+  const sg = K.$('#sig', m); if (sg) sg.onclick = () => { if (!D.fin) D.fin = '10:50'; else D.rec = '11:15'; guardar(); app.ir('parte'); };
+  const irf = K.$('#ir-firma', m); if (irf) irf.onclick = () => K.$('#firma-card', m).scrollIntoView({behavior: 'smooth', block: 'center'});
+  const cv = K.$('#firma', m);
+  if (cv) { const x = cv.getContext('2d'); cv.width = cv.clientWidth; cv.height = 130; x.lineWidth = 2.4; x.lineCap = 'round'; x.strokeStyle = '#1b1816'; let d = false, tinta = 0;
+    cv.onpointerdown = e => { d = true; x.beginPath(); x.moveTo(e.offsetX, e.offsetY); }; cv.onpointermove = e => { if (d) { x.lineTo(e.offsetX, e.offsetY); x.stroke(); if (++tinta === 12 && D.rec && D.fotos.carga) { D.firmado = '11:20'; guardar(); setTimeout(() => app.ir('parte'), 500); } } }; cv.onpointerup = cv.onpointerleave = () => d = false;
+    cv.onclick = () => { if (!D.rec || !D.fotos.carga) K.toast('El encargado firma al final, con la grúa recogida y la foto de la carga'); }; }
+  K.$('#enviar', m).onclick = () => { D.enviado = '11:22'; const p = D.partes.find(x => x.id === 'PT-26-6413'); p.estado = 'Firmado'; p.h = 4; guardar(); K.toast('Parte enviado. La oficina ya lo tiene para facturar hoy'); app.ir('parte'); };
+};
+function enviado(m){
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Parte enviado a las ${D.enviado}.</h1><p class="ca-sub">PT-26-6413 · Climatización Corredor (demo) · la oficina ya lo tiene y ${K.esc(D.firmante)}, su copia en el correo</p></div>${tg('Firmado')}</div>
+  <div class="ca-grid dos" style="grid-template-columns:1fr 1fr">
+    <div class="ca-card"><h3>Lo que llega a la oficina.</h3><div class="hrs">${[['Grúa con operador', 'AP-60 · 4 h'], ['De la llegada a la recogida', D.llegada + ' – ' + D.rec], ['Espera por la obra, firmada', espera() + ' min'], ['Fotos', '3, con hora y ubicación'], ['Firma', K.esc(D.firmante) + ' · ' + D.firmado]].map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div></div>
+    <div class="ca-hero"><div class="ey">Siguiente servicio</div><h2>15:00 · Meco.</h2><div class="mt"><span>Logística Coslada (demo)</span><span>descarga de dos bobinas de 6 t</span></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:18px 0">A 25 minutos de aquí. El encargado ya sabe que llegas a las 14:50.</p>
+      <button class="ca-btn ac xl" id="ruta">${ico('ruta', 26)} Abrir la ruta</button></div>
+  </div>`;
+  K.$('#ruta', m).onclick = () => K.toast('Ruta a Meco abierta en el navegador del móvil (demostración)');
+}
+
+/* ---------- Antes de izar (detalle del parte) ---------- */
+const VIENTOS = [6.8, 7.4, 10.6, 5.9];
+const CHK = [['lim', 'Limitador de carga probado'], ['cab', 'Cable, gancho y pestillo sin daños'], ['niv', 'Grúa nivelada'], ['ter', 'Terreno firme bajo los cuatro apoyos'], ['chap', 'Chapones de 1,2 × 1,2 m bajo cada apoyo'], ['acot', 'Zona acotada: nadie bajo la carga'], ['jefe', 'Jefe de maniobra: Raúl Ferrer']];
+V.izar = m => {
+  const z = D.izar, vOk = z.viento <= 9.8, lOk = z.lineas === 'no' || z.dist >= 5, eOk = z.estab === 100, cOk = CHK.every(([k]) => z.chk[k]), ok = vOk && lOk && eOk && cOk;
+  m.innerHTML = `<button class="ca-btn bl sm" id="back">← Parte del servicio</button>
+  <div class="ca-head" style="margin-top:14px"><div><h1 class="ca-h1">Antes de izar.</h1><p class="ca-sub">Si algo no está bien, la app no deja empezar la maniobra</p></div>${ok ? tg('Hecho') : '<span class="ca-tag mal">No se puede izar</span>'}</div>
+  <div class="ca-grid dos" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="ca-card"><h3>Viento.</h3><div class="med"><div class="v" style="color:${vOk ? 'inherit' : '#b8432f'}">${K.num(z.viento, 1)} <small style="font-size:15px;color:#7a736c">m/s</small></div><div class="small mut">${K.num(z.viento * 3.6, 0)} km/h<br>límite de la tabla: 9,8 m/s</div></div>
+      ${vOk ? '' : `<div class="stop mal">${ico('aviso', 18)}<span>Racha por encima del límite. No se iza: espera y vuelve a medir.</span></div>`}<button class="ca-btn bl sm" id="vm" style="margin-top:14px">Medir de nuevo</button></div>
+    <div class="ca-card"><h3>Líneas eléctricas.</h3><div class="ca-seg" id="li"><button data-v="no" class="${z.lineas === 'no' ? 'on' : ''}">No hay</button><button data-v="si" class="${z.lineas === 'si' ? 'on' : ''}">Sí hay</button></div>
+      ${z.lineas === 'si' ? `<div class="row sp" style="margin-top:14px"><span class="small">Distancia a la línea</span><span class="stp"><button data-d="-1">−</button><b style="min-width:44px;text-align:center;font-weight:500">${z.dist} m</b><button data-d="1">+</button></span></div>
+      ${lOk ? `<div class="stop ok">${ico('check', 18)}<span>Más de 5 m. El jefe de maniobra vigila la pluma en todo el giro.</span></div>` : `<div class="stop mal">${ico('aviso', 18)}<span>A menos de 5 m no se iza. Tráfico pide el corte a la compañía eléctrica.</span></div>`}` : `<div class="stop ok">${ico('check', 18)}<span>Sin líneas en el radio de giro de la pluma.</span></div>`}</div>
+    <div class="ca-card"><h3>Estabilizadores.</h3><div class="ca-seg" id="es">${[100, 75, 50].map(v => `<button data-v="${v}" class="${z.estab === v ? 'on' : ''}">${v} %</button>`).join('')}</div>
+      ${eOk ? `<div class="stop ok">${ico('check', 18)}<span>Al 100 %, como dice el plan de izado.</span></div>` : `<div class="stop av">${ico('aviso', 18)}<span>El plan está hecho con los apoyos al 100 %. Llama al técnico antes de seguir.</span></div>`}</div>
+  </div>
+  <div class="ca-card" style="margin-top:16px"><h3>La grúa y la zona. <small>${CHK.filter(([k]) => z.chk[k]).length} de ${CHK.length}</small></h3><div class="dos" style="display:grid;grid-template-columns:1fr 1fr;gap:0 28px">${CHK.map(([k, t]) => `<label class="ca-chk ${z.chk[k] ? 'on' : ''}" data-k="${k}"><i>${z.chk[k] ? ico('check') : ''}</i>${t}</label>`).join('')}</div></div>
+  <button class="ca-btn ac xl" id="ok" style="margin-top:16px" ${ok ? '' : 'disabled'}>${ico('check', 26)} Comprobación hecha</button>`;
+  const re = fn => () => { fn(); guardar(); app.ir('izar'); };
+  K.$('#back', m).onclick = () => app.ir('parte');
+  K.$('#vm', m).onclick = re(() => { z.vi = (z.vi + 1) % VIENTOS.length; z.viento = VIENTOS[z.vi]; });
+  bind(m, '#li button', b => re(() => z.lineas = b.dataset.v)());
+  bind(m, '#es button', b => re(() => z.estab = +b.dataset.v)());
+  bind(m, '[data-d]', b => re(() => z.dist = Math.max(1, Math.min(30, z.dist + +b.dataset.d)))());
+  K.$$('[data-k]', m).forEach(c => c.onclick = e => { e.preventDefault(); z.chk[c.dataset.k] = !z.chk[c.dataset.k]; guardar(); app.ir('izar'); });
+  K.$('#ok', m).onclick = () => { K.toast('Comprobación guardada en el parte con la hora'); app.ir('parte'); };
+};
+
+/* ---------- Mi día (a medida) ---------- */
+V.dia = m => {
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Buenos días, Marta.</h1><p class="ca-sub">Miércoles 16 de diciembre · base de Alcalá · AP-60 · autopropulsada 60 t</p></div><button class="ca-btn" data-ir="parte">${ico('doc', 18)} Seguir con el parte</button></div>
+  <div class="ca-kpis">${K.capp.kpi('camion', 'Servicios hoy', '2', 'Alcalá a las 8:00 y Meco a las 15:00')}${K.capp.kpi('reloj', 'Horas esta semana', '27,5 <small>h</small>', 'de ellas 1 h 10 de espera firmada')}${K.capp.kpi('check', 'Partes sin firmar', '0', 'todos firmados en obra')}${K.capp.kpi('llave', 'Revisión de la AP-60', '214 <small>h</small>', 'de motor · el 2 de febrero')}</div>
+  <div class="ca-grid dos" style="grid-template-columns:1.25fr 1fr">
+    <div class="ca-card"><h3>Necesita tu atención. <small>4 cosas</small></h3><div class="ca-items">
+      ${K.capp.item({cls: 'av', ico: 'foto', t: 'Falta la foto de la carga colocada', s: 'SV-26-6413 · se hace al terminar la maniobra', go: 'Ir al parte', data: 'data-ir="parte"'})}
+      ${K.capp.item({cls: 'mal', ico: 'aviso', t: 'Rachas de 45 km/h el jueves', s: 'Tráfico revisa las maniobras con cargas grandes', go: 'Ver', data: 'data-ir="izar"'})}
+      ${K.capp.item({ico: 'llave', t: 'Piloto del limitador de la AP-60', s: 'El taller lo mira el viernes en la base', go: 'Taller', data: 'data-ir="taller"'})}
+      ${K.capp.item({ico: 'ruta', t: 'Después, a las 15:00 · Logística Coslada (demo)', s: 'Descarga de dos bobinas de 6 t en Meco', go: 'Ruta', data: 'data-ruta'})}
+    </div></div>
+    <div class="ca-hero"><div class="ey">Ahora · desde las ${D.ini}</div><h2>Climatización Corredor.</h2><div class="mt"><span>Alcalá de Henares</span><span>encargado Raúl Ferrer</span></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:18px 0">Equipo de 3,2 t a una cubierta de 18 m, con balancín de 6 m. Plan de izado firmado por el técnico: la grúa trabaja al 71 % de su tabla.</p>
+      <button class="ca-btn ac xl" data-ir="parte">${ico('doc', 26)} Abrir el parte</button></div>
+  </div>`;
+  bind(m, '[data-ir]', x => app.ir(x.dataset.ir));
+  bind(m, '[data-ruta]', () => K.toast('Ruta a Meco abierta en el navegador del móvil (demostración)'));
+};
+
+/* ---------- Partes: lo que ve la oficina (a medida) ---------- */
+V.partes = m => {
+  const n = e => D.partes.filter(p => p.estado === e).length;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Partes de hoy.</h1><p class="ca-sub">Lo que ve la oficina: cada parte llega firmado desde la obra y se factura el mismo día</p></div><button class="ca-btn ac" id="todos">${ico('doc', 18)} Facturar los firmados</button></div>
+  <div class="ca-kpis">${K.capp.kpi('doc', 'Partes de hoy', 21, 'de 22 servicios')}${K.capp.kpi('mano', 'Firmados en obra', 14 + n('Firmado') + n('Facturado'), 'con fotos y esperas')}${K.capp.kpi('check', 'Facturados hoy', 12 + n('Facturado'), 'sin teclear nada')}${K.capp.kpi('aviso', 'Sin firmar', n('Sin firmar'), 'el encargado no estaba', n('Sin firmar') ? 'mal' : '')}</div>
+  <div class="ca-grid dos" style="grid-template-columns:1.4fr 1fr">
+    <div class="ca-card"><h3>Llegando ahora. <small>desde las obras, al momento</small></h3><div class="ca-items">
+      ${D.partes.map(p => K.capp.item({cls: p.estado === 'Sin firmar' ? 'mal' : p.estado === 'En obra' ? 'av' : p.estado === 'Facturado' ? 'ok' : '', ico: p.estado === 'Facturado' ? 'check' : p.estado === 'Sin firmar' ? 'aviso' : p.estado === 'En obra' ? 'reloj' : 'doc',
+        t: `${p.id} · ${p.c}`, s: `${p.u} · ${p.op} · ${p.estado === 'En obra' ? 'maniobra en marcha' : K.num(p.h, 1) + ' h de grúa'} · ${p.nota || p.estado}`, go: p.estado === 'Firmado' ? 'Facturar' : p.estado === 'Sin firmar' ? 'Pedir firma' : p.estado === 'En obra' ? 'Ver' : 'Hecho', data: `data-p="${p.id}"`})).join('')}
+    </div></div>
+    <div class="ca-hero"><div class="ey">Del servicio a la factura</div><h2>El mismo día.</h2><div class="mt"><span>Madrid y Granada</span><span>hoy, 16 de diciembre</span></div>
+      <div class="stat"><div><b>${12 + n('Facturado')}</b><span>facturados hoy</span></div><div><b>3 h 20</b><span>de espera firmada</span></div><div><b>${n('Firmado')}</b><span>listos para facturar</span></div></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:0 0 18px">Cada parte trae horas, esperas, fotos y la firma del encargado. Administración revisa y factura con la tarifa del cliente.</p>
+      <button class="ca-btn bl" id="pdf">${ico('doc', 18)} Ver un parte en PDF</button></div>
+  </div>`;
+  bind(m, '[data-p]', x => { const p = D.partes.find(y => y.id === x.dataset.p);
+    if (p.estado === 'Firmado') { p.estado = 'Facturado'; guardar(); K.toast(p.id + ' facturado. La factura sale hoy con la tarifa del cliente'); app.ir('partes'); }
+    else if (p.estado === 'Sin firmar') K.toast('Enlace enviado al encargado para que firme desde su móvil');
+    else if (p.estado === 'En obra') app.ir('parte'); });
+  K.$('#todos', m).onclick = () => { const f = D.partes.filter(p => p.estado === 'Firmado'); f.forEach(p => p.estado = 'Facturado'); guardar(); K.toast(f.length ? f.length + ' partes facturados en el programa de facturación' : 'No queda ningún parte firmado por facturar'); app.ir('partes'); };
+  K.$('#pdf', m).onclick = () => K.toast('Parte en PDF con fotos y firmas, guardado en la ficha del cliente (demostración)');
+};
+
+/* ---------- Taller (catálogo: mantenimiento y flota) ---------- */
+V.taller = m => {
+  const ab = D.av.filter(a => a.estado !== 'Hecho');
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Taller.</h1><p class="ca-sub">Avisos de avería con foto, revisiones e ITV de cada grúa</p></div><button class="ca-btn ac" id="nuevo">${ico('foto', 18)} Avisar de una avería</button></div>
+  <div class="ca-kpis">${K.capp.kpi('aviso', 'Avisos abiertos', ab.length, ab.filter(a => a.prio === 'Alta').length + ' de prioridad alta', ab.some(a => a.prio === 'Alta') ? 'mal' : '')}${K.capp.kpi('llave', 'En el taller', '1', 'la AP-120 vuelve el lunes 21')}${K.capp.kpi('cal', 'Revisiones este mes', '3', 'AP-120, AP-40 y CG-72')}${K.capp.kpi('escudo', 'ITV este trimestre', '2', 'CG-27 en enero y CT-01')}</div>
+  <div class="ca-grid dos" style="grid-template-columns:1.35fr 1fr">
+    <div class="ca-card"><h3>Avisos. <small>con foto, de más a menos urgente</small></h3><div class="ca-items">
+      ${D.av.map(a => K.capp.item({cls: a.estado === 'Hecho' ? 'ok' : a.prio === 'Alta' ? 'mal' : a.prio === 'Media' ? 'av' : '', ico: a.estado === 'Hecho' ? 'check' : 'llave', t: `${a.u} · ${a.t}`, s: `${a.id} · ${a.quien} · ${a.cuando} · ${a.estado} · prioridad ${a.prio.toLowerCase()}`, go: a.estado === 'Nuevo' ? 'Al taller' : 'Ver', data: `data-a="${a.id}"`})).join('')}
+    </div></div>
+    <div class="ca-hero"><div class="ey">Ahora en el taller</div><h2>AP-120.</h2><div class="mt"><span>revisión del fabricante</span><span>desde el 17</span></div>
+      <div class="stat"><div><b>10.560</b><span>horas de motor</span></div><div><b>lunes 21</b><span>vuelve al servicio</span></div><div><b>3</b><span>servicios movidos</span></div></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:0 0 18px">Tráfico ya la ha quitado de la agenda. Después le toca a la AP-40, el lunes 21, y a la CG-72, el 29.</p>
+      <button class="ca-btn bl" id="hist">${ico('doc', 18)} Historial de la grúa</button></div>
+  </div>`;
+  bind(m, '[data-a]', x => { const a = D.av.find(y => y.id === x.dataset.a); if (a.estado === 'Nuevo') { a.estado = 'En curso'; a.quien = 'Taller'; guardar(); K.toast(a.id + ' pasado al taller. Tráfico lo ve en la agenda'); app.ir('taller'); } else K.toast(a.id + ' · ' + a.estado.toLowerCase()); });
+  K.$('#nuevo', m).onclick = () => { D.av.unshift({id: 'AV-' + (232 + D.av.length - 4), u: 'AP-60', t: 'Ruido en la corona de giro (con foto)', prio: 'Media', estado: 'Nuevo', quien: 'Marta Gallego', cuando: 'ahora'}); guardar(); K.toast('Aviso enviado al taller y a tráfico con la foto'); app.ir('taller'); };
+  K.$('#hist', m).onclick = () => K.toast('Historial de la AP-120: revisiones, averías e inspecciones (demostración)');
+};
+
+/* ---------- Personas (catálogo: fichajes, guardias y vacaciones) ---------- */
+V.personas = m => {
+  const SEM = [['Lun 14', ['Marta', 'Óscar']], ['Mar 15', ['Iván', 'Rubén']], ['Mié 16', ['Marta', 'Javier']], ['Jue 17', ['Daniel', 'Hugo']], ['Vie 18', ['Óscar', 'Luis']], ['Sáb 19', ['Rubén', 'Francisco']], ['Dom 20', ['Iván', 'Pablo']]];
+  const v = D.vac.estado;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Personas.</h1><p class="ca-sub">Tu jornada, las guardias del servicio 24 horas y tus vacaciones</p></div><div class="ca-seg"><button class="on">Mi jornada</button><button>Guardias</button><button>Vacaciones</button></div></div>
+  <div class="ca-grid dos" style="grid-template-columns:1fr 1.15fr">
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Estás trabajando</div><h2>3 h 40 min.</h2><div class="mt"><span>entrada a las 07:05</span><span>base de Alcalá</span></div>
+      <div class="dos" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding-top:26px"><button class="ca-btn bl xl" id="pausa">${ico('taza', 26)} Descanso</button><button class="ca-btn ac xl" id="salida">${ico('salir', 26)} Fichar salida</button></div></div>
+    <div class="ca-card"><h3>Tus vacaciones. <small>te quedan 6 días de 2026</small></h3>
+      <div style="display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:8px 0 14px;border-bottom:1px solid #f3eee8"><span class="ca-av">${ico('cal', 18)}</span><div><b style="font-weight:500">Del 28 al 31 de diciembre</b><div class="small mut">4 días · tráfico lo aprueba desde Teams</div></div>${v ? '<span class="ca-tag av">Pedidas</span>' : '<button class="ca-btn sm" id="pedir">Pedir</button>'}</div>
+      <div class="hrs" style="margin-top:6px"><span>Horas de noviembre</span><b>168 h</b><span>Guardias de 24 horas este mes</span><b>3</b><span>Próxima guardia</span><b>miércoles 23</b></div></div>
+  </div>
+  <div class="ca-card" style="margin-top:16px"><h3>Guardias de 24 horas. <small>semana del 14 al 20 de diciembre · base de Alcalá</small></h3><div class="semana">${SEM.map(([d, l], i) => `<div class="${i === 2 ? 'hoy' : ''}"><b>${d}</b>${l.map(x => `<span>${x}</span>`).join('')}</div>`).join('')}</div></div>`;
+  const p = K.$('#pedir', m); if (p) p.onclick = () => { D.vac.estado = 'Pedidas'; guardar(); K.toast('Vacaciones pedidas. A tráfico le llega el aviso por Teams'); app.ir('personas'); };
+  K.$('#salida', m).onclick = () => K.toast('Salida fichada a las 10:45. Jornada de 3 h 40 min');
+  K.$('#pausa', m).onclick = () => K.toast('Descanso iniciado. Te avisamos a los 15 minutos');
+};
+
+app = K.capp.shell('#app', {usuario: {n: 'Marta Gallego', rol: 'Gruista · AP-60 · base de Alcalá'}, inicio: 'parte', padre: {izar: 'parte'},
+  modulos: [{id: 'dia', t: 'Mi día', ico: 'hoy'}, {id: 'parte', t: 'Parte', ico: 'doc', aviso: 1}, {id: 'partes', t: 'Oficina', ico: 'grafico'}, {id: 'taller', t: 'Taller', ico: 'llave', aviso: 1}, {id: 'personas', t: 'Personas', ico: 'personas'}, {id: 'izar', t: 'Antes de izar', oculto: 1}],
+  pintar(id, m, a){ (V[id] || V.parte)(m, a); setTimeout(() => { const o = K.$('.ca-top .md.on'), b = K.$('.ca-top .mds'); if (o && b && innerWidth < 760) b.scrollLeft = o.offsetLeft - b.offsetLeft - 16; }); }});
+
+K.$('#reset').onclick = () => { D = st.reset(); app.ir('parte'); K.toast('Datos como al principio'); };
+</script>
+</body></html>

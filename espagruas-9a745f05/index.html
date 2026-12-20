@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta de locodea. para Espagruas</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.hero h1{margin:22px 0 22px}
+.collage{position:relative;aspect-ratio:1.18}
+.collage .win{position:absolute;width:78%}
+.collage .win img{display:block;width:100%}
+.collage .w1{left:0;top:0}.collage .w2{right:0;top:30%;width:58%}.collage .w3{left:8%;bottom:0;width:52%}
+.find{display:flex;flex-direction:column;gap:10px}
+.find .src{font-size:12.5px;color:var(--faint);margin-top:auto}
+.sol{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.sol.inv{grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr)}.sol.inv>.txt{order:2}
+.sol .num{font-size:13.5px;font-weight:500;color:var(--mt)}
+.sol h3{margin:10px 0 14px}
+.hoy{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:18px 0;font-size:15.5px}
+.hoy b{font-weight:500}
+.lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.lista li{display:flex;gap:10px;font-size:15px}.lista li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m);margin-top:9px;flex:none}
+.prev{display:block;text-decoration:none;color:inherit}
+.prev img{display:block;width:100%}
+.prev:hover .win{transform:translateY(-3px)}.prev .win{transition:transform .22s var(--ease)}
+.arq{display:grid;grid-template-columns:1fr auto 1.1fr auto 1fr;gap:14px;align-items:stretch}
+.arq .col{display:flex;flex-direction:column;gap:10px}
+.arq .n{background:#fff;border-radius:var(--rf);box-shadow:var(--sh-card);padding:12px 14px;font-size:14.5px}
+.arq .n small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.arq .mid{background:var(--osc);color:#fff;border-radius:var(--rc);padding:18px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.arq .mid .n{background:rgba(255,255,255,.08);box-shadow:none;color:#fff}.arq .mid .n small{color:var(--on7)}
+.arq .ar{display:grid;place-items:center;color:var(--faint);font-size:22px}
+.fase{display:flex;flex-direction:column;gap:10px}
+.fase .k{width:40px;height:40px;border-radius:50%;background:var(--m);color:var(--mon);display:grid;place-items:center;font-weight:500}
+.glos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.glos div{padding:14px 0;border-bottom:1px solid var(--line)}.glos b{display:block;margin-bottom:2px}
+@media(max-width:900px){.hero,.sol,.sol.inv{grid-template-columns:1fr}.sol.inv>.txt{order:0}.arq{grid-template-columns:1fr}.arq .ar{transform:rotate(90deg)}.glos{grid-template-columns:1fr}.collage{margin-top:16px}}
+@media print{.collage{aspect-ratio:auto;height:330px}.sol,.sol.inv{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:18px 0;gap:22px;break-inside:avoid}.sol.inv>.txt{order:2}.sol h3{font-size:14pt}.hero{gap:24px}.band.pb{break-before:page}}
+.tiras{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:-34px 0 64px}.tiras.t3{grid-template-columns:repeat(3,1fr)}.tiras a{display:block;text-decoration:none;color:inherit}.tiras img{width:100%;display:block;border-radius:12px;box-shadow:0 0 0 1px rgba(30,24,18,.08),0 14px 30px -18px rgba(30,24,18,.35)}.tiras span{display:block;font-size:13.5px;color:var(--mut);margin-top:10px}
+@media(max-width:800px){.tiras,.tiras.t3{grid-template-columns:1fr}}
+.para{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 0;font-size:15.5px}.para b{font-weight:500}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.pasos{grid-template-columns:1fr}}
+@media print{.tiras{margin:6px 0 18px;grid-template-columns:1fr 1fr;gap:12px}.tiras.t3{grid-template-columns:repeat(3,1fr)}.tiras span{font-size:9pt;margin-top:4px}.pasos{grid-template-columns:repeat(3,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}.tiras,.sol{break-inside:avoid}}
+</style></head>
+<body>
+<div id="nav"></div>
+
+<!-- Portada -->
+<section class="band" style="padding-top:28px">
+<div class="wrap"><div class="panel grad" style="padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)">
+  <div class="hero">
+    <div>
+      <span class="chip">Propuesta de locodea. para Espagruas · diciembre de 2026</span>
+      <h1>Vuestras grúas, en digital y a medida.</h1>
+      <p class="lead">Vuestro programa de servicios hecho a medida, dentro de vuestro Microsoft 365: el gruista apunta horas, esperas y fotos, el encargado firma en obra y la oficina factura el mismo día. Os hemos preparado cuatro ejemplos con vuestra marca que funcionan, también en el móvil y sin instalar nada.</p>
+      <div class="row" style="margin-top:28px"><a class="btn lg" href="panel.html">Ver el Power BI <span class="ar">→</span></a><a class="btn g lg" href="#propuestas">Las cuatro propuestas</a></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="win w1"><div class="bar"><i></i><i></i><i></i><span>Power BI · Negocio</span></div><img src="capturas/panel-negocio.png" alt=""></div>
+      <div class="win w2"><div class="bar"><i></i><i></i><i></i><span>Power Apps · Parte del servicio</span></div><img src="capturas/app-parte.png" alt=""></div>
+      <div class="win w3"><div class="bar"><i></i><i></i><i></i><span>Claude con vuestros datos</span></div><img src="capturas/conecta.png" alt=""></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- Lo que hemos visto -->
+<section class="band" style="padding-top:24px">
+<div class="wrap">
+  <div class="sec-h"><span class="chip">Antes de proponer, hemos mirado</span><h2>Lo que hemos visto.</h2></div>
+  <div class="grid g3">
+    <div class="card find"><span class="ico">24</span><h4>Más de 6.500 servicios al año.</h4><p class="mut">Con servicio 24 horas. Cada servicio lleva sus horas, sus esperas y una firma que tiene que llegar a la factura.</p><span class="src">espagruas.es</span></div>
+    <div class="card find"><span class="ico">AH</span><h4>Casa nueva en La Garena.</h4><p class="mut">En 2025 la sede se mudó a Alcalá de Henares. Un cambio así es buen momento para ordenar cómo se trabaja.</p><span class="src">BORME · 24/09/2025</span></div>
+    <div class="card find"><span class="ico">100</span><h4>Una flota que crece.</h4><p class="mut">La última en llegar es una Liebherr LTM 1100-4.2. Con más grúas importa saber cuál deja más y cuál no da abasto.</p><span class="src">espagruas.es/actualidad</span></div>
+  </div>
+</div>
+</section>
+
+<!-- Propuestas -->
+<section class="band pb" id="propuestas" style="padding-top:24px">
+<div class="wrap">
+  <div class="sec-h"><span class="chip">Cuatro propuestas con vuestra marca</span><h2>Lo que os proponemos.</h2></div>
+
+  <div class="sol">
+    <div class="txt"><span class="num">01 · Power BI</span><h3>Lo que deja cada grúa, cada mañana.</h3>
+      <p class="mut">Facturación, ocupación de la flota y horas que se cobran, de Madrid y Granada, en un informe con vuestros colores que se actualiza solo.</p>
+      <div class="para"><b>Para</b><span>dirección, tráfico y administración.</span><b>Ganáis</b><span>veis qué grúa no da abasto y qué espera se regala, sin esperar al cierre del mes.</span></div>
+      <a class="btn" href="panel.html" style="margin-top:22px">Abrir el Power BI <span class="ar">→</span></a></div>
+    <a class="prev" href="panel.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Power BI · Negocio</span></div><img src="capturas/panel-negocio.png" alt="Power BI de negocio de Espagruas"></div></a>
+  </div>
+  <div class="tiras"><a href="panel.html?pagina=flota"><img src="capturas/panel-flota.png" alt=""><span>Flota: las de 50 a 70 t no dan abasto</span></a><a href="panel.html?pagina=horas"><img src="capturas/panel-horas.png" alt=""><span>Horas y clientes: de cada 10 horas, cuántas se cobran</span></a></div>
+
+  <div class="sol inv">
+    <div class="txt"><span class="num">02 · Power Apps</span><h3>El parte, firmado en obra.</h3>
+      <p class="mut">Vuestro programa de servicios a medida: el gruista apunta horas, esperas y fotos, el encargado firma en el móvil y la oficina factura el mismo día. Con dos apps más de nuestro catálogo: taller y personas.</p>
+      <div class="para"><b>Para</b><span>gruistas en el móvil, tráfico y la oficina.</span><b>Ganáis</b><span>la factura sale el mismo día y la espera queda firmada por el cliente.</span></div>
+      <a class="btn" href="app.html" style="margin-top:22px">Probar la app <span class="ar">→</span></a></div>
+    <a class="prev" href="app.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Power Apps · Parte del servicio</span></div><img src="capturas/app-parte.png" alt="App de servicios de Espagruas"></div></a>
+  </div>
+  <div class="tiras t3"><a href="app.html?modulo=partes"><img src="capturas/app-partes.png" alt=""><span>La oficina factura el mismo día</span></a><a href="app.html?modulo=taller"><img src="capturas/app-taller.png" alt=""><span>Taller: avisos de avería con foto</span></a><a href="app.html?modulo=personas"><img src="capturas/app-personas.png" alt=""><span>Personas: fichajes y guardias</span></a></div>
+
+  <div class="sol">
+    <div class="txt"><span class="num">03 · Claude y ChatGPT</span><h3>Preguntad a vuestra empresa.</h3>
+      <p class="mut">Conectamos vuestro programa de facturación, la agenda de tráfico y la app de servicios a Claude o a ChatGPT, de forma segura. Cada persona pregunta con sus palabras y la IA consulta, resume y prepara el trabajo.</p>
+      <div class="para"><b>Para</b><span>tráfico, administración y dirección, con sus permisos de siempre.</span><b>Ganáis</b><span>qué grúa está libre o qué partes faltan por firmar, en un minuto y sin llamadas.</span></div>
+      <a class="btn" href="conecta.html" style="margin-top:22px">Ver cómo funciona <span class="ar">→</span></a></div>
+    <a class="prev" href="conecta.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude con los datos de Espagruas</span></div><img src="capturas/conecta.png" alt="Claude conectado a los datos de Espagruas"></div></a>
+  </div>
+
+  <div class="sol inv">
+    <div class="txt"><span class="num">04 · La propuesta loca</span><h3>Del encargo al plan de izado, en un minuto.</h3>
+      <p class="mut">Contáis la maniobra con vuestras palabras y Claude elige la grúa de vuestra flota, la pluma y el contrapeso, y la enseña en 3D. Con un gemelo de la flota para probar la semana antes de que empiece.</p>
+      <div class="para"><b>Para</b><span>el departamento técnico y tráfico.</span><b>Ganáis</b><span>el técnico revisa y firma un borrador, y decisiones como otra grúa de 60 t llegan con números.</span></div>
+      <div class="row" style="margin-top:22px"><a class="btn" href="gemelo.html">Probar el planificador <span class="ar">→</span></a><a class="btn g" href="flota.html">Probar el gemelo de la flota</a></div></div>
+    <a class="prev" href="gemelo.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Planificador de izado con Claude</span></div><img src="capturas/gemelo.png" alt="Planificador de izado con Claude"></div></a>
+  </div>
+</div>
+</section>
+
+<!-- Cómo empezamos -->
+<section class="band" style="padding-top:24px">
+<div class="wrap">
+  <div class="sec-h"><span class="chip">Sin cambiar de programa</span><h2>Cómo empezamos.</h2><p class="lead">Todo vive en vuestro Microsoft 365: entráis con el usuario de siempre y los datos son vuestros.</p></div>
+  <div class="pasos">
+    <div class="card fase"><span class="k">1</span><h4>Una hora juntos.</h4><p class="mut">Os enseñamos los ejemplos y elegimos por dónde empezar.</p></div>
+    <div class="card fase"><span class="k">2</span><h4>Lo primero, funcionando.</h4><p class="mut">Con vuestros datos reales y el equipo formado.</p></div>
+    <div class="card fase"><span class="k">3</span><h4>Lo siguiente, cuando queráis.</h4><p class="mut">Cada paso se entrega terminado. Podéis parar en cualquier momento.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- Cierre -->
+<section class="band" style="padding-top:24px">
+<div class="wrap"><div class="panel noche" style="text-align:center">
+  <span class="chip">El siguiente paso</span>
+  <h2 style="margin:20px auto 16px;max-width:16ch">Una hora, sin compromiso.</h2>
+  <p class="lead" style="margin:0 auto">Vamos a vuestra base de Alcalá de Henares, os enseñamos los ejemplos con calma y salís con un plan por escrito, os encaje o no trabajar con nosotros.</p>
+  <div class="row" style="justify-content:center;margin-top:28px"><a class="btn od lg" href="mailto:info@locodea.com?subject=Reuni%C3%B3n%20Espagruas">Reservar la reunión <span class="ar">→</span></a><span style="color:var(--on7);font-size:14px">info@locodea.com · locodea.com</span></div>
+  <p class="small" style="color:var(--on7);margin-top:28px">locodea. es una consultora de Madrid especializada en Power Platform e inteligencia artificial para pymes.</p>
+</div></div>
+</section>
+<div id="foot"></div>
+<script>K.boot('propuesta');</script>
+</body></html>

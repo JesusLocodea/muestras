@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App de montajes · Zona Viva</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-app.js"></script>
+<style>
+/* Montaje de hoy: cuatro columnas, de la tienda al informe */
+.dia{grid-template-columns:1fr 1fr 1.08fr 1.08fr;align-items:stretch}
+.dia>.ca-card,.dia>.ca-hero{display:flex;flex-direction:column;min-width:0}
+.dia .ca-card{padding:20px 20px}
+.dia .ca-card h3{font-size:20px;margin-bottom:10px}
+.dia .ca-hero{padding:24px 22px}
+.dia .ca-hero h2{font-size:32px;margin:12px 0 14px}
+.dl{display:flex;flex-direction:column;gap:9px;font-size:14px;color:rgba(255,255,255,.82)}
+.dl div{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}.dl svg{width:18px;height:18px;opacity:.7;margin-top:1px}
+.pas{display:flex;flex-direction:column;gap:6px;margin:18px 0 16px}
+.pas div{display:flex;align-items:center;gap:10px;font-size:14px;background:rgba(255,255,255,.07);border-radius:14px;padding:8px 12px}
+.pas b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);flex:none}
+.pas .ok b{background:#4cc27a;color:#fff}.pas .mal b{background:#e0614a;color:#fff}.pas .on{box-shadow:inset 0 0 0 1.5px var(--m2)}
+.pas small{margin-left:auto;font-size:12px;color:rgba(255,255,255,.6)}
+.lbl{font-size:12px;font-weight:500;color:#8a837b;letter-spacing:.02em;margin:4px 0 2px}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid #f3eee8;cursor:pointer;font-size:14px;line-height:1.3}
+.ck:last-child{border-bottom:0}
+.ck i{width:24px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #cfc7bd;display:grid;place-items:center;color:#fff}
+.ck.on i{background:#2e7d4f;box-shadow:none}.ck.mal i{background:#fbe3de;box-shadow:inset 0 0 0 1.5px #e0614a;color:#b8432f}
+.ck small{display:block;color:#7a736c;font-size:12.5px;margin-top:2px}
+.ft{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#f3eef2}
+.ft svg{display:block;width:100%;height:100%}
+.ft .sl{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;padding:3px 8px;border-radius:6px}
+.ft .pc{position:absolute;right:8px;top:8px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ft.vacia{display:grid;place-items:center;text-align:center;color:#7a736c;font-size:13.5px;border:2px dashed #d9cfdc;cursor:pointer;background:#faf7fa}
+.ft .scan{position:absolute;left:0;right:0;height:3px;background:var(--m2);box-shadow:0 0 18px 4px rgba(254,206,1,.6);animation:scan 1.1s linear infinite}
+.ft .velo{position:absolute;inset:0;background:rgba(38,16,43,.35);display:grid;place-items:center;color:#fff;font-weight:500;font-size:14px}
+@keyframes scan{from{top:0}to{top:100%}}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dos .t{font-size:11.5px;color:#7a736c;margin-bottom:4px}
+.al{border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.35;margin-top:10px}
+.al.mal{background:#fbefec;color:#8f2f1f}.al.ok{background:#e6f2ea;color:#1f6b40}
+.doc{border-radius:16px;box-shadow:0 0 0 1px rgba(27,24,22,.08);overflow:hidden;font-size:12.5px}
+.doc .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:3px solid var(--m2)}
+.doc .hd img{height:22px}.doc .hd span{margin-left:auto;text-align:right;font-size:11px;color:#7a736c;line-height:1.25}
+.doc .bd{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.doc .th3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.doc .th3 .ft{border-radius:6px}
+.doc .ln{display:flex;gap:8px;align-items:center}
+.doc .ln i{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-style:normal;color:#fff;flex:none;background:#2e7d4f}
+.doc .ln i.no{background:#e0614a}
+.firma{height:96px;border-radius:14px;background:#f6f2ed;touch-action:none;width:100%;display:block;margin-top:6px}
+.sello{display:inline-flex;gap:8px;align-items:center;background:#e6f2ea;color:#1f6b40;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:500}
+/* Informe completo */
+.rep{background:#fff;border-radius:24px;box-shadow:0 0 0 1px rgba(27,24,22,.05);overflow:hidden}
+.rep .hd{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:4px solid var(--m2)}
+.rep .hd img{height:34px}
+.rep .bd{padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+.rep .datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;font-size:14px}
+.rep .datos span{display:block;color:#8a837b;font-size:12px}
+.rep .ff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rep .ff .t{font-size:12px;color:#7a736c;margin-bottom:5px;display:flex;justify-content:space-between}
+.rep .pl{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid #f1ece6}
+.rep .pl small{color:#7a736c;font-size:12.5px;display:block}
+.rep .pie{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding-top:4px}
+.rep .sig{font:italic 30px "Segoe Script","Brush Script MT",cursive;color:#1d2a6b;min-height:40px}.rep .sig img{height:54px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+/* Ruta */
+.mapa{border-radius:18px;overflow:hidden;background:#eef0f2}.mapa svg{display:block;width:100%}
+.para{display:grid;grid-template-columns:34px 58px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #f1ece6;cursor:pointer;font-size:14.5px}
+.para:last-child{border-bottom:0}
+.para .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff}
+.para small{display:block;color:#7a736c;font-size:12.5px}
+/* Incidencias y personas */
+.big4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big4 .ca-btn.xl{height:104px;flex-direction:column;gap:8px;font-size:17px;border-radius:26px}
+.big4 .ca-btn.xl svg{width:28px;height:28px}
+.sem{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:130px;margin-top:8px}
+.sem div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:#7a736c;height:100%;justify-content:flex-end}
+.sem i{width:100%;border-radius:10px;background:var(--m);opacity:.85}.sem .hoy i{background:var(--m2);opacity:1}
+.mt2{color:rgba(255,255,255,.75);font-size:15px;margin:16px 0}
+.tw{overflow-x:auto}
+#app .ca-hero .ca-btn.ac{background:var(--m2);color:#1b1816}
+#app .ca-btn.xl svg{width:26px;height:26px}
+.eq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.eq>div{background:#f8f5f8;border-radius:18px;padding:14px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;font-size:14px}
+.eq small{display:block;color:#7a736c;font-size:12.5px}
+@media (max-width:760px){.eq{grid-template-columns:1fr}}
+/* En el móvil: la app ocupa toda la pantalla, sin marco de tablet */
+@media (max-width:760px){
+  #app .ca-escala{height:auto!important;overflow:visible!important}
+  #app .ca-marco{width:auto!important;height:auto!important;transform:none!important;border-radius:26px;box-shadow:0 0 0 1px rgba(27,24,22,.08),0 20px 40px -28px rgba(27,24,22,.45)}
+  #app .ca-top{position:relative;left:auto;right:auto;top:auto;margin:10px;height:auto;border-radius:24px;flex-wrap:wrap;padding:10px 10px 8px 14px;gap:4px}
+  #app .ca-top .lg{height:26px;margin-right:0}
+  #app .ca-top .us{margin-left:auto}#app .ca-top .us>div{display:none}#app .ca-av{width:36px;height:36px}
+  #app .ca-top .mds{order:3;width:100%;overflow-x:auto;scrollbar-width:none;padding-top:6px}
+  #app .ca-top .mds::-webkit-scrollbar{display:none}
+  #app .ca-top .md{height:38px;padding:0 13px;font-size:13.5px;flex:none}
+  .nav li{flex:none}
+  #app .ca-tbl th:nth-child(2),#app .ca-tbl td:nth-child(2){display:none}
+  #app .ca-main{position:static;padding:4px 14px 18px;overflow:visible}
+  #app .ca-demo{position:static;display:inline-block;margin:0 14px 16px}
+  #app .ca-head{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:16px}
+  #app .ca-head .row{flex-wrap:wrap}#app .ca-head .ca-btn{flex:1;justify-content:center}
+  #app .ca-h1{font-size:32px}#app .ca-sub{font-size:14.5px}
+  #app .ca-kpis{grid-template-columns:1fr 1fr;gap:10px}#app .ca-kpi{padding:14px 16px;border-radius:20px}#app .ca-kpi .v{font-size:28px}
+  #app .ca-grid{grid-template-columns:1fr!important}
+  #app .ca-hero{padding:22px 20px;border-radius:26px}#app .ca-hero h2{font-size:30px}
+  #app .ca-item small{white-space:normal;max-width:none}
+  #app .ca-btn{height:52px}
+  #app .rep .datos{grid-template-columns:1fr 1fr}#app .rep .hd,#app .rep .bd{padding-left:16px;padding-right:16px}
+  #app .para{grid-template-columns:30px 50px 1fr}#app .para>.ca-tag{grid-column:3}
+  #app .big4 .ca-btn.xl{height:92px}
+}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="row sp" style="align-items:flex-end;margin-bottom:28px;gap:24px">
+    <div class="sec-h left" style="margin:0">
+      <span class="chip">Power Apps · app de montajes</span>
+      <h2>Cada montaje, con su informe.</h2>
+      <p class="lead">El montador lleva en el móvil la tienda del día, el checklist y las fotos. La app compara la foto con el diseño antes de que se vaya y, cuando firma el encargado, el informe le llega solo al cliente. Almacén y personas son apps de nuestro catálogo, con vuestra marca.</p>
+    </div>
+    <button class="btn s sm noprint" id="reset">Dejar como al principio</button>
+  </div>
+  <div id="app" data-captura></div>
+  <p class="small mut noprint" style="margin-top:14px;text-align:center">Funciona en el móvil sin instalar nada: abre esta página en el tuyo y verás la app a pantalla completa.</p>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Montajes · a medida</h4><p class="mut" style="margin-top:8px">La tienda del día, qué va y dónde, el checklist y las fotos de antes y después. Si algo no cuadra con el diseño, avisa antes de salir. Con la firma del encargado, el informe sale solo hacia la marca.</p></div>
+    <div class="card sand"><h4>Almacén · del catálogo</h4><p class="mut" style="margin-top:8px">Lo que hay que cargar en la furgoneta para la ruta de hoy, lo que vuelve de las tiendas y los recuentos de cada una de las treinta delegaciones.</p></div>
+    <div class="card sand"><h4>Personas · del catálogo</h4><p class="mut" style="margin-top:8px">Fichar desde la primera tienda, pedir vacaciones y ver quién está en cada ruta. Cumple el registro de jornada y el responsable aprueba desde Teams.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('app');
+/* ---------- Colores de cada campaña (marcas de demostración) y tipo de tienda ---------- */
+const COL = {'CP-26-142': ['#5b1a2e', '#d8b26e'], 'CP-26-151': ['#0f6e6a', '#e9f4f1'], 'CP-26-147': ['#14171c', '#3b82f6'], 'CP-26-149': ['#a3122a', '#f3c64a']};
+const TIPO = {'CP-26-142': 'perf', 'CP-26-151': 'farm', 'CP-26-147': 'tel', 'CP-26-149': 'super'};
+const camp = id => CAMPANAS.find(c => c.id === id) || {};
+const R = (x, y, w, h, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const TX = (x, y, t, s, f, o = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-family="Poppins,sans-serif" text-anchor="middle" ${o}>${t}</text>`;
+const frasco = (x, y, s, f, tapa) => R(x, y, 10 * s, 15 * s, f, `rx="${2 * s}" stroke="rgba(0,0,0,.18)" stroke-width=".6"`) + R(x + 3 * s, y - 5 * s, 4 * s, 5 * s, tapa);
+/* Fondos y piezas de cada tipo de tienda. box = dónde está la pieza en la foto (para comparar) */
+const FONDO = {
+  perf: () => R(0, 0, 400, 300, '#efe8e2') + R(0, 230, 400, 70, '#d9cfc4') + [0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="${i * 70 - 20}" y1="300" x2="${i * 58 + 20}" y2="230" stroke="#cbbfb2"/>`).join('') + R(0, 20, 24, 210, '#e2d9d0') + R(384, 10, 16, 220, '#e2d9d0'),
+  farm: () => R(0, 0, 400, 300, '#e9f0ee') + R(0, 232, 400, 68, '#d6dcd9') + R(262, 182, 134, 58, '#fbfbfb', 'stroke="#d5dcd9"') + R(258, 176, 142, 8, '#cfd9d5'),
+  tel: () => R(0, 0, 400, 300, '#eceef1') + R(0, 236, 400, 64, '#d3d7dd') + R(318, 0, 82, 236, '#dfe6ee') + [330, 360, 390].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="236" stroke="#c7d0da"/>`).join(''),
+  super: () => R(0, 0, 400, 300, '#f2eee8') + R(0, 234, 400, 66, '#d8d2ca') + R(0, 30, 96, 204, '#e7e1d9') + R(304, 30, 96, 204, '#e7e1d9') + [70, 120, 170].map(y => R(0, y, 96, 4, '#d0c8bd') + R(304, y, 96, 4, '#d0c8bd')).join('')
+};
+const PZ = {
+  perf: [
+    {box: [44, 20, 128, 164], dib: (a, b, off) => R(44, 20, 128, 164, '#c3c7cc', 'rx="3"') + R(48, 24, 120, 156, off ? '#2b1d22' : a) + (off ? '' : `<ellipse cx="108" cy="92" rx="56" ry="60" fill="${b}" opacity=".22"/>`) + R(93, 66, 30, 54, off ? '#4a3a40' : b, 'rx="7"') + R(101, 54, 14, 13, off ? '#4a3a40' : '#fff', 'opacity=".85"') + TX(108, 150, 'NAVIDAD', 17, off ? '#4d3c43' : '#fff', 'font-weight="600" letter-spacing="2"') + TX(108, 166, 'la nueva fragancia', 9, off ? '#4d3c43' : b),
+      antes: () => R(44, 20, 128, 164, '#c3c7cc', 'rx="3"') + R(48, 24, 120, 156, '#d8d1ca') + TX(108, 108, 'OTOÑO', 15, '#b4aaa0', 'font-weight="600" letter-spacing="2"')},
+    {box: [68, 180, 80, 70], dib: (a, b) => R(70, 192, 76, 48, a) + `<ellipse cx="108" cy="240" rx="38" ry="9" fill="${a}"/><ellipse cx="108" cy="192" rx="38" ry="9" fill="${b}"/><ellipse cx="108" cy="192" rx="33" ry="7" fill="#f6efe3"/>` + frasco(92, 172, 1.1, '#f3dcc8', b) + frasco(106, 168, 1.3, '#e9c3a5', b) + frasco(121, 174, 1, '#f8efe4', b),
+      antes: () => `<ellipse cx="108" cy="240" rx="38" ry="9" fill="none" stroke="#b9aea2" stroke-dasharray="4 4"/>` + TX(108, 228, 'aquí va el podium', 9, '#a99d90')},
+    {box: [204, 118, 176, 114], dib: (a, b) => R(204, 188, 176, 44, '#f6f2ee', 'stroke="#d5cdc4"') + R(208, 158, 168, 30, a) + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${214 + i * 28} 160 q6 14 0 26" stroke="rgba(255,255,255,.12)" fill="none"/>`).join('') + R(208, 157, 168, 2, b) + [0, 1, 2, 3, 4].map(i => frasco(222 + i * 31, 140, 1.1, ['#f3dcc8', '#e9c3a5', '#f8efe4', '#efd6bd', '#f6e6d7'][i], b)).join('') + R(204, 118, 176, 70, '#e3f0f4', 'opacity=".5" stroke="#c4d3d9"'),
+      antes: () => R(204, 188, 176, 44, '#f6f2ee', 'stroke="#d5cdc4"') + R(208, 158, 168, 30, '#d3cbc3') + R(204, 118, 176, 70, '#e3f0f4', 'opacity=".5" stroke="#c4d3d9"') + TX(292, 178, 'vitrina vacía', 10, '#9b9187')}
+  ],
+  farm: [
+    {box: [96, 14, 158, 216], dib: (a, b) => R(96, 14, 158, 40, a, 'rx="4"') + TX(175, 40, 'PIEL SANA', 16, '#fff', 'font-weight="600" letter-spacing="1.5"') + R(104, 54, 142, 176, '#f8f6f2', 'stroke="#d2cbc2"') + [92, 132, 172, 212].map(y => R(104, y, 142, 4, '#cfc8bf') + [0, 1, 2, 3, 4, 5].map(i => R(112 + i * 22, y - 22, 13, 22, '#fff', 'rx="3" stroke="#c9c4bd" stroke-width=".6"') + R(114 + i * 22, y - 26, 9, 5, a)).join('')).join(''),
+      antes: () => R(104, 54, 142, 176, '#f8f6f2', 'stroke="#d2cbc2"') + [92, 132, 172, 212].map((y, k) => R(104, y, 142, 4, '#cfc8bf') + [0, 1, 2, 3].map(i => R(118 + i * 28 + (k % 2) * 8, y - 18, 13, 18, ['#d9d4cc', '#cfd6d3', '#e1d6cd'][(i + k) % 3], 'rx="3"')).join('')).join('')},
+    {box: [104, 88, 142, 134], dib: (a) => [92, 132, 172, 212].map(y => R(104, y - 1, 142, 9, a) + TX(130, y + 6, '−20 %', 6.5, '#fff', 'font-weight="600"')).join(''), antes: () => ''},
+    {box: [292, 136, 84, 44], dib: (a, b) => R(296, 138, 76, 34, '#fff', `stroke="${a}" stroke-width="2" rx="3"`) + TX(334, 150, 'NUEVO', 8, a, 'font-weight="700"') + R(292, 170, 84, 8, a, 'rx="2"') + [0, 1, 2, 3].map(i => R(304 + i * 17, 154, 9, 16, '#fff', `rx="2" stroke="${a}" stroke-width=".8"`)).join(''), antes: () => ''}
+  ],
+  tel: [
+    {box: [28, 20, 240, 150], dib: (a, b) => R(28, 20, 240, 150, a) + `<circle cx="96" cy="95" r="46" fill="${b}" opacity=".9"/>` + R(82, 60, 28, 64, '#0b0d10', 'rx="6" stroke="#fff" stroke-width="2"') + TX(192, 92, 'NUEVO', 26, '#fff', 'font-weight="700"') + TX(192, 112, 'ya en tienda', 11, '#cfd8e6'),
+      antes: () => R(40, 30, 200, 130, '#d5d9df') + TX(140, 100, 'VERANO', 16, '#b6bcc5', 'font-weight="600"')},
+    {box: [150, 166, 150, 70], dib: (a, b) => R(150, 168, 150, 12, '#fff', 'stroke="#d0d4da"') + R(158, 180, 134, 56, a) + [0, 1, 2, 3].map(i => R(164 + i * 34, 160, 14, 9, '#0b0d10', 'rx="2"')).join('') + R(158, 196, 134, 3, b), antes: () => ''}
+  ],
+  super: [
+    {box: [110, 18, 180, 212], dib: (a, b) => R(106, 18, 188, 40, a, 'rx="4"') + TX(200, 45, 'NAVIDAD', 18, b, 'font-weight="700" letter-spacing="2"') + R(114, 58, 172, 172, '#f9f6f1', 'stroke="#d4ccc1"') + [96, 136, 176, 216].map(y => R(114, y, 172, 4, '#cfc6ba') + [0, 1, 2, 3, 4, 5].map(i => R(120 + i * 27, y - 24, 22, 24, i % 2 ? b : a, 'rx="2"') + R(120 + i * 27, y - 15, 22, 4, i % 2 ? a : b)).join('')).join(''),
+      antes: () => R(114, 58, 172, 172, '#f9f6f1', 'stroke="#d4ccc1"') + [96, 136, 176, 216].map(y => R(114, y, 172, 4, '#cfc6ba') + [0, 1, 2, 3].map(i => R(126 + i * 38, y - 20, 26, 20, '#d9d2c7', 'rx="2"')).join('')).join('')},
+    {box: [114, 92, 172, 132], dib: (a, b) => [96, 136, 176, 216].map(y => R(114, y - 1, 172, 9, b) + TX(140, y + 6, '2 x 1', 6.5, a, 'font-weight="700"')).join(''), antes: () => ''}
+  ]
+};
+let gid = 0;
+/* Dibuja la tienda: antes, referencia del diseño o foto de después (con las marcas de la comparación) */
+function escena(m, modo, o = {}){
+  const [a, b] = COL[m.camp] || ['#51245a', '#fece01'], t = TIPO[m.camp] || 'perf', P = PZ[t], id = 'e' + (++gid), dsp = modo === 'despues';
+  let g = FONDO[t]();
+  P.forEach((p, i) => { const falta = dsp && (o.faltan || []).includes(i), off = dsp && o.defecto === i;
+    g += `<g opacity="${o.solo != null && o.solo !== i ? .2 : 1}">${modo === 'antes' || falta ? p.antes(a, b) : p.dib(a, b, off)}</g>`; });
+  if (modo === 'ref' && o.nums !== false) P.forEach((p, i) => { const [x, y] = p.box; g += `<circle cx="${x + 4}" cy="${y + 4}" r="10" fill="#26102b" stroke="#fff" stroke-width="2"/>` + TX(x + 4, y + 8, i + 1, 11, '#fff', 'font-weight="700"'); });
+  if (o.solo != null) { const [x, y, w, h] = P[o.solo].box; g += R(x - 5, y - 5, w + 10, h + 10, 'none', 'rx="8" stroke="#fece01" stroke-width="4"'); }
+  let mk = '';
+  (o.marcas || []).forEach(k => { const [x, y, w, h] = P[k.i].box, c = k.ok ? '#12a150' : '#d64545', ly = y < 24 ? y + 4 : y - 20, tw = k.t.length * 6.1 + 18;
+    mk += R(x - 3, y - 3, w + 6, h + 6, k.ok ? 'none' : 'rgba(214,69,69,.14)', `rx="6" stroke="${c}" stroke-width="2.6" ${k.ok ? '' : 'stroke-dasharray="7 4"'}`) + R(x - 3, ly, tw, 17, c, 'rx="8.5"') + `<text x="${x + 6}" y="${ly + 12}" font-size="10.5" font-weight="600" fill="#fff" font-family="Poppins,sans-serif">${K.esc(k.t)}</text>`; });
+  const defs = `<defs><radialGradient id="v${id}" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs>`;
+  if (dsp) g = `<g transform="translate(4 3) rotate(-1.4 200 150) scale(1.04)">${g}${mk}</g>` + R(0, 0, 400, 300, '#ffb86b', 'opacity=".07"') + R(0, 0, 400, 300, `url(#v${id})`);
+  else if (modo === 'antes') g = `<g transform="translate(-3 2) rotate(1 200 150) scale(1.03)">${g}</g>` + R(0, 0, 400, 300, '#6b7a99', 'opacity=".06"') + R(0, 0, 400, 300, `url(#v${id})`);
+  else g += mk;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${defs}${g}</svg>`;
+}
+const corto = p => p.replace(/ (Ø|\d).*$/, '').replace('Tapizado de vitrina central', 'Vitrina').replace('Visual retroiluminado', 'Visual').replace('Podium giratorio', 'Podium').replace('Cabecera de góndola', 'Cabecera').replace('Expositor de sobremesa', 'Expositor').replace('Mesa de demostración', 'Mesa');
+const marcas = (m, mal) => m.piezas.map((p, i) => ({i, ok: !(mal && i === 0), t: (i + 1) + ' · ' + (mal && i === 0 ? 'apagado' : corto(p) + ' ✓')}));
+const ico = K.capp.ico;
+const CORTO = {'MT-26-4471': 'Gran almacén Castellana', 'MT-26-4472': 'Gran almacén Alcalá', 'MT-26-4475': 'Farmacia Centro Alcalá', 'MT-26-4476': 'Farmacia Torrejón Plaza', 'MT-26-4480': 'Telefonía C. C. Henares', 'MT-26-4483': 'Supermercado Guadalajara Sur'};
+const VERIF = ['Visual encendido y sin arrugas', 'Producto colocado según el planograma', 'Embalajes retirados y zona limpia'];
+const ini = {sel: 'MT-26-4472', mont: MONTAJES.map(m => { const h = m.estado === 'Hecho', c = m.estado === 'En curso';
+  return {...m, checks: m.piezas.map(() => h || c), verif: VERIF.map((_, i) => h || (c && i === 1)), antes: h || c, foto: h ? 'ok' : c ? 'mal' : null, ha: h ? '07:41' : c ? '10:06' : null, hf: h ? '09:04' : null, inc: m.inc.map(x => ({...x}))}; }),
+  carga: [
+    {p: 'Podium giratorio', t: 'Gran almacén Alcalá', u: 'B-03', ok: 1}, {p: 'Visual retroiluminado', t: 'Gran almacén Alcalá', u: 'B-04', ok: 1},
+    {p: '2 cabeceras de 100 cm', t: 'Dos farmacias', u: 'C-11', ok: 1}, {p: '8 regletas de balda', t: 'Dos farmacias', u: 'C-12', ok: 1},
+    {p: '2 expositores de sobremesa', t: 'Dos farmacias', u: 'C-14', ok: 0}, {p: 'Lona 300 × 200', t: 'Telefonía Henares', u: 'De fábrica', ok: 0, fab: 1},
+    {p: 'Cabecera de 120 cm', t: 'Supermercado Guadalajara', u: 'A-07', ok: 1}],
+  vac: {d: '28 al 31 de diciembre', estado: null}};
+const st = K.store('montajes2', ini); let D = st.get();
+const guardar = () => st.set(D), M = id => D.mont.find(x => x.id === id), cur = () => M(D.sel);
+const colE = e => ({'Hecho': '#2e7d4f', 'En curso': '#51245a', 'Incidencia': '#b8432f'})[e] || '#a59bab';
+const tg = e => `<span class="ca-tag ${({'Hecho': 'ok', 'En curso': 'm', 'Incidencia': 'mal', 'Pendiente': ''})[e] || ''}">${e === 'Hecho' ? 'Firmado' : e}</span>`;
+const firmadas = () => D.mont.filter(x => x.estado === 'Hecho').length;
+let app, comparando = false;
+const V = {};
+
+/* ---------- Montaje de hoy: la tienda, el checklist, las fotos y el informe al cliente ---------- */
+V.hoy = main => {
+  const m = cur(), c = camp(m.camp), hecho = m.estado === 'Hecho', nCk = m.checks.filter(Boolean).length + m.verif.filter(Boolean).length, tot = m.piezas.length + VERIF.length;
+  const listo = nCk === tot && m.foto === 'ok' && !hecho, sig = D.mont.find(x => x.estado === 'Pendiente' || x.estado === 'En curso' && x.id !== m.id);
+  const paso = hecho ? 4 : !m.antes ? 1 : nCk < tot || m.foto !== 'ok' ? (m.foto ? 3 : 2) : 4;
+  const P = [['Foto de antes', m.antes ? 'ok' : '', m.ha || ''], ['Checklist', nCk === tot ? 'ok' : '', nCk + ' de ' + tot], ['Foto de después', m.foto === 'ok' ? 'ok' : m.foto === 'mal' ? 'mal' : '', m.foto === 'mal' ? 'repetir' : ''], ['Firma e informe', hecho ? 'ok' : '', hecho ? m.hf : '']];
+  const fotoD = comparando ? `<div class="ft">${escena(m, 'despues', {defecto: 0})}<div class="velo">Comparando con el diseño…</div><div class="scan"></div></div>`
+    : m.foto ? `<div class="ft">${escena(m, 'despues', {marcas: marcas(m, m.foto === 'mal'), defecto: m.foto === 'mal' ? 0 : null})}<span class="sl">Después · ${m.foto === 'mal' ? '10:41' : m.hf || '10:47'}</span><span class="pc" style="color:${m.foto === 'mal' ? '#9b2727' : '#1f6b40'}">${m.foto === 'mal' ? '84' : '97'} % igual</span></div>`
+    : `<div class="ft vacia" data-foto>${ico('foto', 30)}<br>Haz la foto de después<br>desde el mismo sitio</div>`;
+  main.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Buenos días, Raúl.</h1><p class="ca-sub">Lunes 14 de diciembre · ${firmadas()} de ${D.mont.length} tiendas firmadas · 148 km por el Corredor del Henares</p></div><div class="row" style="gap:10px"><button class="ca-btn bl" data-ir="ruta">Tu ruta ${ico('flecha', 16)}</button><button class="ca-btn" data-ir="incid">${ico('aviso', 18)} Avisar de un problema</button></div></div>
+  <div class="ca-grid dia">
+    <div class="ca-hero"><div class="ey">${hecho ? 'Montaje cerrado' : 'Ahora · ' + m.hora}</div><h2>${K.esc(CORTO[m.id])}.</h2>
+      <div class="dl"><div>${ico('ruta')}<span>${K.esc(m.dir)}</span></div><div>${ico('personas')}<span>Encargada: ${K.esc(m.enc)}</span></div><div>${ico('doc')}<span>${K.esc(c.n.split(' · ')[0])} · ${K.esc(c.cliente)}</span></div></div>
+      <div class="pas">${P.map(([t, cl, s], i) => `<div class="${cl} ${paso === i + 1 && !hecho ? 'on' : ''}"><b>${cl === 'ok' ? '✓' : cl === 'mal' ? '!' : i + 1}</b>${t}<small>${s}</small></div>`).join('')}</div>
+      <div>${hecho && sig ? `<button class="ca-btn ac" style="width:100%;justify-content:center" data-sel="${sig.id}">Siguiente: ${K.esc(CORTO[sig.id])} ${ico('flecha', 16)}</button>` : `<button class="ca-btn" style="width:100%;justify-content:center;background:var(--m2);color:#1b1816" data-llamar>Llamar a ${K.esc(m.enc.split(' ')[0])}</button>`}</div></div>
+    <div class="ca-card"><h3>Checklist. <small>${nCk} de ${tot}</small></h3>
+      <div class="lbl">Qué va y dónde</div>${m.piezas.map((p, i) => `<label class="ck ${m.checks[i] ? 'on' : ''}" data-ck="${i}"><i>${m.checks[i] ? ico('check', 15) : ''}</i><span>${i + 1} · ${K.esc(p)}<small>${K.esc(m.donde[i])}</small></span></label>`).join('')}
+      <div class="lbl" style="margin-top:8px">Antes de irte</div>${VERIF.map((t, i) => `<label class="ck ${m.verif[i] ? 'on' : i === 0 && m.foto === 'mal' ? 'mal' : ''}" data-vf="${i}"><i>${m.verif[i] ? ico('check', 15) : i === 0 && m.foto === 'mal' ? '!' : ''}</i><span>${t}</span></label>`).join('')}</div>
+    <div class="ca-card"><h3>Fotos. <small>se comparan con el diseño</small></h3>${fotoD}
+      ${!comparando && m.foto === 'mal' ? `<div class="al mal"><b style="font-weight:600">El visual sale apagado.</b> Enciéndelo y repite la foto: así no hay que volver.</div>` : !comparando && m.foto === 'ok' ? `<div class="al ok"><b style="font-weight:600">Coincide con el diseño.</b> Las tres piezas están en su sitio.</div>` : ''}
+      <div class="dos"><div><div class="t">Diseño</div><div class="ft">${escena(m, 'ref')}</div></div><div><div class="t">Antes · ${m.ha || '—'}</div>${m.antes ? `<div class="ft">${escena(m, 'antes')}</div>` : '<div class="ft vacia" style="font-size:12px">Falta</div>'}</div></div>
+      ${m.foto === 'mal' && !comparando ? `<button class="ca-btn" style="margin-top:12px;justify-content:center" data-foto>${ico('foto')} Repetir la foto</button>` : ''}</div>
+    <div class="ca-card"><h3>Informe al cliente. <small><a href="#" data-ir="informe" style="color:inherit">verlo entero</a></small></h3>
+      <div class="doc"><div class="hd"><img src="marca/logo.png" alt="Zona Viva"><span>${K.esc(c.cliente)}<br>${K.esc(c.id)}</span></div><div class="bd">
+        <div><b style="font-weight:500">${K.esc(CORTO[m.id])}</b><div class="mut" style="font-size:11.5px">14 dic · ${m.ha || m.hora}${hecho ? ' a ' + m.hf : ''} · Raúl Medina</div></div>
+        <div class="th3"><div class="ft">${escena(m, 'ref', {nums: false})}</div><div class="ft">${m.antes ? escena(m, 'antes') : ''}</div><div class="ft">${m.foto === 'ok' ? escena(m, 'despues', {}) : ''}</div></div>
+        ${[[m.antes, 'Foto de antes'], [m.checks.every(Boolean), m.checks.filter(Boolean).length + ' de ' + m.piezas.length + ' piezas montadas'], [m.foto === 'ok', m.foto === 'mal' ? 'Foto de después: repetir' : 'Foto de después'], [hecho, hecho ? 'Firmado por ' + (m.firma || m.enc) : 'Firma de ' + m.enc]].map(([ok, t]) => `<div class="ln"><i class="${ok ? '' : 'no'}">${ok ? '✓' : '·'}</i>${K.esc(t)}</div>`).join('')}
+      </div></div>
+      ${hecho ? `<div style="margin-top:auto;padding-top:12px"><span class="sello">${ico('check', 16)} Enviado a las ${m.hf}</span></div>` : `<div class="small mut" style="margin-top:10px">Firma de ${K.esc(m.enc)}, con el dedo</div><canvas class="firma" id="firma"></canvas>
+      <button class="ca-btn ac" style="margin-top:10px;justify-content:center" id="enviar" ${listo ? '' : 'disabled'}>${ico('check', 18)} Firmar y enviar</button>`}</div>
+  </div>`;
+  K.$$('[data-ir]', main).forEach(b => b.onclick = e => { e.preventDefault(); app.ir(b.dataset.ir, b.dataset.ir === 'informe' ? m.id : undefined); });
+  K.$$('[data-sel]', main).forEach(b => b.onclick = () => { D.sel = b.dataset.sel; guardar(); app.ir('hoy'); });
+  K.$$('[data-ck]', main).forEach(b => b.onclick = e => { e.preventDefault(); if (hecho) return; m.checks[+b.dataset.ck] = !m.checks[+b.dataset.ck]; guardar(); app.ir('hoy'); });
+  K.$$('[data-vf]', main).forEach(b => b.onclick = e => { e.preventDefault(); if (hecho) return; const i = +b.dataset.vf; m.verif[i] = !m.verif[i]; guardar(); app.ir('hoy'); });
+  K.$$('[data-foto]', main).forEach(b => b.onclick = () => { if (!m.antes) { m.antes = true; m.ha = '10:06'; } comparando = true; app.ir('hoy');
+    setTimeout(() => { comparando = false; const ok = m.verif[0] || m.id !== 'MT-26-4472'; m.foto = ok ? 'ok' : 'mal'; if (ok) m.verif[0] = true; m.hf = null; guardar(); app.ir('hoy'); K.toast(ok ? 'Ahora sí: coincide con el diseño' : 'El visual sigue apagado: enciéndelo y marca la casilla'); }, 1400); });
+  const ll = K.$('[data-llamar]', main); if (ll) ll.onclick = () => K.toast('Llamando a ' + m.enc + ' (demostración)');
+  const cv = K.$('#firma', main);
+  if (cv) { const g = cv.getContext('2d'); cv.width = cv.clientWidth * 2; cv.height = 192; g.scale(2, 2); g.lineWidth = 2.2; g.lineCap = 'round'; g.strokeStyle = '#1d2a6b'; let d = false, fir = false;
+    cv.onpointerdown = e => { d = true; g.beginPath(); g.moveTo(e.offsetX, e.offsetY); }; cv.onpointermove = e => { if (d) { g.lineTo(e.offsetX, e.offsetY); g.stroke(); fir = true; } }; cv.onpointerup = cv.onpointerleave = () => d = false;
+    K.$('#enviar', main).onclick = () => { if (!fir) { K.toast('Falta la firma de ' + m.enc); return; } m.firmaImg = cv.toDataURL(); m.firma = m.enc; m.estado = 'Hecho'; m.hf = '10:52'; guardar(); K.toast('Informe enviado a ' + c.cliente + ' y a ' + c.gestor + ', su gestora'); app.ir('hoy'); }; }
+};
+
+/* ---------- El informe que recibe la marca ---------- */
+V.informe = (main, a) => {
+  const dflt = cur().estado === 'Hecho' ? cur() : D.mont.filter(x => x.estado === 'Hecho').pop() || cur();
+  const m = M(a.arg) || dflt, c = camp(m.camp), hecho = m.estado === 'Hecho', ya = cp => D.mont.filter(x => x.camp === cp && x.estado === 'Hecho').length, nh = c.hechas + ya(c.id) - MONTAJES.filter(x => x.camp === c.id && x.estado === 'Hecho').length;
+  const ph = (t, svg, pc) => `<div><div class="t"><span>${t}</span>${pc ? `<b style="color:#1f6b40;font-weight:600">${pc}</b>` : ''}</div><div class="ft">${svg || ''}</div></div>`;
+  main.innerHTML = `<button class="ca-btn bl sm" data-ir="hoy">← Montaje de hoy</button>
+  <div class="ca-head" style="margin-top:14px"><div><h1 class="ca-h1">Informe al cliente.</h1><p class="ca-sub">Así le llega a ${K.esc(c.cliente)} en cuanto firma la encargada. Nadie lo prepara.</p></div><div class="chips">${D.mont.filter(x => x.camp === m.camp).map(x => `<button class="ca-btn sm ${x.id === m.id ? '' : 'bl'}" data-rep="${x.id}">${K.esc(CORTO[x.id].replace('Gran almacén ', ''))}</button>`).join('')}</div></div>
+  <div class="ca-grid" style="grid-template-columns:1.7fr 1fr">
+    <div class="rep"><div class="hd"><img src="marca/logo.png" alt="Zona Viva"><div style="margin-left:auto;text-align:right"><b style="font-weight:500">${K.esc(c.cliente)}</b><div class="small mut">${K.esc(c.n)} · ${c.id}</div></div></div>
+      <div class="bd"><div class="datos"><div><span>Tienda</span>${K.esc(m.tienda)}</div><div><span>Ubicación</span>${K.esc(m.dir)}</div><div><span>Fecha y hora</span>14 dic 2026 · ${m.ha || m.hora}${hecho ? ' a ' + m.hf : ''}</div><div><span>Montador</span>Raúl Medina</div><div><span>Encargada de tienda</span>${K.esc(m.enc)}</div><div><span>Gestora de cuenta</span>${K.esc(c.gestor)}</div></div>
+        <div class="ff">${ph('Referencia del diseño', escena(m, 'ref'))}${ph('Antes', m.antes ? escena(m, 'antes') : '')}${ph('Después', m.foto === 'ok' ? escena(m, 'despues', {marcas: marcas(m, false)}) : '', m.foto === 'ok' ? '97 % igual' : '')}</div>
+        <div>${m.piezas.map((p, i) => `<div class="pl"><span style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:${m.checks[i] ? '#2e7d4f' : '#d9d2dc'}">${m.checks[i] ? '✓' : ''}</span><span>${i + 1} · ${K.esc(p)}<small>${K.esc(m.donde[i])}</small></span>${m.checks[i] ? '<span class="ca-tag ok">Montada</span>' : '<span class="ca-tag">Pendiente</span>'}</div>`).join('')}</div>
+        <div class="pie"><div><div class="small mut">Conformidad de la encargada</div><div class="sig">${m.firmaImg ? `<img src="${m.firmaImg}" alt="Firma">` : hecho ? K.esc(m.firma || m.enc) : '<span class="small mut" style="font-style:normal;font-family:inherit">Pendiente de firma</span>'}</div></div><div class="small mut" style="text-align:right">Hora y ubicación registradas por la app<br>Fotos con fecha, sin retoques</div></div></div></div>
+    <div class="ca-grid" style="align-content:start">
+      <div class="ca-hero"><div class="ey">${hecho ? 'Enviado' : 'Se envía al firmar'}</div><h2>${hecho ? 'A las ' + m.hf + '.' : 'Pendiente.'}</h2><p class="mt2">Por correo a la marca y a su gestora de cuenta, y guardado en la carpeta de la campaña en vuestro Microsoft 365. Al cerrar la última tienda sale el informe de toda la campaña.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[[nh + ' / ' + c.tiendas, 'tiendas de la campaña'], [nh, 'informes enviados solos']].map(([x, y]) => `<div style="background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px"><div style="font-size:26px;letter-spacing:-.04em">${x}</div><div style="font-size:12px;color:rgba(255,255,255,.6)">${y}</div></div>`).join('')}</div></div>
+      <div class="ca-card"><h3>Qué ve la marca.</h3>${[['Las fotos de antes y después', 'Con hora y ubicación de la tienda'], ['Qué se montó y dónde', 'Pieza a pieza, según la ficha de la campaña'], ['La firma de la encargada', 'Su conformidad, en la propia tienda'], ['Las incidencias, si las hay', 'Y cuándo se vuelve a la tienda']].map(([t, s]) => `<div class="ca-item ok" style="cursor:default;grid-template-columns:44px 1fr"><span class="ic">${ico('check')}</span><div><b>${t}</b><small>${s}</small></div></div>`).join('')}</div>
+    </div>
+  </div>`;
+  K.$$('[data-ir]', main).forEach(b => b.onclick = () => app.ir(b.dataset.ir));
+  K.$$('[data-rep]', main).forEach(b => b.onclick = () => app.ir('informe', b.dataset.rep));
+};
+
+/* ---------- Ruta del día por el Corredor del Henares ---------- */
+const PIN = {'MT-26-4471': [52, 118], 'MT-26-4472': [262, 82], 'MT-26-4475': [278, 98], 'MT-26-4476': [190, 104], 'MT-26-4480': [136, 118], 'MT-26-4483': [370, 44]};
+function mapa(h = 170){
+  const L = D.mont, pts = L.map(m => PIN[m.id]), hechos = L.filter(m => m.estado === 'Hecho').length, s = PIN[D.sel];
+  return `<div class="mapa"><svg viewBox="0 0 400 ${h}"><rect width="400" height="${h}" fill="#eef0f2"/><path d="M0 128 C80 120 140 116 200 104 S320 70 400 34" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 128 C80 120 140 116 200 104 S320 70 400 34" stroke="#f4d77c" stroke-width="5" fill="none"/>
+    ${TX(200, 92, 'A-2', 10, '#8a7b3a', 'font-weight="700"')}<path d="M40 30 C60 70 120 90 150 160" stroke="#fff" stroke-width="6" fill="none"/><path d="M230 160 C250 120 260 100 300 60" stroke="#fff" stroke-width="5" fill="none"/><circle cx="296" cy="${h - 30}" r="26" fill="#dfe8dc"/><circle cx="90" cy="40" r="30" fill="#dfe8dc"/>
+    ${TX(48, 146, 'Madrid', 10, '#6b7280')}${TX(262, 126, 'Alcalá de Henares', 10, '#6b7280')}${TX(186, 128, 'Torrejón', 10, '#6b7280')}${TX(360, 66, 'Guadalajara', 10, '#6b7280')}
+    <polyline points="${pts.slice(0, hechos + 1).map(p => p.join(',')).join(' ')}" fill="none" stroke="#51245a" stroke-width="3"/><polyline points="${pts.slice(hechos).map(p => p.join(',')).join(' ')}" fill="none" stroke="#51245a" stroke-width="2.4" stroke-dasharray="5 5" opacity=".6"/>
+    ${L.map((m, i) => { const [x, y] = PIN[m.id]; return `<g data-sel="${m.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="11" fill="${colE(m.estado)}" stroke="#fff" stroke-width="2.5"/>${TX(x, y + 4, i + 1, 11, '#fff', 'font-weight="700"')}</g>`; }).join('')}
+    <g transform="translate(${s[0] - 9},${s[1] - 34})"><rect width="18" height="12" rx="3" fill="#26102b"/><rect x="11" y="2" width="5" height="5" fill="#fece01"/></g></svg></div>`;
+}
+V.ruta = main => {
+  const L = D.mont, inc = L.filter(x => x.estado === 'Incidencia').length;
+  main.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Tu ruta de hoy.</h1><p class="ca-sub">Seis tiendas entre Madrid y Guadalajara · sales de la delegación de Alcalá a las 7:00</p></div><button class="ca-btn" data-sel="${D.sel}">Seguir con el montaje ${ico('flecha', 16)}</button></div>
+  <div class="ca-kpis">${K.capp.kpi('ruta', 'Tiendas', L.length, 'de 4 campañas')}${K.capp.kpi('check', 'Firmadas', firmadas(), 'informes ya en la marca')}${K.capp.kpi('aviso', 'Con incidencia', inc, 'la lona de telefonía', inc ? 'mal' : '')}${K.capp.kpi('camion', 'Kilómetros', '148', 'llegada prevista 19:10')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.15fr 1fr;align-items:start">
+    <div class="ca-card"><h3>El mapa. <small>toca una tienda</small></h3>${mapa(170)}</div>
+    <div class="ca-card"><h3>Las paradas.</h3>${L.map((x, i) => `<div class="para" data-sel="${x.id}"><span class="n" style="background:${colE(x.estado)}">${i + 1}</span><b style="font-weight:500">${x.hora}</b><div>${K.esc(CORTO[x.id])}<small>${K.esc(x.ciudad)} · ${x.piezas.length} piezas · ${K.esc(camp(x.camp).n.split(' · ')[0])}</small></div>${tg(x.estado)}</div>`).join('')}</div>
+  </div>`;
+  K.$$('[data-sel]', main).forEach(b => b.onclick = () => { D.sel = b.dataset.sel; guardar(); app.ir('hoy'); });
+};
+
+/* ---------- Incidencias: llegan a fábrica y a la gestora por Teams ---------- */
+V.incid = main => {
+  const m = cur(), li = D.mont.flatMap(x => x.inc.map(i => ({...i, x})));
+  main.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Incidencias.</h1><p class="ca-sub">Lo que avisas desde la tienda llega al momento a fábrica y a la gestora de cuenta, con la foto</p></div></div>
+  <div class="ca-grid" style="grid-template-columns:1fr 1.1fr;align-items:start">
+    <div class="ca-card"><h3>Avisar de un problema. <small>en ${K.esc(CORTO[m.id])}</small></h3><div class="big4">${[['caja', 'Falta material'], ['llave', 'Pieza rota'], ['aviso', 'Tienda cerrada'], ['foto', 'Otra cosa, con foto']].map(([i, t]) => `<button class="ca-btn bl xl" data-nueva="${t}">${ico(i, 28)}${t}</button>`).join('')}</div>
+      <p class="small mut" style="margin:14px 0 0">Falta material o pieza rota: fábrica recibe la orden de reposición. Tienda cerrada: el montaje se reprograma y la marca lo ve en su informe.</p></div>
+    <div class="ca-grid" style="align-content:start">
+      <div class="ca-hero"><div class="ey">En fábrica ahora</div><h2>Lona 300 × 200.</h2><div class="mt"><span>OF-26-0912</span><span>Centro 1 · impresión</span></div><p class="mt2">Llegó con la medida de la campaña anterior. Está en impresión y estará en la delegación a las 16:00, a tiempo para la tienda de telefonía.</p>
+        <div class="row" style="gap:10px"><button class="ca-btn ac" id="ok">${ico('check', 18)} Recogerla a las 16:00</button></div></div>
+      <div class="ca-card"><h3>Abiertas. <small>${li.length + 1}</small></h3><div class="ca-items">${li.map(i => K.capp.item({cls: 'mal', ico: 'aviso', t: i.tipo + ' · ' + CORTO[i.x.id], s: i.d, go: 'Ver'})).join('') || '<p class="mut">No hay incidencias abiertas.</p>'}
+        ${K.capp.item({cls: 'av', ico: 'reloj', t: 'Horario · Farmacia Centro Alcalá', s: 'Jorge pide montar antes de las 13:00, que abren al público', go: 'Ver'})}</div></div>
+    </div>
+  </div>`;
+  K.$$('[data-nueva]', main).forEach(b => b.onclick = () => { m.inc.unshift({tipo: b.dataset.nueva, d: 'Aviso enviado desde la tienda con foto', f: '2026-12-14'}); guardar(); K.toast(b.dataset.nueva === 'Tienda cerrada' ? 'Montaje reprogramado. La gestora lo ve en Teams' : 'Aviso enviado a fábrica y a la gestora por Teams, con la foto'); app.ir('incid'); });
+  K.$('#ok', main).onclick = () => K.toast('Apuntado: la recoges en la delegación a las 16:00');
+};
+
+/* ---------- Almacén de la delegación (catálogo) ---------- */
+V.almacen = main => {
+  const cg = D.carga, ok = cg.filter(x => x.ok).length, falta = cg.filter(x => !x.ok && !x.fab);
+  main.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Almacén.</h1><p class="ca-sub">Delegación Madrid Este · lo que cargas hoy y lo que vuelve de las tiendas</p></div><div class="ca-seg"><button class="on">Carga de hoy</button><button>Devoluciones</button><button>Recuento</button></div></div>
+  <div class="ca-kpis">${K.capp.kpi('caja', 'Para la ruta de hoy', cg.length + ' <small>bultos</small>', 'seis tiendas')}${K.capp.kpi('check', 'En la furgoneta', ok, 'comprobados con el móvil')}${K.capp.kpi('aviso', 'Faltan', falta.length, falta.length ? 'antes de salir' : 'todo cargado', falta.length ? 'mal' : '')}${K.capp.kpi('camion', 'Vuelven hoy', '3', 'cabeceras de otoño')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.5fr 1fr;align-items:start">
+    <div class="ca-card"><h3>Carga de la furgoneta. <small>toca para marcar</small></h3><div class="tw"><table class="ca-tbl"><thead><tr><th>Pieza</th><th>Para</th><th>Ubicación</th><th>Estado</th></tr></thead><tbody>${cg.map((x, i) => `<tr class="cl" data-c="${i}"><td><b style="font-weight:500">${K.esc(x.p)}</b></td><td>${K.esc(x.t)}</td><td>${K.esc(x.u)}</td><td>${x.ok ? '<span class="ca-tag ok">Cargado</span>' : x.fab ? '<span class="ca-tag av">16:00</span>' : '<span class="ca-tag mal">Falta</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="ca-hero"><div class="ey">Antes de salir</div><h2>${falta.length ? 'Falta ' + falta.length + ' bulto.' : 'Todo cargado.'}</h2><p class="mt2">${falta.length ? 'Los expositores de sobremesa de las farmacias siguen en la estantería C-14. Sin ellos habría que volver a dos tiendas.' : 'La ruta de hoy sale completa. La lona la recoges a las 16:00.'}</p>
+      <p class="mt2" style="font-size:13.5px;color:rgba(255,255,255,.6);margin-top:0">Volver a una tienda por falta de material es la causa de una de cada tres vueltas.</p>
+      <div class="row" style="gap:10px;margin-top:6px">${falta.length ? `<button class="ca-btn ac" data-c="${cg.indexOf(falta[0])}">${ico('check', 18)} Ya lo he cargado</button>` : ''}<button class="ca-btn bl">${ico('buscar', 18)} Buscar en el almacén</button></div></div>
+  </div>`;
+  K.$$('[data-c]', main).forEach(b => b.onclick = () => { const x = cg[+b.dataset.c]; if (x.fab) { K.toast('La lona llega de fábrica a las 16:00'); return; } x.ok = !x.ok; guardar(); app.ir('almacen'); });
+};
+
+/* ---------- Personas: fichajes y vacaciones (catálogo) ---------- */
+V.personas = main => {
+  const v = D.vac;
+  main.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Personas.</h1><p class="ca-sub">Tu jornada, tus vacaciones y quién está en cada ruta</p></div><div class="ca-seg"><button class="on">Mi jornada</button><button>Mi equipo</button><button>Calendario</button></div></div>
+  <div class="ca-grid" style="grid-template-columns:1.05fr 1fr">
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Estás trabajando</div><h2>3 h 34 min.</h2><div class="mt"><span>Entrada a las 7:12</span><span>en Gran almacén Castellana</span></div>
+      <p class="mt2" style="font-size:14px">Fichas al llegar a la primera tienda y al salir de la última, con la ubicación. Sin pasar por la delegación.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto"><button class="ca-btn bl xl" id="pausa">${ico('taza', 26)} Descanso</button><button class="ca-btn ac xl" id="salida">${ico('salir', 26)} Fichar salida</button></div></div>
+    <div class="ca-grid" style="align-content:start">
+      <div class="ca-card"><h3>La semana pasada. <small>32 h · el martes fue festivo</small></h3><div class="sem">${[['Lun 7', 8.1], ['Mar 8', 0], ['Mié 9', 9.1], ['Jue 10', 7.6], ['Vie 11', 7.2]].map(([d, h]) => `<div><i style="height:${Math.max(4, h * 11)}px;${h ? '' : 'opacity:.25'}"></i>${d}${h ? ' · ' + K.num(h, 1) + ' h' : ''}</div>`).join('')}</div></div>
+      <div class="ca-card"><h3>Vacaciones.</h3><div style="display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center"><span class="ca-av">RM</span><div><b style="font-weight:500">Del ${v.d}</b><div class="small mut">4 días · te quedan 9 este año</div></div>${v.estado ? `<span class="ca-tag ${v.estado === 'Pedidas' ? 'av' : 'ok'}">${v.estado}</span>` : `<button class="ca-btn sm" id="pedir">Pedirlas</button>`}</div>
+        <div class="small mut" style="margin-top:12px">La campaña de rebajas empieza el 28: en Madrid Este quedarían 9 montadores de 12, por encima del mínimo de 8.</div></div>
+    </div>
+  </div>
+  <div class="ca-card" style="margin-top:16px"><h3>Tu equipo hoy. <small>Madrid Este · 12 montadores</small></h3><div class="eq">${[['Raúl Medina', 'Gran almacén Alcalá', 'm', 'En ruta'], ['Lucía Ferrer', 'Farmacias de Coslada', 'm', 'En ruta'], ['Iván Soto', 'Duty free Barajas T4', '', 'De noche'], ['Marina Gil', 'Vuelve el 16', 'av', 'Vacaciones']].map(([n, s, c, e]) => `<div><span class="ca-av">${K.ini(n)}</span><div><b style="font-weight:500">${n}</b><small>${s}</small><span class="ca-tag ${c}" style="margin-top:6px">${e}</span></div></div>`).join('')}</div></div>`;
+  const p = K.$('#pedir', main); if (p) p.onclick = () => { v.estado = 'Pedidas'; guardar(); K.toast('Vacaciones pedidas. A tu coordinador le llega por Teams'); app.ir('personas'); };
+  K.$('#salida', main).onclick = () => K.toast('Salida fichada. Jornada de hoy: 3 h 34 min');
+  K.$('#pausa', main).onclick = () => K.toast('Descanso iniciado. Te avisamos a los 15 minutos');
+};
+
+app = K.capp.shell('#app', {usuario: {n: 'Raúl Medina', rol: 'Montador · Madrid Este'}, inicio: 'hoy', padre: {informe: 'hoy'},
+  modulos: [{id: 'hoy', t: 'Montaje de hoy', ico: 'hoy'}, {id: 'ruta', t: 'Ruta', ico: 'ruta'}, {id: 'incid', t: 'Incidencias', ico: 'aviso', aviso: 1}, {id: 'almacen', t: 'Almacén', ico: 'caja', aviso: 1}, {id: 'personas', t: 'Personas', ico: 'personas'}, {id: 'informe', t: 'Informe', oculto: 1}],
+  pintar(id, m, a){ (V[id] || V.hoy)(m, a); if (matchMedia('(max-width:760px)').matches && app) { const r = K.$('#app').getBoundingClientRect(); if (r.top < 0) scrollTo({top: scrollY + r.top - 10}); } }});
+
+K.$('#reset').onclick = () => { D = st.reset(); comparando = false; app.ir('hoy'); K.toast('Datos como al principio'); };
+</script>
+</body></html>

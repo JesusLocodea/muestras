@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diseña con Claude · Natysal</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pro.js"></script><script src="kit/k3d.js"></script>
+<style>
+.dz{display:grid;grid-template-columns:400px minmax(0,1fr);gap:18px;align-items:stretch}
+.dz .chat{height:640px}
+html.captura #chat .sugs{display:none}
+#v3{height:640px;min-height:0}
+.pre{display:flex;gap:6px;flex-wrap:wrap}
+.pre button{border:0;background:#fff;color:var(--ink);font:500 13px var(--font),sans-serif;padding:7px 12px;border-radius:var(--rb);cursor:pointer;box-shadow:var(--sh-card)}
+.pre button.on{background:var(--osc);color:#fff}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:18px;align-items:start}
+.res .card{padding:20px}
+.res h5{margin:0 0 10px;font-size:15px;font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}.kv span:nth-child(odd){color:var(--mut)}.kv span:nth-child(even){text-align:right}
+.tune{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px;background:var(--pan2);border-radius:var(--rc);padding:16px}
+.tune label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:500;color:var(--mut)}
+.tune input,.tune select{min-height:36px;padding:6px 10px;font-size:14px}
+.tune input[type=color]{padding:3px;height:36px}
+.ingt td,.ingt th{padding:7px 8px;font-size:13px}
+.ingt input{min-height:30px;width:84px;padding:3px 8px;font-size:13px;text-align:right}
+.avi{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.avi div{display:flex;gap:8px}.avi div::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m);margin-top:8px;flex:none}
+.avi .no::before{background:var(--bad)}.avi .wa::before{background:var(--warn)}
+details.json{margin-top:12px}details.json summary{cursor:pointer;font-size:13px;color:var(--mt);font-weight:500}
+details.json pre{background:var(--osc);color:#d7e9df;border-radius:var(--rf);padding:14px;font-size:12px;overflow:auto;max-height:280px;margin:8px 0 0}
+.sim{display:grid;grid-template-columns:300px minmax(0,1fr);background:#fff;border-radius:var(--rw);box-shadow:var(--sh-lift);overflow:hidden;margin-top:18px}
+.ctl{background:var(--pan2);border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.ctl label .v{color:var(--ink);font-weight:600}
+.ctl input[type=range]{min-height:0;padding:0;box-shadow:none;accent-color:var(--m);background:none}
+.escen{display:flex;flex-wrap:wrap;gap:6px}
+.escen button{border:0;background:var(--ms);color:var(--mt);font:500 13px var(--font),sans-serif;padding:7px 11px;border-radius:var(--rb);cursor:pointer}
+.escen button.on{background:var(--ink);color:#fff}
+.stage{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.flujo{position:relative;height:190px;border-radius:var(--rc);background:var(--g-noche);overflow:hidden}
+.flujo svg{position:absolute;inset:0;width:100%;height:100%}
+.sim .sb{gap:14px}.sim .st{padding:18px 20px}
+.gantt{position:relative;height:330px}
+.gantt svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:1100px){.dz,.res,.sim{grid-template-columns:1fr}.tune{grid-template-columns:repeat(2,1fr)}.kp{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="sec-h left" style="margin-bottom:28px">
+    <span class="chip">La propuesta loca · diseña con Claude</span>
+    <h2>De una frase a un producto.</h2>
+    <p class="lead">Resuelve las idas y vueltas entre comercial, técnico y producción cuando una marca os pide un complemento o un cosmético con su nombre. Lo escribe tal cual, Claude propone la fórmula dentro de los límites, el formato y el envase, y la página monta el envase en 3D con su etiqueta, la ficha técnica y lo que hace falta para fabricarlo. Después, el gemelo de la sala dice cuándo se puede entregar.</p>
+  </div>
+  <div data-captura>
+    <div class="dz">
+      <div id="chat"></div>
+      <div id="v3"><div class="hud"><div class="pre" id="pre"></div></div><div class="info" id="ficha3"></div></div>
+    </div>
+  </div>
+  <div class="tune" id="tune">
+    <label>Marca del cliente<input id="t-marca"></label>
+    <label>Nombre del producto<input id="t-nom"></label>
+    <label>Unidades por envase<select id="t-uds"></select></label>
+    <label>Unidades al día<select id="t-tomas"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+    <label>Envase<select id="t-env"></select></label>
+    <label>Color de la marca<input type="color" id="t-col"></label>
+  </div>
+  <div class="res">
+    <div class="card"><h5>Ficha técnica</h5><div class="kv" id="r-ficha"></div></div>
+    <div class="card"><h5 id="r-comp-t">Composición por dosis diaria</h5><div class="scroll"><table class="tbl ingt" id="r-comp"></table></div><p class="demo-note" style="margin-top:10px">% VRN: porcentaje del valor de referencia de nutrientes de la etiqueta. Los máximos son orientativos para la demostración; en el proyecto real salen de la tabla de vuestro técnico regulatorio.</p></div>
+    <div class="card"><h5>Declaraciones y avisos</h5><div class="avi" id="r-avi"></div>
+      <details class="json"><summary>Ver lo que devuelve Claude</summary><pre id="r-json"></pre></details></div>
+  </div>
+  <div class="card sand" style="margin-top:14px;padding:20px"><div class="row sp"><h5 style="margin:0;font-size:15px;font-weight:600">Materiales para un lote</h5><label class="row small mut" style="gap:8px">Tamaño de lote <input type="range" id="t-lote" min="5000" max="30000" step="1000" style="width:160px;min-height:0;padding:0;box-shadow:none;accent-color:var(--m)"> <b id="o-lote" style="color:var(--ink)"></b></label></div><div class="scroll"><table class="tbl" id="r-bom" style="margin-top:10px;font-size:13.5px"></table></div></div>
+
+  <div class="sec-h left" style="margin:64px 0 0">
+    <span class="chip">Y el gemelo de la sala</span>
+    <h3>¿Cuándo lo podemos entregar?</h3>
+    <p class="lead">La sala de fabricación GMP en el ordenador: pesada, mezcla, encapsulado o compresión, acondicionamiento y cuarentena hasta la liberación. Mete el pedido nuevo detrás de los lotes que ya hay y mira cuándo sale y qué sala lo frena.</p>
+  </div>
+  <div class="sim">
+    <aside class="ctl">
+      <div><div class="small mut" style="margin-bottom:8px">Escenarios</div><div class="escen" id="esc"></div></div>
+      <label>Envases del pedido nuevo <span class="v" id="o-ped"></span><input type="range" id="ped" min="10000" max="200000" step="5000"></label>
+      <label>Turnos de fabricación <span class="v" id="o-tur"></span><input type="range" id="tur" min="1" max="3" step="1"></label>
+      <label>Turnos de acondicionamiento <span class="v" id="o-tac"></span><input type="range" id="tac" min="1" max="3" step="1"></label>
+      <label>Velocidad de cada encapsuladora <span class="v" id="o-vel"></span><input type="range" id="vel" min="15000" max="60000" step="5000"></label>
+      <label>Días de cuarentena (microbiología) <span class="v" id="o-cua"></span><input type="range" id="cua" min="3" max="8" step="1"></label>
+      <label>El cliente lo quiere en <span class="v" id="o-plz"></span><input type="range" id="plz" min="15" max="45" step="5"></label>
+      <label class="check" style="flex-direction:row;color:var(--ink);font-weight:400"><input type="checkbox" id="ave"> Encapsulado 2 en mantenimiento</label>
+      <label class="check" style="flex-direction:row;color:var(--ink);font-weight:400"><input type="checkbox" id="ele"> Registro de lote electrónico</label>
+      <label class="check" style="flex-direction:row;color:var(--ink);font-weight:400"><input type="checkbox" id="inv"> Campaña de invierno de ProtecSapin</label>
+      <p class="demo-note" style="margin-top:auto">Modelo de demostración con capacidades orientativas. En el proyecto real se calibra con vuestros registros de lote y partes de sala.</p>
+    </aside>
+    <div class="stage">
+      <div class="flujo"><svg id="fsvg"></svg></div>
+      <div class="sb"><div class="st" style="grid-column:span 5" id="g-hero"></div><div class="st" style="grid-column:span 7"><h4 id="h-ring"></h4><div class="sub">Cuánto trabaja cada sala hasta que sale el pedido · por encima del 90 % es un cuello de botella</div><div id="g-ring"></div></div>
+      <div class="st" style="grid-column:span 12"><h4 id="h-acu"></h4><div class="sub">Envases del pedido nuevo ya liberados por calidad, acumulados por día laborable · la banda es el plazo que pide el cliente</div><div id="g-acu" style="min-height:230px"></div></div></div>
+      <div class="card" style="padding:16px"><h6 style="margin:0 0 4px;font-size:13px;font-weight:600">Plan de las próximas semanas por sala</h6><div class="small mut" style="margin-bottom:6px">Días laborables desde el lunes 14 de diciembre · en color, los lotes del pedido nuevo · la raya roja es la fecha que pide el cliente</div><div class="gantt"><svg id="gsvg"></svg></div></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Una línea nueva de negocio</h4><p class="mut" style="margin-top:8px">Ya hacéis la fórmula, el envase y la parte regulatoria de vuestra marca. Con esto, una marca de herbolario, una cadena de gimnasios o una parafarmacia ve su producto el mismo día que lo pide.</p></div>
+    <div class="card sand"><h4>Claude propone, el técnico decide</h4><p class="mut" style="margin-top:8px">Claude solo usa ingredientes de vuestra lista de materias primas aprobadas y declaraciones autorizadas. Si alguien pide que algo «cure» o «prevenga», lo quita y lo explica. La firma final es siempre de vuestro equipo técnico.</p></div>
+    <div class="card sand"><h4>Del diseño al lote</h4><p class="mut" style="margin-top:8px">La misma fórmula genera la lista de materiales, la orden de fabricación y el registro de lote electrónico con sus diez pasos. Y el gemelo dice qué fecha se puede prometer sin pisar los lotes que ya hay.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script type="module">
+K.boot('loca');
+const {escena, THREE} = await K3D.load();
+/* ---------- Materias primas aprobadas (demostración) y nutrientes ---------- */
+const MP = {
+  mg_bis: {n: 'Bisglicinato de magnesio', nut: {Mg: .14}}, mg_cit: {n: 'Citrato de magnesio', nut: {Mg: .16}}, p5p: {n: 'Piridoxal 5\'-fosfato (vitamina B6)', nut: {B6: .67}},
+  vitc: {n: 'Ácido L-ascórbico (vitamina C)', nut: {C: 1}}, zn: {n: 'Citrato de zinc', nut: {Zn: .31}}, d3: {n: 'Vitamina D3 (colecalciferol) 100.000 UI/g', nut: {D: 2.5}}, k2: {n: 'Vitamina K2 (menaquinona-7) al 0,2 %', nut: {K: 2}},
+  col: {n: 'Colágeno hidrolizado bovino', nut: {}, animal: true}, ah: {n: 'Ácido hialurónico', nut: {}}, aroma: {n: 'Aroma natural de limón', nut: {}}, stev: {n: 'Glucósidos de esteviol (edulcorante)', nut: {}},
+  celu: {n: 'Celulosa microcristalina (excipiente)', nut: {}}, estm: {n: 'Estearato de magnesio vegetal (antiaglomerante)', nut: {}},
+  asc: {n: 'Ácido ascórbico', nut: {}}, fer: {n: 'Ácido ferúlico', nut: {}}, vite: {n: 'Tocoferol (vitamina E)', nut: {}}, glic: {n: 'Glicerina', nut: {}}, agua: {n: 'Agua (aqua)', nut: {}}
+};
+const NUT = {Mg: ['Magnesio', 375, 'mg', 450, 'El magnesio contribuye a disminuir el cansancio y la fatiga.'], B6: ['Vitamina B6', 1.4, 'mg', 25, 'La vitamina B6 contribuye al funcionamiento normal del sistema nervioso.'],
+  C: ['Vitamina C', 80, 'mg', 1000, 'La vitamina C contribuye al funcionamiento normal del sistema inmunitario.'], Zn: ['Zinc', 10, 'mg', 25, 'El zinc contribuye al funcionamiento normal del sistema inmunitario.'],
+  D: ['Vitamina D', 5, 'µg', 50, 'La vitamina D contribuye al mantenimiento de los huesos en condiciones normales.'], K: ['Vitamina K', 75, 'µg', 200, 'La vitamina K contribuye al mantenimiento de los huesos en condiciones normales.']};
+const MEDICO = /(cur(e|en|ar|a)\b|trat(e|en|ar|a)\b|previen|prevenir|preveng|enfermedad|gripe|resfriad|ansiedad|depresi|insomnio|diabet|colesterol|tensi[oó]n arterial|artrosis|c[aá]ncer|covid)/i;
+/* Encargos preparados: lo que Claude devolvería en JSON */
+const PRE = {
+  mag: {encargo: 'Cápsulas de magnesio y vitamina B6, veganas, 60 unidades, para una cadena de herbolarios', marca: 'Raíz Verde (demo)', nombre: 'Magnesio + B6', formato: 'capsula', unidades: 60, tomas: 2, envase: 'frasco', color: '#2f6b4f', vegano: true, ing: [['mg_bis', 1000], ['mg_cit', 500], ['p5p', 2.1], ['celu', 40], ['estm', 8]]},
+  col: {encargo: 'Sticks bebibles de colágeno con vitamina C, sabor limón, caja de 20, para una cadena de gimnasios', marca: 'Pulso (demo)', nombre: 'Colágeno + Vitamina C', formato: 'stick', unidades: 20, tomas: 1, envase: 'sticks', color: '#c2410c', vegano: false, ing: [['col', 5000], ['vitc', 80], ['ah', 40], ['aroma', 150], ['stev', 20]]},
+  ser: {encargo: 'Sérum de vitamina C al 10 % en airless de 30 ml para una cadena de parafarmacias', marca: 'Lumen (demo)', nombre: 'Sérum Vitamina C 10 %', formato: 'serum', unidades: 30, tomas: 1, envase: 'airless', color: '#b45309', vegano: true, ing: [['asc', 10], ['fer', .5], ['vite', 1], ['ah', .2], ['glic', 5], ['agua', 83.3]]},
+  dk: {encargo: 'Vitamina D3 y K2 en comprimidos, 90 unidades, bote de vidrio ámbar', marca: 'Sólido (demo)', nombre: 'Vitamina D3 + K2', formato: 'comprimido', unidades: 90, tomas: 1, envase: 'frasco', ambar: true, color: '#1e3a8a', vegano: true, ing: [['d3', 8], ['k2', 37.5], ['celu', 180], ['estm', 3]]},
+  zn: {encargo: 'Unos comprimidos de zinc y vitamina C que prevengan la gripe, 30 unidades', marca: 'Escudo (demo)', nombre: 'Zinc + Vitamina C', formato: 'comprimido', unidades: 30, tomas: 1, envase: 'estuche', color: '#0f766e', vegano: true, quitado: 'que prevengan la gripe', ing: [['zn', 32], ['vitc', 500], ['celu', 150], ['estm', 4]]}
+};
+const ENV = {capsula: ['frasco', 'estuche'], comprimido: ['frasco', 'estuche'], stick: ['sticks'], serum: ['airless']};
+const ENVN = {frasco: 'Bote con etiqueta', estuche: 'Estuche con blíster', sticks: 'Caja de sticks', airless: 'Frasco airless'};
+const UDS = {capsula: [30, 60, 90, 120], comprimido: [30, 60, 90, 120], stick: [10, 20, 30], serum: [15, 30, 50]};
+let D = structuredClone(PRE.mag), preSel = 'mag';
+/* ---------- Cálculo de la ficha a partir del diseño ---------- */
+function calcula(d){
+  const cos = d.formato === 'serum', nut = {}, out = {nut: [], decl: [], avisos: [], fallos: []};
+  if (!cos) d.ing.forEach(([k, mg]) => Object.entries(MP[k].nut).forEach(([n, f]) => nut[n] = (nut[n] || 0) + mg * f));
+  out.nut = Object.entries(nut).map(([n, v]) => { const [nom, vrn, u, max, dec] = NUT[n]; return {n, nom, v, u, vrn: v / vrn * 100, max, ok: v <= max, dec}; });
+  const dosis = cos ? 0 : d.ing.reduce((a, [, mg]) => a + mg, 0), porUd = cos ? 0 : dosis / d.tomas;
+  out.dosis = dosis; out.porUd = porUd;
+  if (d.formato === 'capsula') { out.tam = porUd <= 500 ? 'Cápsula vegetal del 0' : porUd <= 800 ? 'Cápsula vegetal del 00' : porUd <= 1100 ? 'Cápsula vegetal del 000' : null; if (!out.tam) out.fallos.push(`No cabe en una cápsula: ${K.num(porUd, 0)} mg por cápsula. Sube a ${d.tomas + 1} cápsulas al día.`); if (!d.vegano) out.tam = out.tam && out.tam.replace('vegetal', 'de gelatina'); }
+  if (d.formato === 'comprimido') { out.tam = porUd <= 1500 ? `Comprimido oblongo de ${K.num(Math.round(porUd * 1.04), 0)} mg` : null; if (!out.tam) out.fallos.push('El comprimido pasa de 1.500 mg: conviene repartirlo en más unidades al día.'); }
+  if (d.formato === 'stick') out.tam = `Stick de ${K.num(dosis / 1000 * 1.05, 1)} g para disolver en agua`;
+  if (cos) out.tam = `Sérum fluido · ${d.unidades} ml`;
+  out.nut.filter(x => !x.ok).forEach(x => out.fallos.push(`${x.nom}: ${K.num(x.v, 1)} ${x.u} pasa del máximo de referencia (${x.max} ${x.u}).`));
+  out.nut.filter(x => x.vrn >= 15).forEach(x => out.decl.push(x.dec));
+  if (d.ing.some(([k]) => k === 'col')) out.decl.push('El colágeno no tiene declaraciones autorizadas: la de la vitamina C es la que se puede usar.');
+  if (cos) out.decl.push('Ayuda a mejorar el aspecto de la luminosidad de la piel (alegación cosmética, con estudio de soporte).');
+  if (d.vegano && d.ing.some(([k]) => MP[k].animal)) out.fallos.push('Se ha pedido vegano, pero el colágeno es de origen animal.');
+  if (d.quitado) out.fallos.unshift(`Se pidió «${d.quitado}». Un complemento no puede atribuirse prevenir, tratar o curar una enfermedad: se quita y se usan solo declaraciones autorizadas.`);
+  out.avisos = cos ? ['Uso externo. Evitar el contacto con los ojos.', 'Usar protección solar durante el día.', 'Evaluación de seguridad del producto cosmético y notificación en el portal europeo CPNP.'] : ['No superar la dosis diaria expresamente recomendada.', 'Los complementos alimenticios no deben utilizarse como sustitutos de una dieta equilibrada y variada y un estilo de vida saludable.', 'Mantener fuera del alcance de los niños más pequeños.', 'Comunicación de puesta en el mercado a la AESAN antes de vender.'];
+  return out;
+}
+/* ---------- Escena 3D del envase ---------- */
+const v = await escena('#v3', {cam: [3.6, 3.1, 7.2], mira: [0, 1.25, 0], gira: false, extension: 5, min: 4, max: 14, radioSuelo: 12});
+let G = v.grupo([0, 0, 0]);
+function etiqueta(d, w = 2048, h = 900, lado){
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), col = d.color, cos = d.formato === 'serum';
+  x.fillStyle = '#fbfaf7'; x.fillRect(0, 0, w, h); x.fillStyle = col; x.fillRect(0, h * .78, w, h * .22); x.fillRect(0, 0, w, h * .05);
+  const cx = w * .5, mw = lado ? w * .9 : w * .4, l = cx - mw / 2;
+  x.textAlign = 'center'; x.fillStyle = col; x.font = `700 ${h * .16}px Montserrat, sans-serif`; x.fillText(d.marca.replace(' (demo)', '').toUpperCase(), cx, h * .27, mw);
+  x.fillStyle = '#1b1816'; x.font = `600 ${h * .095}px Montserrat, sans-serif`; x.fillText(d.nombre, cx, h * .44, mw);
+  x.fillStyle = '#5b6b63'; x.font = `400 ${h * .055}px Montserrat, sans-serif`; x.fillText(cos ? 'Cosmético · uso externo' : 'Complemento alimenticio', cx, h * .54, mw);
+  const calc = calcula(d); x.fillText(cos ? d.ing.slice(0, 2).map(([k, p]) => MP[k].n + ' ' + K.num(p, 1) + ' %').join(' · ') : calc.nut.slice(0, 3).map(n => n.nom + ' ' + K.num(n.vrn, 0) + ' % VRN').join(' · '), cx, h * .63, mw);
+  x.font = `400 ${h * .04}px Montserrat, sans-serif`; x.fillText('Fabricado por Natysal, S.A. · Meco (Madrid)', cx, h * .72, mw);
+  x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = `600 ${h * .085}px Montserrat, sans-serif`; x.fillText(cos ? d.unidades + ' ml' : d.unidades + ' ' + ({capsula: 'cápsulas', comprimido: 'comprimidos', stick: 'sticks'})[d.formato], l, h * .92, mw);
+  if (d.vegano) { x.textAlign = 'right'; x.font = `500 ${h * .05}px Montserrat, sans-serif`; x.fillText('Apto vegano', l + mw, h * .91); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function unidad(d, pos, rot){
+  if (d.formato === 'capsula') return v.malla(new THREE.CapsuleGeometry(.11, .34, 6, 14), v.mat(d.vegano ? '#efe9dc' : '#f2d8a8', {rugo: .3, opacidad: d.vegano ? null : .92}), pos, {en: G, rot: [Math.PI / 2, 0, rot]});
+  const m = v.malla(new THREE.CylinderGeometry(.2, .2, .1, 32), v.mat('#f6f3ec', {rugo: .7}), pos, {en: G, rot: [0, rot, 0]}); m.scale.set(1.4, 1, .75); return m;
+}
+let anim = null;
+function construir(d){
+  v.scene.remove(G); G.traverse(o => { if (o.geometry) o.geometry.dispose(); }); G = v.grupo([0, 0, 0]); anim = null;
+  const tex = etiqueta(d), col = d.color;
+  if (d.envase === 'frasco') {
+    const cuerpo = d.ambar ? v.mat('#6b3410', {rugo: .12, metal: .1, opacidad: .9}) : v.mat('#f4f4f1', {rugo: .35});
+    v.cil(.95, .95, 2.3, cuerpo, [0, 1.15, 0], {en: G, seg: 64}); v.cil(.55, .95, .35, cuerpo, [0, 2.47, 0], {en: G, seg: 64}); v.cil(.55, .55, .18, cuerpo, [0, 2.72, 0], {en: G, seg: 48});
+    v.cil(.62, .62, .55, v.mat(col, {rugo: .5}), [0, 2.98, 0], {en: G, seg: 64}); for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; v.caja(.03, .5, .03, v.mat(col, {rugo: .5}), [Math.sin(a) * .625, 2.98, Math.cos(a) * .625], {en: G, sombra: false}); }
+    v.malla(new THREE.CylinderGeometry(.962, .962, 1.6, 96, 1, true, -Math.PI * .6, Math.PI * 1.2), new THREE.MeshStandardMaterial({map: tex, roughness: .55}), [0, 1.1, 0], {en: G});
+    [[1.5, .9, .4], [1.85, .6, 1.1], [1.25, 1.35, 2], [-1.45, 1, .3], [-1.75, .55, 2.5]].forEach(([x, z, r]) => unidad(d, [x, .11, z], r));
+  }
+  if (d.envase === 'estuche') {
+    const lado = v.mat('#fbfaf7', {rugo: .7}), cara = new THREE.MeshStandardMaterial({map: tex, roughness: .6}), tapa = v.mat(col, {rugo: .6});
+    v.malla(new THREE.BoxGeometry(2.8, 1.5, 1), [lado, lado, tapa, lado, cara, lado], [-.3, .75, -.2], {en: G});
+    const b = v.grupo([1.2, .07, 1.3], G); b.rotation.y = -.5; v.caja(1.4, .03, 2.6, v.mat('#cfd3d6', {metal: .9, rugo: .3}), [0, 0, 0], {en: b}); v.caja(1.4, .04, 2.6, v.mat('#e9f1ee', {rugo: .15, opacidad: .5}), [0, .04, 0], {en: b, sombra: false});
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) { const u = unidad(d, [0, 0, 0], 0); b.add(u); u.position.set(-.33 + j * .66, .1, -1 + i * .5); }
+  }
+  if (d.envase === 'sticks') {
+    const lado = v.mat('#fbfaf7', {rugo: .7}), cara = new THREE.MeshStandardMaterial({map: tex, roughness: .6}), tapa = v.mat(col, {rugo: .6});
+    v.malla(new THREE.BoxGeometry(2.4, 1.9, 1.2), [lado, lado, tapa, lado, cara, lado], [-.6, .95, -.3], {en: G});
+    const ts = etiqueta(d, 1400, 520, true);
+    [[1.3, -.15], [1.75, .05], [2.2, .25]].forEach(([x, r], i) => { const s = v.malla(new THREE.BoxGeometry(.55, 2.6, .05), [lado, lado, lado, lado, new THREE.MeshStandardMaterial({map: ts, roughness: .5}), lado], [x - .4, 1.32 + i * .02, .7 + i * .1], {en: G, rot: [0, -.3, r]}); });
+    v.cil(.55, .45, 1.4, v.mat('#dfeef5', {opacidad: .35, rugo: .05}), [-2, .7, 1], {en: G}); v.cil(.5, .42, .9, v.mat(col, {opacidad: .55, rugo: .2}), [-2, .48, 1], {en: G, sombra: false});
+  }
+  if (d.envase === 'airless') {
+    const cuerpo = v.mat('#f7f6f2', {rugo: .3});
+    v.cil(.48, .48, 2.3, cuerpo, [0, 1.15, 0], {en: G, seg: 64}); v.malla(new THREE.CylinderGeometry(.487, .487, 1.6, 96, 1, true, -Math.PI * .6, Math.PI * 1.2), new THREE.MeshStandardMaterial({map: etiqueta(d, 1200, 1400), roughness: .5}), [0, 1.15, 0], {en: G});
+    v.cil(.5, .5, .16, v.mat(col, {rugo: .4, metal: .3}), [0, 2.38, 0], {en: G, seg: 64}); v.cil(.3, .36, .35, v.mat('#ffffff', {rugo: .3}), [0, 2.62, 0], {en: G}); v.caja(.14, .1, .45, v.mat('#ffffff', {rugo: .3}), [0, 2.74, .25], {en: G});
+    const tapa = v.cil(.52, .52, .8, v.mat('#e8f1f4', {opacidad: .3, rugo: .05}), [1.4, .4, .6], {en: G, sombra: false});
+    [[1.25, 1.4], [-1.2, 1.1]].forEach(([x, z]) => v.esfera(.09, v.mat('#f5c46b', {rugo: .15, opacidad: .85}), [x, .05, z], {en: G, esc: [1.6, .35, 1.6]}));
+  }
+  G.rotation.y = .6;
+}
+/* ---------- Pintar ficha, composición, avisos y materiales ---------- */
+function pintar(){
+  const c = calcula(D), cos = D.formato === 'serum';
+  K.$('#t-marca').value = D.marca; K.$('#t-nom').value = D.nombre; K.$('#t-col').value = D.color;
+  K.$('#t-uds').innerHTML = UDS[D.formato].map(u => `<option ${u === D.unidades ? 'selected' : ''}>${u}</option>`).join(''); K.$('#t-tomas').value = D.tomas; K.$('#t-tomas').disabled = cos || D.formato === 'stick';
+  K.$('#t-env').innerHTML = ENV[D.formato].map(e => `<option value="${e}" ${e === D.envase ? 'selected' : ''}>${ENVN[e]}</option>`).join('');
+  const dias = cos ? Math.round(D.unidades / .35) : Math.floor(D.unidades / D.tomas);
+  K.$('#r-ficha').innerHTML = [['Marca', D.marca], ['Producto', D.nombre], ['Tipo', cos ? 'Cosmético' : 'Complemento alimenticio'], ['Formato', c.tam || '—'], ['Contenido', cos ? D.unidades + ' ml' : D.unidades + ' unidades'], ['Uso', cos ? 'Por la mañana, 3 o 4 gotas' : D.tomas + ' al día'], ['Duración', cos ? `unos ${Math.round(dias / 30)} meses` : dias + ' días'], ['Envase', ENVN[D.envase] + (D.ambar ? ' de vidrio ámbar' : '')], ['Vida útil', cos ? '12 meses tras abrir' : '24 meses'], ['Apto vegano', D.vegano && !D.ing.some(([k]) => MP[k].animal) ? 'Sí' : 'No'], ['Alérgenos', 'No contiene']].map(([a, b]) => `<span>${a}</span><span>${K.esc(b)}</span>`).join('');
+  K.$('#r-comp-t').textContent = cos ? 'Fórmula en porcentaje' : 'Composición por dosis diaria';
+  K.$('#r-comp').innerHTML = `<thead><tr><th>Ingrediente</th><th class="n">${cos ? '%' : 'mg'}</th><th>Aporta</th><th class="n">% VRN</th><th></th></tr></thead><tbody>` + D.ing.map(([k, mg], i) => { const n = Object.entries(MP[k].nut)[0], x = n && c.nut.find(y => y.n === n[0]);
+    return `<tr><td>${K.esc(MP[k].n)}</td><td class="n"><input type="number" step="any" data-i="${i}" value="${mg}"></td><td class="small mut">${x && Object.entries(MP[k].nut).length ? NUT[n[0]][0] : ''}</td><td class="n">${x ? K.num(mg * MP[k].nut[n[0]] / NUT[n[0]][1] * 100, 0) + ' %' : ''}</td><td>${x ? (x.ok ? '<span class="tag ok">Dentro</span>' : '<span class="tag bad">Excede</span>') : ''}</td></tr>`; }).join('') + `</tbody>` + (cos ? '' : `<tfoot><tr><td colspan="5" class="small mut" style="padding-top:10px">${c.nut.map(x => `${x.nom}: <b style="color:var(--ink)">${K.num(x.v, x.v < 10 ? 1 : 0)} ${x.u}</b> (${K.num(x.vrn, 0)} % VRN, máx. ${x.max} ${x.u})`).join(' · ')}</td></tr></tfoot>`);
+  K.$$('#r-comp input').forEach(i => i.onchange = () => { D.ing[+i.dataset.i][1] = Math.max(0, +i.value); actualizar(); });
+  K.$('#r-avi').innerHTML = c.fallos.map(f => `<div class="no">${K.esc(f)}</div>`).join('') + c.decl.map(f => `<div>${K.esc(f)}</div>`).join('') + c.avisos.map(f => `<div class="wa">${K.esc(f)}</div>`).join('') + '<div class="wa">Revisión final de la etiqueta por vuestro técnico regulatorio.</div>';
+  K.$('#r-json').textContent = JSON.stringify({encargo: D.encargo, marca: D.marca, producto: D.nombre, formato: D.formato, unidades: D.unidades, dosis_diaria: D.tomas, envase: D.envase, vegano: D.vegano, ingredientes: D.ing.map(([k, v]) => ({materia_prima: MP[k].n, [cos ? 'porcentaje' : 'mg_por_dosis']: v})), declaraciones: c.decl, avisos: c.fallos}, null, 2);
+  const L = +K.$('#t-lote').value; K.$('#o-lote').textContent = K.num(L) + ' envases';
+  const merma = 1.02, rows = cos ? D.ing.map(([k, p]) => [MP[k].n, K.num(L * D.unidades * 1.02 * p / 100 / 1000, 1) + ' kg']) : D.ing.map(([k, mg]) => [MP[k].n, K.num(L * D.unidades / D.tomas * mg * merma / 1e6, mg * L * D.unidades / D.tomas / 1e6 < 1 ? 3 : 1) + ' kg']);
+  if (D.formato === 'capsula') rows.push(['Cápsulas vacías', K.num(Math.round(L * D.unidades * merma)) + ' uds']);
+  rows.push([ENVN[D.envase] + (D.envase === 'estuche' ? ' y blísteres' : ''), K.num(Math.round(L * 1.01)) + ' uds'], ['Etiquetas o estuches impresos con lote', K.num(Math.round(L * 1.03)) + ' uds'], ['Prospectos', D.envase === 'estuche' || D.envase === 'sticks' ? K.num(Math.round(L * 1.02)) + ' uds' : 'No lleva']);
+  K.$('#r-bom').innerHTML = '<thead><tr><th>Material</th><th class="n">Cantidad con merma del 2 %</th></tr></thead><tbody>' + rows.map(([a, b]) => `<tr><td>${K.esc(a)}</td><td class="n">${b}</td></tr>`).join('') + '</tbody>';
+  K.$('#ficha3').innerHTML = `<div class="card" style="padding:16px 18px"><div class="row sp"><b>${K.esc(D.nombre)}</b><span class="tag ${c.fallos.length ? 'warn' : 'ok'}">${c.fallos.length ? c.fallos.length + ' aviso' + (c.fallos.length > 1 ? 's' : '') : 'Listo para el técnico'}</span></div><div class="small mut" style="margin-top:6px">${K.esc(D.marca)} · ${c.tam || ''} · ${ENVN[D.envase]}</div></div>`;
+  K.$$('#pre button').forEach(b => b.classList.toggle('on', b.dataset.k === preSel));
+  return c;
+}
+function actualizar(){ construir(D); const c = pintar(); planifica(); return c; }
+K.$('#pre').innerHTML = [['mag', 'Magnesio y B6'], ['col', 'Colágeno en sticks'], ['ser', 'Sérum vitamina C'], ['dk', 'D3 + K2'], ['zn', 'Zinc y C']].map(([k, t]) => `<button data-k="${k}">${t}</button>`).join('');
+K.$$('#pre button').forEach(b => b.onclick = () => aplicar(b.dataset.k));
+function aplicar(k){ preSel = k; D = structuredClone(PRE[k]); return actualizar(); }
+K.$('#t-marca').oninput = e => { D.marca = e.target.value; construir(D); pintar(); };
+K.$('#t-nom').oninput = e => { D.nombre = e.target.value; construir(D); pintar(); };
+K.$('#t-col').oninput = e => { D.color = e.target.value; construir(D); pintar(); };
+K.$('#t-uds').onchange = e => { D.unidades = +e.target.value; actualizar(); };
+K.$('#t-tomas').onchange = e => { D.tomas = +e.target.value; actualizar(); };
+K.$('#t-env').onchange = e => { D.envase = e.target.value; actualizar(); };
+K.$('#t-lote').value = 20000; K.$('#t-lote').oninput = () => pintar();
+
+/* ---------- Encargo libre: lo que Claude haría, en versión de demostración ---------- */
+function disenarTexto(q){
+  const t = q.toLowerCase(), base = /s[ée]rum|crema|facial/.test(t) ? 'ser' : /stick|sobre|bebible|col[aá]geno/.test(t) ? 'col' : /d3|vitamina d|k2/.test(t) ? 'dk' : /zinc/.test(t) ? 'zn' : 'mag';
+  const d = structuredClone(PRE[base]); d.encargo = q; d.quitado = null;
+  const m = t.match(MEDICO); if (m) d.quitado = q.slice(Math.max(0, m.index - 12), m.index + m[0].length + 14).trim();
+  if (/comprimid/.test(t) && d.formato === 'capsula') { d.formato = 'comprimido'; d.ing = d.ing.filter(([k]) => k !== 'celu').concat([['celu', 120]]); }
+  if (/c[aá]psul/.test(t) && d.formato === 'comprimido') d.formato = 'capsula';
+  const u = t.match(/(\d{2,3})\s*(unidades|c[aá]psulas|comprimidos|sticks|uds|ml)/); if (u) { const n = +u[1]; d.unidades = UDS[d.formato].reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a); }
+  if (/vegan/.test(t)) d.vegano = true; if (/ámbar|ambar|vidrio/.test(t)) d.ambar = true; if (/blíster|blister|estuche/.test(t) && ENV[d.formato].includes('estuche')) d.envase = 'estuche';
+  if (/zinc/.test(t) && !d.ing.some(([k]) => k === 'zn')) d.ing.unshift(['zn', 32]); if (/vitamina c/.test(t) && !d.ing.some(([k]) => k === 'vitc' || k === 'asc') && d.formato !== 'serum') d.ing.unshift(['vitc', 200]);
+  if (/b6/.test(t) && !d.ing.some(([k]) => k === 'p5p')) d.ing.splice(1, 0, ['p5p', 2.1]);
+  const mk = q.match(/marca\s+([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)/); if (mk) d.marca = mk[1] + ' (demo)';
+  preSel = null; D = d; return actualizar();
+}
+const resumen = c => `${D.nombre} para ${D.marca}: ${c.tam || D.formato}, ${D.unidades} ${D.formato === 'serum' ? 'ml' : 'unidades'}, ${ENVN[D.envase].toLowerCase()}. ${c.nut.length ? 'Aporta ' + c.nut.map(x => (x.nom.charAt(0).toLowerCase() + x.nom.slice(1)) + ' ' + K.num(x.v, x.v < 10 ? 1 : 0) + ' ' + x.u + ' (' + K.num(x.vrn, 0) + ' % VRN)').join(', ') + ' por dosis diaria.' : ''}${c.fallos.length ? ' Avisos: ' + c.fallos.join(' ') : ' Todo dentro de los límites de referencia.'}`;
+
+/* ---------- Gemelo de la sala GMP ---------- */
+const BASE = {ped: 30000, tur: 2, tac: 1, vel: 30000, cua: 5, plz: 30, ave: false, ele: false, inv: false};
+const ESC = [['Hoy', {}], ['Pedido grande de 150.000', {ped: 150000}], ['Grande con 2.º turno de acondicionamiento', {ped: 150000, tac: 2}], ['Avería en encapsulado', {ave: true}], ['Campaña de invierno', {inv: true}], ['Con registro electrónico', {ele: true}]];
+let S = {...BASE};
+const COLA = [['Magnesio Complex', 'comprimido', 18000, 60], ['ProtecSapin Vit. C', 'capsula', 22000, 60], ['Ashwagandha', 'capsula', 10000, 60], ['Harpasul Cáps.', 'capsula', 8000, 60]];
+const FEST = ['2026-12-25', '2027-01-01', '2027-01-06'];
+const fechaLab = n => { const d = new Date('2026-12-14T12:00'); let k = 0; while (k < Math.ceil(n)) { d.setDate(d.getDate() + 1); const s = d.toISOString().slice(0, 10); if (d.getDay() % 6 && !FEST.includes(s)) k++; } return d; };
+function simular(p, dis = D){
+  const h = 7, recurso = {mez: 0, enc1: 0, enc2: p.ave ? 1e9 : 0, com: 0, sti: 0, cos: 0, aco: 0}, uso = {mez: 0, enc: 0, com: 0, sti: 0, cos: 0, aco: 0};
+  const cola = (p.inv ? [['ProtecSapin 250 ml', 'liquido', 15000, 1], ['ProtecSapin Vit. C', 'capsula', 22000, 60]] : []).concat(COLA).map(([n, f, u, x]) => ({n, f, u, x, nuevo: false}));
+  const fN = dis.formato, xN = fN === 'serum' ? 1 : dis.unidades, loteMax = fN === 'serum' ? 12000 : 25000, nl = Math.ceil(p.ped / loteMax);
+  for (let i = 0; i < nl; i++) cola.push({n: dis.nombre + ' ' + (i + 1), f: fN, u: Math.round(p.ped / nl), x: xN, nuevo: true});
+  const rev = p.ele ? .5 : 2.5, plan = [];
+  cola.forEach(l => {
+    const tm = .5 / p.tur, s1 = recurso.mez, e1 = s1 + tm; recurso.mez = e1; uso.mez += tm;
+    let res, dur, lim = 3 / (h * p.tur);
+    if (l.f === 'capsula') { res = recurso.enc1 <= recurso.enc2 ? 'enc1' : 'enc2'; dur = l.u * l.x / (p.vel * h * p.tur); }
+    else if (l.f === 'comprimido') { res = 'com'; dur = l.u * l.x / (69000 * h * p.tur * .75); }
+    else if (l.f === 'stick') { res = 'sti'; dur = l.u * l.x / (9000 * p.tur); }
+    else { res = 'cos'; dur = l.u / (3500 * p.tur); }
+    const s2 = Math.max(e1, recurso[res]), e2 = s2 + dur + lim; recurso[res] = e2; uso[res.startsWith('enc') ? 'enc' : res] += dur + lim;
+    const da = l.u / (1100 * h * p.tac), s3 = Math.max(e2, recurso.aco), e3 = s3 + da; recurso.aco = e3; uso.aco += da;
+    const lib = e3 + p.cua + rev;
+    plan.push({...l, res, s1, e1, s2, e2, s3, e3, lib});
+  });
+  const nuevos = plan.filter(x => x.nuevo), fin = Math.max(...nuevos.map(x => x.lib)), H = Math.max(fin, ...plan.map(x => x.e3));
+  const capEnc = p.ave ? 1 : 2, U = {'Pesada y mezcla': uso.mez / H * 100, 'Encapsulado': uso.enc / (H * capEnc) * 100, 'Compresión': uso.com / H * 100, 'Acondicionamiento': uso.aco / H * 100};
+  if (uso.sti) U['Llenado de sticks'] = uso.sti / H * 100; if (uso.cos) U['Cosmética'] = uso.cos / H * 100;
+  const cuello = Object.entries(U).sort((a, b) => b[1] - a[1])[0][0];
+  return {plan, fin, lotes: nl, uso: U, cuello, ok: fin <= p.plz, retraso: Math.max(0, fin - p.plz)};
+}
+const ids = ['ped', 'tur', 'tac', 'vel', 'cua', 'plz'];
+let ult = null;
+function planifica(){
+  ids.forEach(k => K.$('#' + k).value = S[k]); ['ave', 'ele', 'inv'].forEach(k => K.$('#' + k).checked = S[k]);
+  K.$('#o-ped').textContent = K.num(S.ped); K.$('#o-tur').textContent = S.tur + (S.tur === 1 ? ' turno' : ' turnos'); K.$('#o-tac').textContent = S.tac + (S.tac === 1 ? ' turno' : ' turnos'); K.$('#o-vel').textContent = K.num(S.vel) + ' cápsulas/h'; K.$('#o-cua').textContent = S.cua + ' días'; K.$('#o-plz').textContent = S.plz + ' días laborables';
+  const r = simular(S); ult = r;
+  const fecha = K.fecha(fechaLab(r.fin), {day: 'numeric', month: 'long'}), mg = Math.round(S.plz - r.fin);
+  K.pro.hero('#g-hero', {l: 'Liberación del pedido', der: K.num(S.ped) + ' envases', v: fecha, pill: r.ok ? (mg > 0 ? mg + ' días de margen' : 'Justo a tiempo') : 'Se pasa ' + Math.ceil(r.retraso) + ' días', tono: r.ok ? (mg > 3 ? 'ok' : 'aviso') : 'mal',
+    sub: `${r.lotes} lotes de ${K.num(Math.round(S.ped / r.lotes))} envases · <b>${K.num(Math.ceil(r.fin))} días laborables</b> desde hoy. Lo que frena es <b>${r.cuello.toLowerCase()}</b>.`});
+  const U = Object.entries(r.uso).map(([n, u]) => ({n, v: Math.min(100, u), sub: n === r.cuello ? (u > 90 ? 'Cuello de botella' : 'La más justa') : u > 75 ? 'Justa' : 'Con holgura', estado: u > 90 ? 'mal' : u > 75 ? 'aviso' : 'ok'}));
+  K.$('#h-ring').textContent = `${r.cuello} es la sala más justa: ${K.num(Math.min(100, r.uso[r.cuello]), 0)} % ocupada.`;
+  K.pro.rings('#g-ring', {items: U});
+  const Hd = Math.ceil(Math.max(r.fin, S.plz)) + 2, nv = r.plan.filter(x => x.nuevo), acu = Array.from({length: Hd + 1}, (_, d) => nv.filter(x => x.lib <= d).reduce((a, x) => a + x.u, 0)), lab = acu.map((_, d) => { const f = fechaLab(d); return f.getDate() + '/' + (f.getMonth() + 1); });
+  const enPlazo = acu[Math.min(Hd, S.plz)], dFin = Math.min(Hd, Math.ceil(r.fin));
+  K.$('#h-acu').textContent = r.ok ? `El pedido entero está liberado ${mg > 0 ? mg + ' días antes de' : 'justo en'} la fecha del cliente.` : `En la fecha del cliente solo hay ${K.num(enPlazo)} de ${K.num(S.ped)} envases liberados.`;
+  K.pro.curve('#g-acu', {labels: lab, series: [{n: 'Envases liberados', v: acu}], fmt: v => K.num(Math.round(v)) + ' envases', fmtEje: v => K.k(v), bandas: [{de: 0, a: S.plz, t: 'Plazo del cliente · ' + S.plz + ' días'}],
+    umbrales: [{v: S.ped, t: 'Pedido · ' + K.num(S.ped), c: K.css('--osc'), pos: 'izq'}], notas: Math.abs(dFin - S.plz) < 4 ? [{i: dFin, t: 'Todo liberado · ' + lab[dFin]}] : [{i: dFin, t: 'Todo liberado · ' + lab[dFin]}, {i: S.plz, t: 'Fecha del cliente · ' + K.k(enPlazo)}]});
+  gantt(r); K.$$('#esc button').forEach(b => b.classList.toggle('on', JSON.stringify({...BASE, ...ESC[b.dataset.i][1]}) === JSON.stringify(S)));
+  return r;
+}
+function gantt(r){
+  const svg = K.$('#gsvg'), W = svg.clientWidth || 900, Hh = svg.clientHeight || 330; svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  const filas = [['mez', 'Pesada y mezcla'], ['enc1', 'Encapsulado 1'], ['enc2', 'Encapsulado 2'], ['com', 'Compresión'], ['sti', 'Llenado de sticks'], ['cos', 'Cosmética'], ['aco', 'Acondicionamiento'], ['cua', 'Cuarentena y liberación']].filter(([k]) => !['sti', 'cos'].includes(k) || r.plan.some(x => x.res === k));
+  const H = Math.ceil(Math.max(r.fin, S.plz) + 1), lw = 150, rh = (Hh - 24) / filas.length, X = d => lw + (W - lw - 10) * d / H, col = D.color, gris = '#c9cfcb';
+  let g = '';
+  for (let d = 0; d <= H; d += H > 40 ? 5 : 2) { const f = fechaLab(d); g += `<line x1="${X(d)}" x2="${X(d)}" y1="0" y2="${Hh - 20}" stroke="#eef1ef"/><text x="${X(d)}" y="${Hh - 6}" font-size="10.5" fill="#605e5c" text-anchor="middle">${f.getDate()}/${f.getMonth() + 1}</text>`; }
+  filas.forEach(([k, n], i) => { const y = i * rh; g += `<text x="${lw - 8}" y="${y + rh / 2 + 4}" font-size="11.5" fill="#323130" text-anchor="end">${n}</text>` + (k === 'enc2' && S.ave ? `<rect x="${X(0)}" y="${y + 5}" width="${X(H) - X(0)}" height="${rh - 10}" fill="url(#ray)" opacity=".6"/><text x="${X(.3)}" y="${y + rh / 2 + 4}" font-size="11" fill="#9b2727">En mantenimiento</text>` : '');
+    r.plan.forEach(l => { const [s, e] = k === 'mez' ? [l.s1, l.e1] : k === 'aco' ? [l.s3, l.e3] : k === 'cua' ? [l.e3, l.lib] : l.res === k ? [l.s2, l.e2] : [null]; if (s == null) return;
+      const c = l.nuevo ? col : gris, w = Math.max(2, X(e) - X(s));
+      g += `<rect x="${X(s)}" y="${y + 5}" width="${w}" height="${rh - 10}" rx="4" fill="${c}" opacity="${k === 'cua' ? .45 : 1}"><title>${K.esc(l.n)} · ${K.num(l.u)} envases</title></rect>` + (w > 60 && k !== 'mez' && k !== 'cua' ? `<text x="${X(s) + 6}" y="${y + rh / 2 + 4}" font-size="10.5" fill="${l.nuevo ? '#fff' : '#323130'}">${K.esc(l.n.length * 6 > w - 8 ? l.n.slice(0, Math.floor((w - 8) / 6)) + '…' : l.n)}</text>` : ''); }); });
+  g += `<line x1="${X(S.plz)}" x2="${X(S.plz)}" y1="0" y2="${Hh - 20}" stroke="#d64545" stroke-width="2" stroke-dasharray="5 3"/><text x="${X(S.plz) - 4}" y="12" font-size="11" fill="#d64545" text-anchor="end" font-weight="600">Fecha del cliente</text>`;
+  svg.innerHTML = `<defs><pattern id="ray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#f3c9c9"/></pattern></defs>` + g;
+}
+// Esquema animado de la sala: la etapa más ocupada se marca
+const fsvg = K.$('#fsvg'), ET = ['Materias primas', 'Pesada y mezcla', 'Encapsulado', 'Compresión', 'Acondicionamiento', 'Cuarentena', 'Liberado'];
+let pts = Array.from({length: 40}, (_, i) => ({x: i / 40, s: .6 + (i * 37 % 10) / 12}));
+function frame(){
+  const r = ult; if (r) {
+    const W = fsvg.clientWidth, H = fsvg.clientHeight; fsvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const xs = ET.map((_, i) => 56 + i * (W - 112) / (ET.length - 1)), y = H / 2 - 12, m = K.css('--m');
+    let g = `<line x1="${xs[0]}" y1="${y}" x2="${xs[6]}" y2="${y}" stroke="rgba(255,255,255,.14)" stroke-width="6" stroke-linecap="round"/>`;
+    pts.forEach(p => { p.x = (p.x + .0014 * p.s * (r.ok ? 1 : .6)) % 1; const X = xs[0] + p.x * (xs[6] - xs[0]), seg = Math.min(5, Math.floor(p.x * 6)), lento = ET[seg + 1] === r.cuello; g += `<circle cx="${X}" cy="${y + Math.sin(p.x * 40 + p.s * 9) * 4}" r="3" fill="${lento && r.uso[r.cuello] > 90 ? '#ff8a7a' : m}" opacity=".9"/>`; });
+    ET.forEach((e, i) => { const u = i === 0 ? 55 : i === 5 ? Math.min(100, S.cua / 8 * 100) : i === 6 ? 100 : (r.uso[e] || 0), cu = e === r.cuello, c = cu ? (u > 90 ? '#ff6b5a' : D.color) : 'rgba(255,255,255,.85)', R = 22, L = 2 * Math.PI * R;
+      g += `<circle cx="${xs[i]}" cy="${y}" r="${R + 7}" fill="${K.css('--osc')}"/><circle cx="${xs[i]}" cy="${y}" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle cx="${xs[i]}" cy="${y}" r="${R}" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="${L * u / 100} ${L}" transform="rotate(-90 ${xs[i]} ${y})" stroke-linecap="round"/>`
+        + `<text x="${xs[i]}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${i === 5 ? S.cua + 'd' : i === 6 ? '✓' : Math.round(u) + '%'}</text><text x="${xs[i]}" y="${y + 50}" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.75)">${e}</text>`
+        + (cu ? `<text x="${xs[i]}" y="${y - 40}" text-anchor="middle" font-size="12" font-weight="600" fill="${u > 90 ? '#ff8a7a' : '#fff'}">${u > 90 ? 'Cuello de botella' : 'La sala más justa'}</text>` : ''); });
+    fsvg.innerHTML = g;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+K.$('#esc').innerHTML = ESC.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
+K.$$('#esc button').forEach(b => b.onclick = () => { S = {...BASE, ...ESC[b.dataset.i][1]}; planifica(); });
+ids.forEach(k => K.$('#' + k).oninput = e => { S[k] = +e.target.value; planifica(); });
+['ave', 'ele', 'inv'].forEach(k => K.$('#' + k).onchange = e => { S[k] = e.target.checked; planifica(); });
+new ResizeObserver(() => ult && gantt(ult)).observe(K.$('#gsvg'));
+const resPlan = r => `pedido de ${K.num(S.ped)} envases en ${r.lotes} lotes; liberación el ${K.fecha(fechaLab(r.fin), {day: 'numeric', month: 'long'})} (${K.num(Math.ceil(r.fin))} días laborables), ${r.ok ? 'dentro' : 'fuera'} del plazo del cliente de ${S.plz} días; cuello de botella ${r.cuello} al ${K.num(r.uso[r.cuello], 0)} %`;
+
+/* ---------- Claude: diseña y planifica con herramientas ---------- */
+K.agent({el: '#chat', nombre: 'Diseña con Claude',
+  saludo: 'Hola. Cuéntame qué producto quiere la marca, como lo diría por teléfono: qué lleva, para quién, cuántas unidades y si tiene que ser vegano. Te propongo la fórmula, el formato y el envase, y te digo cuándo se puede fabricar.',
+  sugerencias: ['Cápsulas de magnesio y vitamina B6, veganas, 60 unidades', 'Sticks de colágeno con vitamina C, sabor limón, caja de 20', 'Unos comprimidos de zinc y vitamina C que prevengan la gripe', '¿Cuándo podríamos entregar 100.000 envases?'],
+  sistema: 'Eres el asistente de desarrollo de producto de Laboratorios Natysal, fabricante GMP de complementos alimenticios y dermocosmética en Meco. Con un encargo de una marca, usas la herramienta disenar_producto con una fórmula hecha solo con materias primas de la lista aprobada, dentro de los máximos de referencia, y eliges formato y envase. Nunca propones declaraciones de prevenir, tratar o curar enfermedades: si el encargo las pide, las quitas y lo explicas. Para plazos usas planificar_lotes. La decisión final es del técnico regulatorio de Natysal.',
+  contexto: 'Materias primas aprobadas: ' + Object.entries(MP).map(([k, m]) => k + ' = ' + m.n).join('; ') + '. Máximos de referencia por dosis diaria: ' + Object.values(NUT).map(n => n[0] + ' ' + n[3] + ' ' + n[2]).join(', ') + '.',
+  herramientas: [
+    {name: 'disenar_producto', etiqueta: 'diseño del producto', description: 'Construye el producto en la página (3D, ficha, composición, materiales) y devuelve el resumen con avisos. formato: capsula|comprimido|stick|serum; envase: frasco|estuche|sticks|airless; ing: lista de [clave de materia prima, mg por dosis diaria o % en sérum].', inputSchema: {type: 'object', properties: {marca: {type: 'string'}, nombre: {type: 'string'}, formato: {type: 'string'}, unidades: {type: 'number'}, tomas: {type: 'number'}, envase: {type: 'string'}, color: {type: 'string'}, vegano: {type: 'boolean'}, ambar: {type: 'boolean'}, ing: {type: 'array', items: {type: 'array'}}, quitado: {type: 'string'}}, required: ['nombre', 'formato', 'ing']},
+      execute: p => { D = {...structuredClone(PRE.mag), ...p, encargo: p.encargo || ''}; D.ing = (p.ing || []).filter(([k]) => MP[k]); if (!ENV[D.formato]) D.formato = 'capsula'; if (!ENV[D.formato].includes(D.envase)) D.envase = ENV[D.formato][0]; preSel = null; return resumen(actualizar()); }},
+    {name: 'planificar_lotes', etiqueta: 'gemelo de la sala', description: 'Simula la sala GMP con el producto diseñado. Parámetros opcionales: ped (envases), tur (1-3), tac (turnos de acondicionamiento 1-3), vel (cápsulas/h), cua (días de cuarentena), plz (días laborables que pide el cliente), ave, ele (registro electrónico), inv (campaña de invierno).', inputSchema: {type: 'object', properties: {ped: {type: 'number'}, tur: {type: 'number'}, tac: {type: 'number'}, vel: {type: 'number'}, cua: {type: 'number'}, plz: {type: 'number'}, ave: {type: 'boolean'}, ele: {type: 'boolean'}, inv: {type: 'boolean'}}}, execute: p => { S = {...BASE, ...p}; return resPlan(planifica()); }}
+  ],
+  demo: [
+    {si: /cu[aá]ndo|plazo|entreg|planific|fabricar/i, pasos: ['Simulando: pedido de 100.000 envases', 'Simulando: con segundo turno de acondicionamiento'], r: () => { const a = simular({...BASE, ped: 100000}); S = {...BASE, ped: 100000, tac: 2}; const b = planifica(); return `Con la sala como hoy, 100.000 envases de ${D.nombre} son ${a.lotes} lotes y se liberarían el ${K.fecha(fechaLab(a.fin), {day: 'numeric', month: 'long'})}: ${a.ok ? 'llega a tiempo' : 'se pasa ' + Math.ceil(a.retraso) + ' días laborables de lo que pide el cliente'}. Lo que frena es ${a.cuello.toLowerCase()} (${K.num(a.uso[a.cuello], 0)} % ocupada).\n\nCon un segundo turno de acondicionamiento la liberación pasa al ${K.fecha(fechaLab(b.fin), {day: 'numeric', month: 'long'})}. Te lo he dejado puesto en el gemelo de abajo.`; },
+      tarjeta: {titulo: 'Pedido de 100.000 envases', filas: [['Sala como hoy', 'ver gemelo'], ['Con 2.º turno de acondicionamiento', 'puesto en el gemelo'], ['Con registro electrónico', '2 días menos de revisión']], boton: 'Enviar la propuesta de fecha a comercial', aviso: 'Fecha propuesta enviada al canal de Comercial en Teams (demostración)'}},
+    {si: /grip|previen|preveng|cur[ae]|trat[ae]|enfermedad|insomnio|ansiedad/i, pasos: ['Revisando: declaraciones autorizadas', 'Diseñando: comprimidos de zinc y vitamina C'], r: () => { const c = aplicar('zn'); return `Te lo preparo, con un cambio importante: un complemento alimenticio no puede decir que previene la gripe ni ninguna otra enfermedad. He quitado esa parte.\n\nLo que sí se puede poner, porque está autorizado y la fórmula llega a la cantidad mínima, es que el zinc y la vitamina C contribuyen al funcionamiento normal del sistema inmunitario.\n\nPropuesta: ${resumen(c).split('. Avisos')[0]}.`; }, tarjeta: {titulo: 'Escudo (demo) · Zinc + Vitamina C', filas: [['Zinc', '9,9 mg · 99 % VRN'], ['Vitamina C', '500 mg · 625 % VRN'], ['Formato', 'Comprimido · estuche de 30'], ['Alegación pedida', 'Quitada: no autorizada']], boton: 'Mandar al técnico regulatorio', aviso: 'Propuesta enviada al técnico regulatorio para su revisión (demostración)'}},
+    {si: /magnesio|b6/i, pasos: ['Consultando: materias primas aprobadas', 'Diseñando: cápsulas de magnesio y B6'], r: () => { const c = aplicar('mag'); return `Propuesta para una cadena de herbolarios: dos fuentes de magnesio (bisglicinato y citrato) con vitamina B6 en forma activa, en cápsula vegetal para que sea apta para veganos.\n\n${resumen(c)}\n\nCon 2 cápsulas al día cabe en una cápsula del 00. Lo he puesto en bote con etiqueta porque es lo que más se ve en herbolario; si lo prefieren en blíster, cámbialo abajo.`; }},
+    {si: /col[aá]geno|stick/i, pasos: ['Consultando: materias primas aprobadas', 'Diseñando: sticks de colágeno'], r: () => { const c = aplicar('col'); return `Para un gimnasio, en sticks que se disuelven en agua: 5 g de colágeno hidrolizado, vitamina C, ácido hialurónico y aroma de limón, endulzado con estevia.\n\n${resumen(c)}\n\nOjo: el colágeno no tiene declaraciones autorizadas. La que se puede usar es la de la vitamina C. Y no puede ser vegano, porque el colágeno es de origen animal.`; }},
+    {si: /s[ée]rum|crema|facial/i, pasos: ['Diseñando: sérum de vitamina C'], r: () => { const c = aplicar('ser'); return `Sérum con vitamina C al 10 % y ácido ferúlico, en airless para que la vitamina C no se oxide. ${resumen(c)}\n\nAl ser cosmético necesita su evaluación de seguridad y la notificación en el portal europeo antes de venderse.`; }},
+    {si: /[\s\S]/, pasos: ['Leyendo el encargo', 'Diseñando con las materias primas aprobadas'], r: q => { const c = disenarTexto(q); return `He montado una primera propuesta con lo que me has contado. ${resumen(c)}\n\nRetoca abajo la marca, las unidades, el envase o las cantidades, y lo vuelvo a comprobar todo.`; }}
+  ]
+});
+actualizar();
+/* En la captura de la propuesta, Claude ya está trabajando en un encargo */
+if (/[?&]captura=1/.test(location.search)) setTimeout(() => { const b = K.$$('#chat .sugs button')[0]; b && b.click(); }, 300);
+</script>
+</body></html>

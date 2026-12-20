@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemelo de la flota · Espagruas</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pro.js"></script><script src="flota.js"></script>
+<style>
+.sim{display:grid;grid-template-columns:290px minmax(0,1fr);background:#fff;border-radius:var(--rw);box-shadow:var(--sh-lift);overflow:hidden}
+.ctl{background:var(--pan2);border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--mut)}
+.ctl label .v{color:var(--ink);font-weight:600}
+.ctl input[type=range]{min-height:0;padding:0;box-shadow:none;accent-color:var(--m);background:none}
+.ctl .check{flex-direction:row;color:var(--ink);font-weight:400;font-size:13px}
+.escen{display:flex;flex-wrap:wrap;gap:6px}
+.escen button{border:0;background:var(--ms);color:var(--mt);font:500 12.5px var(--font),sans-serif;padding:7px 11px;border-radius:var(--rb);cursor:pointer}
+.escen button.on{background:var(--ink);color:#fff}
+.stage{padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kp .kpi{padding:12px 14px;box-shadow:none;background:var(--pan2)}.kp .kpi .v{font-size:24px}.kp .kpi .l{font-size:12.5px}
+.diag{background:var(--g-noche,var(--osc));background:var(--osc);color:#fff;border-radius:var(--rf);padding:12px 16px;font-size:14px;display:flex;gap:12px;align-items:center}
+.diag b{color:#fff}
+.gantt{font-size:11.5px;border:1px solid var(--line);border-radius:var(--rf);overflow:hidden}
+.gantt .fila{display:grid;grid-template-columns:150px repeat(10,minmax(0,1fr));border-bottom:1px solid var(--line);min-height:27px;align-items:stretch}
+.gantt .fila:last-child{border:0}
+.gantt .cab{background:var(--pan2);font-weight:600;color:var(--mut)}
+.gantt .cab div{padding:6px 4px;text-align:center}
+.gantt .u{padding:4px 8px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);line-height:1.15}
+.gantt .u small{color:var(--faint);font-size:10.5px}
+.gantt .b{margin:3px 2px;border-radius:5px;padding:2px 6px;background:color-mix(in oklab,var(--m) 22%,#fff);color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:center}
+.gantt .b.urg{background:var(--m);color:#fff}
+.gantt .b.obra{background:var(--osc);color:#fff}
+.gantt .b.sobre{box-shadow:inset 3px 0 0 #e9a20b}
+.gantt .taller{margin:3px 2px;border-radius:5px;background:repeating-linear-gradient(45deg,#ebe7e4,#ebe7e4 6px,#f6f3f1 6px,#f6f3f1 12px);color:var(--mut);display:flex;align-items:center;padding:0 8px}
+.gantt .sep{border-left:1px dashed var(--line)}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.legend2 span{display:flex;gap:6px;align-items:center}.legend2 i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.fuera{display:flex;flex-wrap:wrap;gap:6px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;margin-top:24px;align-items:start}
+.ask .chat{height:540px}
+@media(max-width:1100px){.sim,.ask{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1440px">
+  <div class="sec-h left" style="margin-bottom:24px">
+    <span class="chip">Gemelo de la flota · simulador con Claude</span>
+    <h2>La semana, antes de que empiece.</h2>
+    <p class="lead">Que falte una grúa o un gruista con carnet B se puede ver antes de que empiece la semana. Esto es una copia de la base de Alcalá en el ordenador: quince máquinas, sus gruistas con su carnet y los servicios pedidos. Sube la demanda, manda una grúa al taller o quita gruistas y mira qué se queda fuera. O pregúntaselo a Claude.</p>
+  </div>
+  <div class="sim" data-captura>
+    <aside class="ctl">
+      <div><div class="small mut" style="margin-bottom:8px">Escenarios</div><div class="escen" id="esc"></div></div>
+      <label>Servicios pedidos <span class="v" id="o-dem"></span><input type="range" id="dem" min="70" max="150" step="5"></label>
+      <label>Llamadas urgentes del día <span class="v" id="o-urg"></span><input type="range" id="urg" min="0" max="40" step="5"></label>
+      <label>Gruistas de baja <span class="v" id="o-baj"></span><input type="range" id="baj" min="0" max="3" step="1"></label>
+      <div><div class="small mut" style="margin-bottom:6px">En el taller toda la semana</div><div class="stack" style="gap:6px" id="tall"></div></div>
+      <label class="check"><input type="checkbox" id="o250"> Obra fija con la 250 t toda la semana</label>
+      <p class="demo-note" style="margin-top:auto">Modelo de demostración por medias jornadas. En el proyecto real se alimenta de la agenda de tráfico, de los partes y del taller.</p>
+    </aside>
+    <div class="stage">
+      <div class="kp" id="kp"></div>
+      <div class="diag" id="diag"></div>
+      <div class="gantt" id="gantt"></div>
+      <div class="row sp" style="gap:12px;align-items:flex-start"><div class="legend2"><span><i style="background:color-mix(in oklab,var(--m) 22%,#fff)"></i>Servicio programado</span><span><i style="background:var(--m)"></i>Urgencia del día</span><span><i style="background:var(--osc)"></i>Obra fija</span><span><i style="background:#fff;box-shadow:inset 3px 0 0 #e9a20b;border:1px solid var(--line)"></i>Grúa mayor de lo pedido</span></div><div class="fuera" id="fuera"></div></div>
+    </div>
+  </div>
+  <div class="sb" style="margin-top:18px">
+    <div class="st" style="grid-column:span 7"><h4 id="h-uso"></h4><div class="sub">Medias jornadas con servicio de cada máquina en la semana simulada · las ocho más ocupadas · la etiqueta dice si le queda hueco</div><div id="c-uso"></div></div>
+    <div class="st" style="grid-column:span 5"><h4 id="h-dia"></h4><div class="sub">Servicios atendidos con flota propia cada día; la línea son los pedidos</div><div class="leg" style="margin-bottom:6px"><span><i style="background:var(--m);height:10px;width:12px"></i>Atendidos</span><span><i style="background:#2a2622"></i>Pedidos</span></div><div id="c-dia" style="min-height:250px"></div></div>
+  </div>
+  <div class="ask">
+    <div id="chat"></div>
+    <div class="stack" style="gap:16px">
+      <div class="card"><h4>Cómo responde Claude</h4><p class="mut" style="margin-top:8px">No adivina: lanza el simulador con lo que le cuentas, compara con la semana de hoy y explica qué se queda fuera y por qué. Los controles se mueven solos para que veas qué ha probado.</p></div>
+      <div class="card sand"><h4>Para decidir</h4><p class="mut" style="margin-top:8px">Si compensa contratar otro gruista con carnet B, cuándo mandar una grúa a la revisión o si se puede aceptar una obra larga sin dejar tirados a los clientes de siempre.</p></div>
+      <div class="card sand"><h4>Unido al planificador</h4><p class="mut" style="margin-top:8px">Cuando el planificador de izado propone una grúa, el gemelo dice si ese día está libre o cuál es la siguiente que cumple.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('flota');
+const B = SIMFLOTA.BASE, D = SIMFLOTA.DIAS;
+const ESC = [['Semana de hoy', {}], ['Pico de fin de año', {dem: 125}], ['Pico con tres bajas', {dem: 125, bajas: 3}], ['La 100 t también al taller', {taller: ['AP-120', 'AP-100']}], ['Obra fija con la 250 t', {obra250: true}], ['Más urgencias', {urg: 35}]];
+const TALL = ['IR-30', 'AP-100', 'AP-120', 'AP-160', 'CG-110'];
+let P = structuredClone(B);
+const base = SIMFLOTA.simular(B);
+K.$('#tall').innerHTML = TALL.map(id => `<label class="check"><input type="checkbox" data-t="${id}"> ${K.esc(FLOTA.find(g => g.id === id).n)}</label>`).join('');
+const dif = (a, b, u, inv) => { const x = a - b; if (Math.abs(x) < .5) return '<span class="d">igual que hoy</span>'; const bien = inv ? x < 0 : x > 0; return `<span class="d ${bien ? 'up' : 'down'}">${x > 0 ? '▲' : '▼'} ${K.num(Math.abs(x), 0)} ${u}</span>`; };
+function pintar(){
+  K.$('#dem').value = P.dem; K.$('#urg').value = P.urg; K.$('#baj').value = P.bajas;
+  K.$('#o-dem').textContent = Math.round(60 * P.dem / 100) + ' a la semana'; K.$('#o-urg').textContent = P.urg + ' %'; K.$('#o-baj').textContent = P.bajas ? P.bajas + (P.bajas === 1 ? ' gruista' : ' gruistas') : 'ninguno';
+  K.$$('#tall input').forEach(i => i.checked = P.taller.includes(i.dataset.t)); K.$('#o250').checked = P.obra250;
+  const r = SIMFLOTA.simular(P), fuera = r.lista.length;
+  K.$('#kp').innerHTML = [
+    ['Servicios pedidos', r.N, dif(r.N, base.N, 'frente a hoy')],
+    ['Con flota propia', K.pct(r.pctPropios, 0), dif(r.pctPropios, base.pctPropios, 'puntos')],
+    ['Se quedan fuera', fuera, `<span class="d ${fuera > base.lista.length ? 'down' : ''}">${r.sub} subcontratados · ${r.perdidos} perdidos</span>`],
+    ['Ocupación de grúas', K.pct(r.ocup, 0), dif(r.ocup, base.ocup, 'puntos')],
+    ['Ocupación de gruistas', K.pct(r.opUso, 0), dif(r.opUso, base.opUso, 'puntos', true)]
+  ].map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${d}</div>`).join('');
+  const cuello = FLOTA.find(g => g.id === r.cuello[0]);
+  K.$('#diag').innerHTML = `<span class="dot ${fuera > 4 ? 'bad' : fuera > 2 ? 'warn' : ''}"></span><span>${r.sinGruista >= 3 ? `<b>El cuello de botella son los gruistas.</b> ${r.sinGruista} servicios se quedan fuera aunque hay grúa libre: falta quien la lleve.` : fuera > 4 ? `<b>La flota no da para todo.</b> Las más ocupadas: ${r.cuello.map(id => FLOTA.find(g => g.id === id).n.toLowerCase()).join(', ')}.` : `<b>La semana sale con holgura.</b> La máquina más ocupada es la ${cuello.n.toLowerCase()} (${K.num(r.uso[cuello.id], 0)} %).`}</span>`;
+  // tablero
+  let h = `<div class="fila cab"><div class="u" style="background:none">Máquina</div>${D.map(d => `<div style="grid-column:span 2" class="sep">${d}</div>`).join('')}</div>`;
+  FLOTA.forEach(g => {
+    h += `<div class="fila"><div class="u"><b>${g.id}</b><small>${K.esc(g.n.replace('Autopropulsada', 'Autoprop.').replace('Camión grúa', 'Camión'))}</small></div>`;
+    if (r.taller.has(g.id)) h += `<div class="taller" style="grid-column:2 / span 10">En el taller: revisión del fabricante</div>`;
+    else { const t = r.tab[g.id]; let k = 0; while (k < 10) { const c = t[k]; if (!c) { h += `<div class="${k % 2 === 0 ? 'sep' : ''}" style="grid-column:${k + 2}"></div>`; k++; continue; } let len = 1; while (k + len < 10 && t[k + len] && t[k + len].n === c.n && !t[k + len].ini && c.n != null) len++; if (c.obra) { len = 10 - k; }
+      h += `<div class="b ${c.obra ? 'obra' : c.urgente ? 'urg' : ''} ${!c.obra && g.cap > c.req ? 'sobre' : ''}" style="grid-column:${k + 2} / span ${len}" title="${K.esc((c.trabajo || '') + ' · ' + c.mun + ' · pide ' + c.req + ' t')}">${K.esc(c.obra ? c.trabajo : c.mun)}</div>`; k += len; } }
+    h += '</div>';
+  });
+  K.$('#gantt').innerHTML = h;
+  K.$('#fuera').innerHTML = r.lista.slice(0, 8).map(s => `<span class="tag ${s.que === 'No atendido' ? 'bad' : 'warn'}" title="${K.esc(s.trabajo)}">${s.que} · ${s.req} t · ${D[s.dia].split(' ')[0]} · ${K.esc(s.mun)}</span>`).join('') + (r.lista.length > 8 ? `<span class="tag">y ${r.lista.length - 8} más</span>` : '');
+  const us = FLOTA.filter(g => r.uso[g.id] != null).map(g => ({n: g.n, sub: g.id + ' · ' + g.op, v: r.uso[g.id], chip: r.uso[g.id] >= 100 ? 'Sin hueco' : r.uso[g.id] >= 80 ? 'Justa' : 'Con hueco', tono: r.uso[g.id] >= 100 ? 'mal' : r.uso[g.id] >= 80 ? 'aviso' : 'ok'})).sort((a, b) => b.v - a.v);
+  const llenas = us.filter(x => x.v >= 100).length;
+  K.$('#h-uso').textContent = llenas ? `${llenas === 1 ? 'Una máquina se queda' : llenas + ' máquinas se quedan'} sin hueco: la primera, la ${us[0].n.toLowerCase()}.` : `La más ocupada es la ${us[0].n.toLowerCase()}, al ${K.num(us[0].v, 0)} %.`;
+  K.pro.rank('#c-uso', {filas: us.slice(0, 8), fmt: v => K.num(v, 0) + ' %', max: 100, iniciales: false});
+  const pf = r.porDia.map(x => x.pedido - x.atendido), peor = pf.indexOf(Math.max(...pf));
+  K.$('#h-dia').textContent = pf[peor] > 0 ? `El ${D[peor].split(' ')[0].toLowerCase().replace('lun', 'lunes').replace('mar', 'martes').replace('mié', 'miércoles').replace('jue', 'jueves').replace('vie', 'viernes')} se quedan fuera ${pf[peor]} servicios.` : 'Todos los días se atiende todo con flota propia.';
+  K.pro.columns('#c-dia', {labels: D, v: r.porDia.map(x => x.atendido), linea: {n: 'Pedidos', v: r.porDia.map(x => x.pedido)}, destacar: pf[peor] > 0 ? {i: peor, t: pf[peor] + ' fuera'} : null, fmt: v => K.num(v, 0) + ' servicios', fmtEje: v => K.num(v, 0)});
+  K.$$('#esc button').forEach(b => b.classList.toggle('on', JSON.stringify({...B, ...ESC[b.dataset.i][1]}) === JSON.stringify(P)));
+  return r;
+}
+K.$('#esc').innerHTML = ESC.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
+K.$$('#esc button').forEach(b => b.onclick = () => { P = {...structuredClone(B), ...structuredClone(ESC[b.dataset.i][1])}; pintar(); });
+K.$('#dem').oninput = e => { P.dem = +e.target.value; pintar(); }; K.$('#urg').oninput = e => { P.urg = +e.target.value; pintar(); }; K.$('#baj').oninput = e => { P.bajas = +e.target.value; pintar(); };
+K.$$('#tall input').forEach(i => i.onchange = () => { P.taller = K.$$('#tall input').filter(x => x.checked).map(x => x.dataset.t); pintar(); });
+K.$('#o250').onchange = e => { P.obra250 = e.target.checked; pintar(); };
+pintar();
+
+// Claude usa el gemelo como herramienta
+const resumen = r => `servicios pedidos ${r.N}; con flota propia ${K.num(r.pctPropios, 0)} %; subcontratados ${r.sub}; perdidos ${r.perdidos} (urgencias); fuera por falta de gruista ${r.sinGruista}; ocupación de grúas ${K.num(r.ocup, 0)} %; ocupación de gruistas ${K.num(r.opUso, 0)} %; máquinas más ocupadas ${r.cuello.join(', ')}`;
+const aplicar = c => { P = {...structuredClone(B), ...c}; return pintar(); };
+K.agent({el: '#chat', nombre: 'Gemelo de la flota',
+  saludo: 'Hola. Soy el gemelo de la base de Alcalá. Pregúntame qué pasaría si sube el trabajo, se va una grúa al taller o faltan gruistas, y lo simulo.',
+  sugerencias: ['¿Llegamos con el pico de fin de año?', '¿Y si en el pico se ponen de baja tres gruistas?', '¿Podemos aceptar una obra de toda la semana con la 250 t?', '¿Qué pasa si la de 100 t también va al taller?'],
+  sistema: 'Eres el gemelo digital de la flota de Espagruas en Alcalá de Henares (grúas móviles con operador). Para responder SIEMPRE usas la herramienta simular_semana con los parámetros que correspondan y comparas con la semana de hoy (60 servicios, 15 % de urgencias, sin bajas, la autopropulsada de 120 t en el taller). Explica en lenguaje de tráfico y da una recomendación concreta.',
+  contexto: 'Hoy: ' + resumen(base),
+  herramientas: [{name: 'simular_semana', etiqueta: 'gemelo de la flota', description: 'Simula una semana de servicios en la base de Alcalá. Parámetros opcionales: dem (% de la demanda normal, 70-150), urg (% de urgencias, 0-40), bajas (gruistas de baja, 0-3), taller (lista de ids de máquinas en taller, por ejemplo AP-120, AP-100), obra250 (la 250 t fija toda la semana). Devuelve indicadores.', inputSchema: {type: 'object', properties: {dem: {type: 'number'}, urg: {type: 'number'}, bajas: {type: 'number'}, taller: {type: 'array', items: {type: 'string'}}, obra250: {type: 'boolean'}}}, execute: p => resumen(aplicar(p))}],
+  demo: [
+    {si: /baja|gruistas/i, pasos: ['Simulando: pico de fin de año', 'Simulando: pico con tres gruistas de baja'], r: () => { const a = SIMFLOTA.simular({...B, dem: 125}), r = aplicar({dem: 125, bajas: 3}); return `Con el pico de fin de año y tres gruistas de baja la cosa cambia: con flota propia se atiende el ${K.num(r.pctPropios, 0)} % y se quedan fuera ${r.lista.length} servicios. De ellos, ${r.sinGruista} se pierden por falta de gruista aunque la grúa está libre: la ocupación de grúas es solo del ${K.num(r.ocup, 0)} %.\n\nEl cuello de botella no son las máquinas, son las personas. Recomendación: tener localizado un gruista de refuerzo con carnet A para diciembre y no dar vacaciones a dos del mismo carnet la misma semana.`; }, tarjeta: {titulo: 'Pico de fin de año', filas: [['Con la plantilla completa', K.num(SIMFLOTA.simular({...B, dem: 125}).pctPropios, 0) + ' %'], ['Con tres gruistas de baja', K.num(SIMFLOTA.simular({...B, dem: 125, bajas: 3}).pctPropios, 0) + ' %']], boton: 'Enviar la comparación a dirección', aviso: 'Comparación enviada al canal de Dirección en Teams (demostración)'}},
+    {si: /pico|fin de a|navidad|llegamos/i, pasos: ['Simulando: 25 % más de servicios'], r: () => { const r = aplicar({dem: 125}); return `Con un 25 % más de servicios (${r.N} en la semana) llegáis: el ${K.num(r.pctPropios, 0)} % se hace con flota propia y solo ${r.lista.length} se quedan fuera, casi todos urgencias de grúas pequeñas a primera hora.\n\nLas más justas son la ${FLOTA.find(g => g.id === r.cuello[0]).n.toLowerCase()} y la ${FLOTA.find(g => g.id === r.cuello[1]).n.toLowerCase()}. Son las primeras a las que conviene buscar refuerzo.`; }},
+    {si: /250|obra.*semana|aceptar/i, pasos: ['Simulando: la 250 t fija toda la semana'], r: () => { const r = aplicar({obra250: true}); return `Se puede aceptar. Con la 250 t fija en una obra toda la semana se sigue atendiendo el ${K.num(r.pctPropios, 0)} % con flota propia, igual que hoy.\n\nEl coste está en los gruistas con carnet B: uno queda fijo en la obra y los demás llegan al ${K.num(r.opB, 0)} % en algún turno. Si entra otro servicio de más de 130 t esa semana, habrá que subcontratarlo o mover un gruista de Granada.`; }},
+    {si: /100 t|taller|revisi/i, pasos: ['Simulando: la 100 t y la 120 t en el taller'], r: () => { const r = aplicar({taller: ['AP-120', 'AP-100']}); return `Con la 100 t y la 120 t en el taller a la vez, la semana aún sale: ${K.num(r.pctPropios, 0)} % con flota propia. Lo que cambia es que la 160 t hace trabajos de 100 t y las autopropulsadas pasan al ${K.num(r.ocupAuto, 0)} % de ocupación: más gasoil y desgaste para el mismo trabajo.\n\nSi la revisión se puede partir, mejor no tener las dos paradas la misma semana.`; }}
+  ]
+});
+</script>
+</body></html>

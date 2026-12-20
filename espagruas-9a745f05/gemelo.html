@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planificador de izado con Claude · Espagruas</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pro.js"></script><script src="kit/k3d.js"></script><script src="grua.js"></script>
+<style>
+.pz{display:grid;grid-template-columns:370px minmax(0,1fr);background:#fff;border-radius:var(--rw);box-shadow:var(--sh-lift);overflow:hidden}
+.pz .ctl{background:var(--pan2);border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.pz textarea{min-height:92px;font-size:14px}
+.encs{display:flex;flex-wrap:wrap;gap:6px}
+.encs button{border:0;background:var(--ms);color:var(--mt);font:500 12.5px var(--font),sans-serif;padding:6px 11px;border-radius:var(--rb);cursor:pointer}
+.encs button.on{background:var(--ink);color:#fff}
+.pasos{display:flex;flex-direction:column;gap:5px;min-height:20px}
+.pasos span{align-self:flex-start;font-size:12px;color:var(--mt);background:var(--ms);padding:4px 10px;border-radius:99px}
+.ent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:12.5px;background:#fff;border-radius:var(--rf);padding:10px 12px;box-shadow:var(--sh-card)}
+.ent b{display:block;font-size:14px;font-weight:600}
+.ret{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.ret label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);font-weight:500}
+.ret label .v{color:var(--ink);font-weight:600}
+.ret input[type=range]{min-height:0;padding:0;box-shadow:none;accent-color:var(--m);background:none}
+.ret select{min-height:32px;font-size:12.5px;padding:4px 8px}
+.stage{display:flex;flex-direction:column}
+#v3d{height:735px;border-radius:0;min-height:0}
+.badge{background:#fff;border-radius:var(--rf);box-shadow:var(--sh-lift);padding:10px 14px;display:flex;gap:12px;align-items:center}
+.badge .p{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.badge.verde .p{color:#0c7a3d}.badge.ambar .p{color:#9a6400}.badge.rojo .p{color:#b32d2d}
+.leyenda{display:flex;gap:10px;font-size:12px;color:var(--mut);background:#fff;border-radius:var(--rb);box-shadow:var(--sh-card);padding:6px 12px}
+.leyenda span{display:flex;gap:5px;align-items:center}
+.kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;border-top:1px solid var(--line)}
+.kps .kpi{padding:12px 14px;box-shadow:none;background:var(--pan2)}.kps .kpi .v{font-size:21px}
+.medidor{height:8px;border-radius:99px;background:linear-gradient(90deg,#12a150 0 75%,#e9a20b 75% 90%,#d64545 90%);position:relative;margin-top:10px;opacity:.85}
+.medidor i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.aviso-firma{display:flex;gap:14px;align-items:flex-start;background:color-mix(in oklab,var(--warn) 12%,#fff);border-radius:var(--rf);padding:14px 16px;margin-top:16px}
+.doc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.doc ol{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.doc ol li b{font-weight:600}
+.pct{display:inline-block;min-width:52px;text-align:right;font-weight:600}
+.sello{position:absolute;right:16px;bottom:16px;background:#fff;border-radius:var(--rb);box-shadow:var(--sh-card);padding:8px 14px;font-size:12.5px;font-weight:600;display:flex;gap:8px;align-items:center}
+.sello.no{color:#8a5a00}.sello.si{color:#0e6b4c}
+.firma{height:120px;border-radius:var(--rf);box-shadow:var(--sh-ring);background:#fff;touch-action:none;width:100%;display:block;cursor:crosshair}
+.rev{display:flex;flex-direction:column;gap:8px;margin:12px 0}.rev label{display:flex;gap:10px;font-size:14px;align-items:flex-start;cursor:pointer}.rev input{width:18px;height:18px;min-height:0;margin-top:2px;accent-color:var(--m)}
+.est{display:flex;align-items:center;gap:10px;border-radius:var(--rf);padding:12px 14px;font-size:14px;margin-top:12px}
+.est.no{background:#fcf0d0;color:#6d4700}.est.si{background:#e3f3eb;color:#0e5b40}
+@media(max-width:1100px){.pz,.doc{grid-template-columns:1fr}.kps{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1440px">
+  <div class="sec-h left" style="margin-bottom:24px">
+    <span class="chip">La propuesta loca · planificador de izado con Claude</span>
+    <h2>Del encargo al plan, al momento.</h2>
+    <p class="lead">El cliente describe la maniobra con sus palabras. Claude elige la grúa de vuestra flota, la pluma y el contrapeso, comprueba la tabla de cargas con margen y la página monta la escena en 3D y anima el izado. Es una ayuda para preparar el plan: lo revisa y lo firma vuestro técnico.</p>
+  </div>
+  <div class="pz" data-captura>
+    <aside class="ctl">
+      <label class="fld" style="gap:6px">Describe la maniobra<textarea id="q"></textarea></label>
+      <div class="row" style="gap:8px"><button class="btn m sm" id="go">Planificar con Claude <span class="ar">→</span></button><span class="small faint" id="modo">Modo demostración</span></div>
+      <div><div class="small mut" style="margin-bottom:6px">Encargos de ejemplo</div><div class="encs" id="encs"></div></div>
+      <div class="pasos" id="pasos"></div>
+      <div><div class="small mut" style="margin-bottom:6px">Lo que ha entendido</div><div class="ent" id="ent"></div></div>
+      <div><div class="small mut" style="margin-bottom:6px">Retocar a mano</div>
+        <div class="ret">
+          <label>Grúa<select id="r-g"></select></label>
+          <label>Contrapeso<select id="r-cw"></select></label>
+          <label>Radio <span class="v" id="o-R"></span><input type="range" id="r-R" min="6" max="40" step=".5"></label>
+          <label>Pluma <span class="v" id="o-L"></span><input type="range" id="r-L" min="9" max="72" step=".5"></label>
+          <label>Carga <span class="v" id="o-c"></span><input type="range" id="r-c" min=".5" max="60" step=".1"></label>
+          <label>Altura de destino <span class="v" id="o-h"></span><input type="range" id="r-h" min="0" max="45" step=".5"></label>
+        </div></div>
+    </aside>
+    <div class="stage">
+      <div id="v3d"><div class="hud"><div class="badge" id="badge"></div><div class="leyenda" style="margin-left:auto;align-self:flex-start"><span><i class="dot"></i>hasta 75 %</span><span><i class="dot warn"></i>75 a 90 %: decide el técnico</span><span><i class="dot bad"></i>más del 90 %</span></div></div>
+        <div class="row" style="position:absolute;left:16px;bottom:16px;gap:8px"><button class="btn s sm" id="play">Repetir el izado</button><span class="chip" style="background:#fff;box-shadow:var(--sh-card)">Escena orientativa · tablas de demostración</span></div>
+        <div class="sello no" id="sello"><span class="dot warn"></span>Borrador de Claude · falta la firma del técnico</div></div>
+      <div class="kps" id="kps"></div>
+    </div>
+  </div>
+
+  <div class="aviso-firma"><span class="dot warn" style="margin-top:7px"></span><div><b>Es una ayuda, no un plan firmado.</b> <span class="mut">Claude prepara un borrador con las tablas de carga de vuestra flota y deja marcados los datos que tiene que confirmar alguien en obra: terreno, accesos, obstáculos, viento y pesos reales. El plan de izado lo revisa, lo corrige si hace falta y lo firma vuestro departamento técnico. Las tablas de esta página son de demostración, no las del fabricante.</span></div></div>
+
+  <div class="sb" style="margin-top:20px">
+    <div class="st" style="grid-column:span 7"><h4 id="h-tabla"></h4><div class="sub">Lo que puede levantar la grúa elegida según el radio, con la pluma y el contrapeso del plan (tabla de demostración) · la raya es lo que pesa la carga con eslingas y gancho</div><div id="g-tabla" style="min-height:270px"></div></div>
+    <div class="st" style="grid-column:span 5"><h4 id="h-cmp"></h4><div class="sub">Uso de la tabla de cargas de cada grúa de la base de Alcalá con la configuración mínima que llega · hasta el 75 % con margen</div><div id="g-cmp"></div></div>
+  </div>
+  <div class="doc">
+    <div class="card"><div class="row sp"><h4>Borrador del plan de izado.</h4><span class="tag warn" id="d-tag">Pendiente de revisión técnica</span></div>
+      <p class="small mut" style="margin-top:4px" id="d-res"></p>
+      <ol id="doc"></ol>
+      <div class="row" style="margin-top:18px;gap:8px"><button class="btn g sm" id="enviar">Pedir revisión al técnico</button><button class="btn g sm" id="oferta">Preparar la oferta al cliente</button></div>
+    </div>
+    <div class="card" id="tec"><div class="row sp"><h4>La firma del técnico.</h4><span class="ini" style="background:var(--osc);color:#fff">ER</span></div>
+      <p class="small mut" style="margin-top:4px">Elena Ruiz · departamento técnico. Claude prepara; ella comprueba y firma. Sin su firma, el plan no llega al gruista.</p>
+      <div class="rev" id="rev"><label><input type="checkbox"> Peso confirmado con la placa o el albarán de la carga</label><label><input type="checkbox"> Terreno, accesos y obstáculos vistos en obra o en fotos</label><label><input type="checkbox"> Configuración comprobada con la tabla del fabricante</label></div>
+      <canvas class="firma" id="ft"></canvas><p class="small faint" style="margin-top:6px">Firma con el ratón o con el dedo.</p>
+      <div class="est no" id="est"><span class="dot warn"></span><span>Borrador de Claude. Todavía no es un plan de izado.</span></div>
+      <div class="row" style="margin-top:12px;gap:8px"><button class="btn m sm" id="firmar">Firmar el plan</button><a class="btn g sm" href="app.html" id="alg" style="display:none">Ver cómo le llega al gruista</a></div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card sand"><h4>Para el cliente que llama</h4><p class="mut" style="margin-top:8px">«¿Qué grúa necesito?» deja de ser una llamada larga. Lo describe en la web o por teléfono y en un minuto tiene una propuesta de grúa, con la escena en 3D para enseñarla en obra.</p></div>
+    <div class="card sand"><h4>Para el departamento técnico</h4><p class="mut" style="margin-top:8px">El borrador llega ya con los puntos de vuestro plan de izaje: ubicación de la grúa y apoyos, presiones y chapones, carga y estrobaje, pluma y contrapeso. El técnico revisa y firma, no empieza de cero.</p></div>
+    <div class="card sand"><h4>Para tráfico</h4><p class="mut" style="margin-top:8px">La grúa propuesta se cruza con el gemelo de la flota: si la de 60 t está ocupada ese día, Claude propone la siguiente que cumple y avisa del cambio de configuración.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script type="module">
+K.boot('sim');
+const CAP = /[?&]captura=1/.test(location.search);
+const NIV = {verde: ['#12a150', 'Dentro de margen', ''], ambar: ['#e9a20b', 'Justo: decide el técnico', 'warn'], rojo: ['#d64545', 'Fuera de margen', 'bad']};
+const AUT = FLOTA.filter(g => g.M);
+const m1 = v => K.num(v, 1), m0 = v => K.num(v, 0);
+let E = null, P = null, manual = {g: '', L: null, cw: null, R: null};
+
+/* ---------- Escena 3D ---------- */
+const {escena, THREE} = await K3D.load();
+const v = await escena('#v3d', {cam: [40, 26, -26], mira: [-3, 9, 8], gira: false, extension: 46, radioSuelo: 70, max: 140, min: 10});
+const sol = v.scene.children.find(o => o.isDirectionalLight); sol.position.set(30, 55, 22); sol.shadow.camera.far = 160; sol.shadow.camera.updateProjectionMatrix();
+v.caja(120, .1, 120, v.mat('#e6e3e0', {rugo: .95}), [0, -.06, 0], {sombra: false});
+v.caja(20, .02, 120, v.mat('#cfcac5', {rugo: .95}), [-4, .0, 0], {sombra: false});
+const grua = GRUA3D.build(v, THREE, {color: K.css('--m'), ejes: 5, b: 7.4});
+// anillo del radio y zona de maniobra
+const matAn = new THREE.MeshBasicMaterial({color: '#12a150', transparent: true, opacity: .9}), matZona = new THREE.MeshBasicMaterial({color: '#12a150', transparent: true, opacity: .09, depthWrite: false});
+const anillo = new THREE.Mesh(new THREE.RingGeometry(1, 1.3, 96), matAn); anillo.rotation.x = -Math.PI / 2; anillo.position.y = .04; v.scene.add(anillo);
+const zona = new THREE.Mesh(new THREE.CircleGeometry(1, 96), matZona); zona.rotation.x = -Math.PI / 2; zona.position.y = .03; v.scene.add(zona);
+// camión con la carga (punto de recogida)
+const camion = v.grupo([0, 0, 0]);
+v.caja(2.5, .25, 8.5, v.mat('#5b5f68', {rugo: .6}), [0, 1.25, -.6], {en: camion}); v.caja(2.5, 2.6, 2.2, v.mat('#f2f0ee', {rugo: .4}), [0, 1.9, 4.6], {en: camion, radio: .12}); v.caja(2.52, .9, .06, v.mat('#9fb7c6', {opacidad: .7}), [0, 2.6, 5.71], {en: camion});
+[-3.6, -2.2, 3.9].forEach(z => [-1.05, 1.05].forEach(x => v.cil(.5, .5, .4, v.mat('#1d1e22', {rugo: .8}), [x, .5, z], {en: camion, rot: [0, 0, Math.PI / 2]})));
+// edificio y bancada (se rehacen en cada plan)
+let obra = null, carga = null, eslingas = [];
+const hormigon = v.mat('#d9d4cd', {rugo: .9}), ventana = v.mat('#8ea5b3', {rugo: .15, metal: .3}), remate = v.mat('#b9b2a9', {rugo: .8});
+function montarObra(){
+  if (obra) v.scene.remove(obra); obra = v.grupo([0, 0, 0]);
+  const d = E.dEdif || 0, H = E.hEdif || 0, R = P.R;
+  if (H > 0 && d > 0) {
+    const fondo = Math.max(14, R - d + 8);
+    v.caja(30, H, fondo, hormigon, [2, H / 2, d + fondo / 2], {en: obra});
+    v.caja(30.2, .9, fondo + .2, remate, [2, H + .45, d + fondo / 2], {en: obra});
+    for (let y = 3.2; y < H - 1; y += 3.4) v.caja(28, 1.3, .05, ventana, [2, y, d - .03], {en: obra, sombra: false});
+    v.caja(4, .12, 4, v.mat('#c9c1b5', {rugo: .9}), [0, H + .02, R], {en: obra, sombra: false});
+  } else if (E.hDest > .3) {
+    v.caja(Math.max(5, E.largo + 1.5), E.hDest, Math.max(4, E.ancho + 1.5), hormigon, [0, E.hDest / 2, R], {en: obra});
+    v.caja(26, .15, 18, remate, [0, .07, R + 3], {en: obra, sombra: false});
+  } else v.caja(Math.max(6, E.largo + 2), .1, 5, remate, [0, .05, R], {en: obra, sombra: false});
+}
+function montarCarga(){
+  if (carga) v.scene.remove(carga); eslingas.forEach(s => v.scene.remove(s)); eslingas = [];
+  carga = v.grupo([0, 0, 0]); const [l, a, h] = [E.largo, E.ancho, E.alto], g = carga;
+  const gr = v.mat('#c5c9cf', {rugo: .4, metal: .5}), os = v.mat('#3b3d44', {rugo: .5});
+  if (E.tipo === 'clima') { v.caja(l, h * .8, a, gr, [0, h * .4, 0], {en: g, radio: .05}); for (let i = 0; i < 3; i++) { v.cil(.55, .55, .25, os, [-l / 3 + i * l / 3, h * .82, 0], {en: g}); v.toro(.5, .05, gr, [-l / 3 + i * l / 3, h * .95, 0], {en: g, rot: [Math.PI / 2, 0, 0]}); } v.caja(l, .15, a + .1, os, [0, .07, 0], {en: g}); }
+  else if (E.tipo === 'viga') { v.caja(l, .06, a, os, [0, .03, 0], {en: g}); v.caja(l, h - .12, .06, os, [0, h / 2, 0], {en: g}); v.caja(l, .06, a, os, [0, h - .03, 0], {en: g}); }
+  else if (E.tipo === 'deposito') { v.cil(a / 2, a / 2, l, v.mat('#e9eaec', {rugo: .3, metal: .4}), [0, a / 2 + .2, 0], {en: g, rot: [0, 0, Math.PI / 2]}); v.caja(.4, .3, a * .8, os, [-l / 3, .15, 0], {en: g}); v.caja(.4, .3, a * .8, os, [l / 3, .15, 0], {en: g}); }
+  else if (E.tipo === 'trafo') { v.caja(l * .7, h * .75, a, v.mat('#7d8a7a', {rugo: .6}), [0, h * .375, 0], {en: g}); for (let i = 0; i < 8; i++) v.caja(.06, h * .6, a * .9, v.mat('#6c786a'), [-l / 2 + .2 + i * .09, h * .35, 0], {en: g}); for (let i = 0; i < 3; i++) v.cil(.12, .16, h * .35, v.mat('#7a4a2a', {rugo: .4}), [-l * .2 + i * l * .2, h * .92, 0], {en: g}); }
+  else if (E.tipo === 'modulo') { v.caja(l, h, a, v.mat('#f2f0ee', {rugo: .5}), [0, h / 2, 0], {en: g, radio: .05}); v.caja(l + .05, .2, a + .05, os, [0, .1, 0], {en: g}); v.caja(1.2, 1, .05, ventana, [l / 4, h * .55, a / 2 + .01], {en: g}); }
+  else v.caja(l, h, a, v.mat('#8a6b45', {rugo: .8}), [0, h / 2, 0], {en: g, radio: .04});
+  for (let i = 0; i < 4; i++) eslingas.push(v.cil(.025, .025, 1, v.mat('#e8b21c', {rugo: .6}), [0, 0, 0], {sombra: false}));
+}
+const etiqueta = v.etiqueta([0, 0, 0], '', null);
+const Y = new THREE.Vector3(0, 1, 0);
+function barra(m, a, b){ const d = b.clone().sub(a), l = d.length(); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, l, 1); m.quaternion.setFromUnitVectors(Y, d.normalize()); }
+const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+let t0 = 0, tAhora = 0;
+function pose(f){
+  if (!P || !P.el || !P.el.ok) return;
+  const R = P.R, y0 = 1.4, yS = Math.max(P.hPaso, y0 + 2), yD = E.hDest || 0;
+  let y = y0, fi = Math.PI;
+  if (f < .12) y = y0; else if (f < .3) y = y0 + (yS - y0) * ss((f - .12) / .18);
+  else if (f < .62) { y = yS; fi = Math.PI + Math.PI / 2 * ss((f - .3) / .32); }
+  else if (f < .8) { y = yS + (yD - yS) * ss((f - .62) / .18); fi = Math.PI * 1.5; } else { y = yD; fi = Math.PI * 1.5; }
+  if (f >= .3) fi = f < .62 ? fi : Math.PI * 1.5;
+  carga.position.set(R * Math.cos(fi), y, -R * Math.sin(fi)); carga.rotation.y = fi;
+  const gy = y + E.alto + 2.6; grua.set({giro: fi, gancho: gy});
+  const hk = new THREE.Vector3(carga.position.x, gy - .15, carga.position.z);
+  const [l, a] = [E.largo * .42, E.ancho * .42];
+  [[l, a], [l, -a], [-l, a], [-l, -a]].forEach(([x, z], i) => { const p = new THREE.Vector3(x, E.alto, z).applyAxisAngle(Y, fi).add(new THREE.Vector3(carga.position.x, y, carga.position.z)); barra(eslingas[i], hk, p); });
+  etiqueta.pos.set(carga.position.x, y + E.alto + 1.2, carga.position.z);
+}
+v.cada(t => { tAhora = t; if (!CAP) pose(((t - t0) % 15) / 15); });
+
+/* ---------- Plan ---------- */
+function calcular(){
+  const o = {};
+  if (manual.R) o.R = manual.R;
+  if (manual.g) { o.forzar = manual.g; if (manual.L) o.L = manual.L; if (manual.cw != null) o.cw = manual.cw; }
+  P = IZADO.plan(E, o);
+  const el = P.el;
+  if (el && el.ok) { el.tipAlt = IZADO.H0 + Math.sqrt(Math.max(0, el.L * el.L - Math.pow(P.R + IZADO.PIV, 2))); el.corta = el.tipAlt < P.tip - .01 || el.L < P.R + IZADO.PIV; if (el.corta) el.nivel = 'rojo'; }
+  pintar();
+}
+function pintar(){
+  const el = P.el, ok = el && el.ok, n = ok ? NIV[el.nivel] : NIV.rojo;
+  // entendido
+  K.$('#ent').innerHTML = [['Carga', IZADO.TIPOS[E.tipo].n], ['Peso', m1(E.carga) + ' t'], ['Altura de destino', m1(E.hDest) + ' m'], [E.dEdif ? 'Grúa al edificio' : 'Radio pedido', E.dEdif ? m1(E.dEdif) + ' m' : (E.R ? m1(E.R) + ' m' : '—')], ['Medidas', `${m1(E.largo)} × ${m1(E.ancho)} × ${m1(E.alto)} m`], ['Radio de trabajo', m1(P.R) + ' m']].map(([a, b]) => `<div><span class="faint">${a}</span><b>${K.esc(b)}</b></div>`).join('');
+  // controles
+  K.$('#r-g').innerHTML = `<option value="">Automática (Claude)</option>` + AUT.map(g => `<option value="${g.id}" ${manual.g === g.id ? 'selected' : ''}>${K.esc(g.n)}${g.estado === 'Taller' ? ' · en taller' : ''}</option>`).join('');
+  const g = ok ? el.g : AUT[0];
+  K.$('#r-cw').innerHTML = g.cwOp.map(c => `<option value="${c}" ${ok && c === el.cw ? 'selected' : ''}>${m1(c)} t${c === g.cw ? ' (completo)' : c === 0 ? ' (sin contrapeso)' : ''}</option>`).join('');
+  const sl = (id, val, txt) => { K.$('#r-' + id).value = val; K.$('#o-' + id).textContent = txt; };
+  K.$('#r-L').min = g.Lmin; K.$('#r-L').max = g.Lmax;
+  sl('R', P.R, m1(P.R) + ' m'); sl('L', ok ? el.L : g.Lmin, ok ? m1(el.L) + ' m' : '—'); sl('c', E.carga, m1(E.carga) + ' t'); sl('h', E.hDest, m1(E.hDest) + ' m');
+  // escena
+  [matAn, matZona].forEach(m => m.color.set(n[0]));
+  anillo.geometry.dispose(); anillo.geometry = new THREE.RingGeometry(Math.max(.5, P.R - .18), P.R + .18, 128);
+  zona.scale.setScalar(P.R + 1.5);
+  camion.position.set(-P.R, 0, 0);
+  if (ok) grua.set({L: el.L, ang: el.ang, cw: el.cw / el.g.cw, estab: 1});
+  etiqueta.el.innerHTML = `<span class="dot ${n[2]}"></span>${ok ? m0(el.pct) + ' % de la tabla' : 'No llega'}`;
+  K.$('#badge').className = 'badge ' + (ok ? el.nivel : 'rojo');
+  K.$('#badge').innerHTML = `<div class="p">${ok ? m0(el.pct) + ' %' : '—'}</div><div><b style="font-size:14px">${ok ? K.esc(el.g.n) : 'Ninguna grúa llega'}</b><div class="small mut">${ok ? (el.corta ? 'La pluma no llega a la altura' : n[1]) : 'Revisad radio y altura'}</div></div>`;
+  // indicadores
+  K.$('#kps').innerHTML = ok ? [
+    ['Grúa', el.g.n, (/^Liebherr|^Tadano/.test(el.g.modelo) ? el.g.modelo : el.g.ejes + ' ejes') + ' · base de Alcalá' + (el.g.estado === 'Taller' ? ' · ahora en taller' : '')],
+    ['Pluma y contrapeso', m1(el.L) + ' m · ' + m1(el.cw) + ' t', 'Pluma a ' + m0(el.ang) + '°, sin plumín'],
+    ['Radio y carga total', m1(P.R) + ' m · ' + m1(el.total) + ' t', 'Carga ' + m1(E.carga) + ' + eslingas ' + m1(P.acc) + ' + gancho ' + m1(el.g.gancho)],
+    ['Uso de la tabla', m0(el.pct) + ' %', `<div class="medidor"><i style="left:${Math.min(100, el.pct)}%"></i></div>`]
+  ].map(([a, b, c], i) => `<div class="kpi"><div class="l">${a}</div><div class="v" style="${i === 3 ? 'color:' + n[0] : ''}">${K.esc(b)}</div><div class="d">${i === 3 ? c : K.esc(c)}</div></div>`).join('') : '<div class="kpi" style="grid-column:span 4"><div class="l">Sin solución con la flota de Alcalá</div><div class="d">Ninguna grúa llega a ese radio y altura. Habría que estudiar otra posición o una grúa de celosía.</div></div>';
+  // documento y comparación
+  const ap = P.apoyo;
+  K.$('#d-res').textContent = ok ? `${IZADO.TIPOS[E.tipo].n} de ${m1(E.carga)} t a ${m1(E.hDest)} m · ${el.g.n} al ${m0(el.pct)} % de su tabla` : 'Sin grúa válida';
+  K.$('#doc').innerHTML = ok ? [
+    ['Ubicación de la grúa y apoyos', `${E.dEdif ? `Eje de giro a ${m1(E.dEdif)} m de la fachada` : 'Eje de giro a ' + m1(P.R) + ' m del punto de colocación'}, con los cuatro estabilizadores extendidos (${m1(el.g.b)} m). Confirmar en obra el acceso y que no hay arquetas ni zanjas bajo los apoyos.`],
+    ['Presiones al terreno y chapones', `Apoyo más cargado: unas ${m0(ap.reac)} t. Con chapón de ${K.num(ap.lado, 1)} × ${K.num(ap.lado, 1)} m, ${K.num(ap.presion, 1)} kg/cm². Hay que comprobar la capacidad del terreno.`],
+    ['La carga', `${IZADO.TIPOS[E.tipo].n}, ${m1(E.carga)} t (peso que da el cliente: pedir placa o albarán), ${m1(E.largo)} × ${m1(E.ancho)} × ${m1(E.alto)} m. Superficie al viento: unos ${m1(P.viento)} m².`],
+    ['Configuración de la grúa', `${el.g.n} (${el.g.modelo}): pluma telescópica de ${m1(el.L)} m a ${m0(el.ang)}°, contrapeso de ${m1(el.cw)} t, radio de ${m1(P.R)} m. Tabla: ${m1(el.cap)} t; carga total ${m1(el.total)} t: <b style="color:${n[0]}">${m0(el.pct)} %</b>.`],
+    ['Accesorios de elevación y eslingado', `Cuatro ramales de eslinga con grilletes y balancín si la carga lo pide; peso estimado ${m1(P.acc)} t. El punto de estrobaje lo confirma el fabricante de la carga.`],
+    ['Jefe de maniobra y firma', 'Pendiente. Lo designa y firma el departamento técnico de Espagruas.']
+  ].map(([a, b]) => `<li><b>${a}.</b> <span class="mut">${b}</span></li>`).join('') : '';
+  if (ok) {
+    const g = el.g, fr = el.cw / g.cw, r0 = Math.max(3, Math.ceil(el.L * .2 - IZADO.PIV)), r1 = Math.max(r0 + 4, Math.floor(el.L * .96 - IZADO.PIV)), Rs = []; for (let r = r0; r <= r1; r++) Rs.push(r);
+    // que la curva quepa en el eje: se empieza donde la tabla no pasa de 2,6 veces la carga
+    const nice = v => { const q = Math.pow(10, Math.floor(Math.log10(v))), x = v / q; return ([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => s >= x) || 10) * q; };
+    while (Rs.length > 6 && Rs[0] < P.R - 2) { const mx = IZADO.capacidad(g, Rs[0], el.L, fr), hi = nice(mx * 1.03), stp = nice(hi / 4); if (mx <= el.total * 2.6 && Math.floor(hi / stp + 1e-9) * stp >= mx) break; Rs.shift(); }
+    const cap = Rs.map(r => IZADO.capacidad(g, r, el.L, fr)), iR = Rs.reduce((b, r, i) => Math.abs(r - P.R) < Math.abs(Rs[b] - P.R) ? i : b, 0), con = Rs.map((r, i) => el.total / cap[i] * 100 <= IZADO.VERDE);
+    const a0 = con.indexOf(true), a1 = con.lastIndexOf(true);
+    K.$('#h-tabla').textContent = `A ${m1(P.R)} m la ${g.n.toLowerCase()} levanta ${m1(el.cap)} t; la carga pesa ${m1(el.total)} t.`;
+    K.pro.curve('#g-tabla', {labels: Rs.map(r => r + ' m'), series: [{n: 'Puede levantar', v: cap}], min: 0, fmt: v => K.num(v, 1) + ' t', fmtEje: v => K.num(v, v % 1 ? 1 : 0) + ' t',
+      umbrales: [{v: el.total, t: 'Carga total · ' + m1(el.total) + ' t', c: n[0], pos: 'izq'}], bandas: a0 >= 0 ? [{de: a0, a: a1, t: 'Con margen'}] : [], notas: [{i: iR, t: m1(P.R) + ' m · ' + m0(el.pct) + ' % de la tabla'}]});
+  } else { K.$('#h-tabla').textContent = 'Ninguna grúa de la base llega a ese radio y altura.'; K.$('#g-tabla').innerHTML = ''; }
+  const vale = P.filas.filter(f => f.ok && f.nivel === 'verde').length;
+  K.$('#h-cmp').textContent = `${vale} de ${P.filas.length} grúas lo hacen con margen; Claude elige la más pequeña.`;
+  K.pro.rank('#g-cmp', {iniciales: false, max: 100, fmt: v => v ? m0(v) + ' %' : '—', sel: ok ? el.g.n : null, filas: [...P.filas].sort((a, b) => a.g.cap - b.g.cap).map(f => ({n: f.g.n, sub: f.ok ? 'Pluma ' + m1(f.L) + ' m · tabla ' + m1(f.cap) + ' t' + (f.g.estado === 'Taller' ? ' · en el taller' : '') : 'No llega con su pluma', v: f.ok ? Math.min(100, f.pct) : 0, chip: !f.ok ? 'No llega' : f.nivel === 'verde' ? 'Con margen' : f.nivel === 'ambar' ? 'Justo' : 'Fuera', tono: !f.ok ? 'mal' : f.nivel === 'verde' ? 'ok' : f.nivel === 'ambar' ? 'aviso' : 'mal'}))});
+  sinFirma();
+  montarObra(); montarCarga(); t0 = tAhora;
+  // cámara según el tamaño de la maniobra
+  const s = Math.max(P.R, E.hEdif || 0, E.hDest || 0, 12) + 6;
+  v.controls.target.set(-P.R * .35, s * .42, P.R * .35); v.camera.position.set(-P.R * .35 + s * 1.75, s * 1.35, P.R * .35 - s * 1.7);
+  if (CAP) pose(.68); else pose(0);
+}
+function explicar(){
+  const el = P.el; if (!el || !el.ok) return 'Con la flota de Alcalá no hay ninguna autopropulsada que llegue a ese radio y altura. Lo paso al técnico para estudiar otra posición de la grúa.';
+  const mas = P.filas.filter(f => f.ok && f.g.cap < el.g.cap).sort((a, b) => b.g.cap - a.g.cap)[0];
+  return `Radio de trabajo ${m1(P.R)} m. ${mas ? `La ${mas.g.n.toLowerCase()} llegaría, pero al ${m0(mas.pct)} % de su tabla. ` : ''}Propongo la ${el.g.n.toLowerCase()} con ${m1(el.L)} m de pluma y ${m1(el.cw)} t de contrapeso: trabaja al ${m0(el.pct)} %.`;
+}
+
+/* ---------- Claude: lee el encargo (conectado) o reglas de demostración ---------- */
+let sample = null;
+(async () => { try { if (window.claude && window.claude.use) { sample = await window.claude.use('sample'); if (sample) K.$('#modo').textContent = 'Conectado a Claude'; } } catch (e) {} })();
+const PROMPT = `Eres el asistente técnico de Espagruas, empresa de alquiler de grúas móviles con operador. Lee el encargo del cliente y devuelve SOLO un JSON con estas claves: tipo (uno de: clima, viga, deposito, trafo, modulo, maquina, generica), carga (toneladas), hDest (altura en metros donde se apoya la carga), dEdif (distancia en metros de la grúa a la fachada, o null), hEdif (altura del edificio o borde que hay que librar, 0 si no hay), R (radio en metros si lo dice, o null), largo, ancho, alto (medidas de la carga en metros, estima si no las dice). Encargo: `;
+async function interpretar(q){
+  if (sample) { try { const r = await sample([{role: 'user', content: PROMPT + q}], {cache: false}); const j = JSON.parse((r.text || '').match(/\{[\s\S]*\}/)[0]); const b = IZADO.leer(q); const e = {...b, ...Object.fromEntries(Object.entries(j).filter(([, x]) => x != null && x !== ''))}; e.texto = q; return e; } catch (err) {} }
+  return IZADO.leer(q);
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function planificar(q, rapido){
+  const e = await interpretar(q);
+  if (!IZADO.completo(e)) { K.$('#pasos').innerHTML = '<span>Falta un dato: dime el peso en toneladas, la altura y a qué distancia se puede poner la grúa (o el radio).</span>'; return; }
+  manual = {g: '', L: null, cw: null, R: null};
+  const pasos = ['Leyendo el encargo', `Comparando ${AUT.length} grúas con sus tablas de carga`, 'Eligiendo pluma y contrapeso con margen', 'Montando la escena'];
+  K.$('#pasos').innerHTML = '';
+  if (!rapido) for (const p of pasos) { K.$('#pasos').insertAdjacentHTML('beforeend', `<span>${p}</span>`); await sleep(380); }
+  E = e; calcular();
+  K.$('#pasos').innerHTML = `<span style="white-space:normal;border-radius:12px;line-height:1.45;font-size:12.5px;padding:8px 12px;background:#fff;color:var(--ink);box-shadow:var(--sh-card)">${K.esc(explicar())}</span>`;
+}
+K.$('#encs').innerHTML = IZADO.ENCARGOS.map((x, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${K.esc(x.t)}</button>`).join('');
+K.$$('#encs button').forEach(b => b.onclick = () => { K.$$('#encs button').forEach(x => x.classList.toggle('on', x === b)); K.$('#q').value = IZADO.ENCARGOS[b.dataset.i].q; planificar(K.$('#q').value); });
+K.$('#go').onclick = () => { K.$$('#encs button').forEach(x => x.classList.remove('on')); planificar(K.$('#q').value.trim()); };
+K.$('#play').onclick = () => { t0 = tAhora; };
+K.$('#r-g').onchange = e => { const id = e.target.value; manual = {g: id, L: null, cw: null, R: manual.R}; if (id) { const g = FLOTA.find(x => x.id === id), p0 = IZADO.plan(E, {R: manual.R}); const f = p0.filas.find(x => x.g.id === id); manual.L = f && f.ok ? f.L : g.Lmax; } calcular(); };
+K.$('#r-cw').onchange = e => { if (!manual.g) { manual.g = P.el.g.id; manual.L = P.el.L; } manual.cw = +e.target.value; calcular(); };
+K.$('#r-L').oninput = e => { if (!manual.g) { manual.g = P.el.g.id; manual.cw = P.el.cw; } manual.L = +e.target.value; calcular(); };
+K.$('#r-R').oninput = e => { manual.R = +e.target.value; if (manual.g) manual.L = null; calcular(); };
+K.$('#r-c').oninput = e => { E.carga = +e.target.value; calcular(); };
+K.$('#r-h').oninput = e => { E.hDest = +e.target.value; if (E.hEdif) E.hEdif = E.hDest; calcular(); };
+K.$('#enviar').onclick = () => K.toast('Borrador enviado al departamento técnico. Aviso en el canal de Teams «Planes de izado»');
+/* ---------- Firma del técnico ---------- */
+let tinta = 0;
+(() => { const cv = K.$('#ft'), x = cv.getContext('2d'); cv.width = cv.clientWidth * 2; cv.height = 240; x.scale(2, 2); x.lineWidth = 2.2; x.lineCap = 'round'; x.strokeStyle = '#1b1816'; let d = false;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.onpointerdown = e => { d = true; cv.setPointerCapture(e.pointerId); const [a, b] = pt(e); x.beginPath(); x.moveTo(a, b); };
+  cv.onpointermove = e => { if (!d) return; const [a, b] = pt(e); x.lineTo(a, b); x.stroke(); tinta++; }; cv.onpointerup = () => d = false; })();
+function sinFirma(){ const cv = K.$('#ft'); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); tinta = 0; K.$$('#rev input').forEach(i => i.checked = false);
+  K.$('#est').className = 'est no'; K.$('#est').innerHTML = '<span class="dot warn"></span><span>Borrador de Claude. Todavía no es un plan de izado.</span>';
+  K.$('#sello').className = 'sello no'; K.$('#sello').innerHTML = '<span class="dot warn"></span>Borrador de Claude · falta la firma del técnico'; K.$('#d-tag').className = 'tag warn'; K.$('#d-tag').textContent = 'Pendiente de revisión técnica'; K.$('#alg').style.display = 'none'; K.$('#firmar').style.display = ''; }
+K.$('#firmar').onclick = () => {
+  if (!P.el || !P.el.ok) { K.toast('No hay una grúa válida: no se puede firmar'); return; }
+  if (P.el.nivel === 'rojo') { K.toast('Fuera de margen: el técnico no lo firma así. Cambia grúa, radio o pluma'); return; }
+  if (!K.$$('#rev input').every(i => i.checked)) { K.toast('Antes de firmar, marca las tres comprobaciones'); return; }
+  if (tinta < 8) { K.toast('Falta la firma'); return; }
+  K.$('#est').className = 'est si'; K.$('#est').innerHTML = `<span class="dot"></span><span><b>Plan firmado por Elena Ruiz</b> · ${P.el.g.n}, ${m1(P.el.L)} m de pluma, ${m0(P.el.pct)} % de la tabla. Enviado a la app del gruista.</span>`;
+  K.$('#sello').className = 'sello si'; K.$('#sello').innerHTML = '<span class="dot"></span>Firmado por el departamento técnico'; K.$('#d-tag').className = 'tag ok'; K.$('#d-tag').textContent = 'Firmado'; K.$('#alg').style.display = ''; K.$('#firmar').style.display = 'none';
+  K.toast('Plan firmado. Le llega a Marta Gallego en la app del gruista');
+};
+K.$('#oferta').onclick = () => K.toast('Oferta preparada con la grúa propuesta, pendiente de que el técnico firme el plan (demostración)');
+K.$('#q').value = IZADO.ENCARGOS[0].q; planificar(IZADO.ENCARGOS[0].q, true);
+</script>
+</body></html>
