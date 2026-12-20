@@ -90,6 +90,7 @@ img{max-width:100%}
 .nav a{display:block;padding:9px 12px;border-radius:var(--rb);text-decoration:none;color:var(--mut);font-size:14px;font-weight:500;white-space:nowrap}
 .nav a:hover{color:var(--ink)}.nav a.on{background:var(--ink);color:#fff}
 @media(max-width:760px){.nav .x{display:none}}
+.nav ul{min-width:0}.nav li{flex:none} /* el menú se desliza en pantallas estrechas en vez de encoger los enlaces */
 /* Pestañas y segmentos */
 .tabs{display:flex;gap:4px;padding:4px;background:color-mix(in oklab,var(--ink) 6%,transparent);border-radius:var(--rb);width:max-content;max-width:100%;overflow-x:auto}
 .tabs button{font:500 14px var(--font),sans-serif;border:0;background:transparent;color:var(--mut);padding:9px 16px;border-radius:var(--rb);cursor:pointer;white-space:nowrap;min-height:38px}
