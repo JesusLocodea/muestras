@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemelo de flota y almacén · Maestrans</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pro.js"></script>
+<style>
+.sim{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;background:#fff;border-radius:var(--rw);box-shadow:var(--sh-lift);overflow:hidden}
+.ctl{background:#fff;border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.ctl label .v{color:var(--ink);font-weight:600}
+.ctl input[type=range]{min-height:0;padding:0;box-shadow:none;accent-color:var(--m);background:none}
+.ctl h6{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:6px 0 -4px;font-weight:600}
+.stage{padding:18px;display:flex;flex-direction:column;gap:14px;background:#eef1f7}
+.mapa{position:relative;height:420px;border-radius:var(--rc);background:var(--g-noche);overflow:hidden}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa .ley{position:absolute;right:14px;bottom:12px;display:flex;gap:12px;font-size:12px;color:rgba(255,255,255,.8);flex-wrap:wrap}
+.mapa .ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.escen{display:flex;flex-wrap:wrap;gap:6px}
+.escen button{border:0;background:var(--ms);color:var(--mt);font:500 13px var(--font),sans-serif;padding:7px 12px;border-radius:var(--rb);cursor:pointer}
+.escen button.on{background:var(--m);color:#fff}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kp>div{background:#fff;border-radius:18px;padding:14px 16px}.kp .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.kp .v{font-size:30px;letter-spacing:-.04em;line-height:1.1;margin:4px 0 6px}.kp .pp{font-size:11.5px}
+.kp>div.marca{background:linear-gradient(160deg,#34498c,var(--m) 55%,#1a2851);color:#fff}.kp>div.marca .l{color:rgba(255,255,255,.6)}.kp>div.marca .v{color:var(--m2)}
+.gx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.gx .st{background:#fff;border-radius:20px;padding:18px 20px}
+.gx .st h4{font-size:17px;font-weight:500;letter-spacing:-.02em;margin:0;line-height:1.3}
+.gx .st .sub{font-size:12.5px;color:var(--faint);margin:4px 0 8px;line-height:1.45}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;margin-top:24px;align-items:start}
+.ask .chat{height:560px}
+@media(max-width:1000px){.sim,.ask{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,1fr)}.ctl{border-right:0;border-bottom:1px solid var(--line)}.gx .st{grid-column:span 12!important}}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1340px">
+  <div class="sec-h left" style="margin-bottom:28px">
+    <span class="chip">La propuesta loca · gemelo de la flota y del almacén</span>
+    <h2>Mañana, ensayado hoy.</h2>
+    <p class="lead">El problema: el plan de mañana se descubre mañana, cuando un frigorífico se avería o seis camiones esperan muelle a la vez. El gemelo es una copia de la flota y de los muelles de Meco que juega el día antes de que pase. Prueba una avería, el pico de campaña o un laboratorio nuevo, y pídele a Claude que lo arregle.</p>
+  </div>
+  <div class="sim" data-captura>
+    <aside class="ctl">
+      <div><div class="small mut" style="margin-bottom:8px">Escenarios</div><div class="escen" id="esc"></div></div>
+      <h6>Lo que puede pasar</h6>
+      <label>Envíos de mañana <span class="v" id="o-dem"></span><input type="range" id="dem" min="80" max="160" step="5"></label>
+      <label>Frigoríficos GDP en el taller <span class="v" id="o-ave"></span><input type="range" id="ave" min="0" max="4" step="1"></label>
+      <label>Temperatura en carretera <span class="v" id="o-Text"></span><input type="range" id="Text" min="0" max="44" step="1"></label>
+      <label>Envíos diarios del laboratorio nuevo <span class="v" id="o-gdp"></span><input type="range" id="gdp" min="0" max="10" step="1"></label>
+      <h6>Lo que podéis decidir</h6>
+      <label>Frigoríficos con certificado GDP <span class="v" id="o-cert"></span><input type="range" id="cert" min="6" max="14" step="1"></label>
+      <label>Muelles de frío en Meco <span class="v" id="o-mf"></span><input type="range" id="mf" min="2" max="6" step="1"></label>
+      <label class="check" style="flex-direction:row;color:var(--ink);font-weight:400;font-size:14px"><input type="checkbox" id="col"> Colaboradores disponibles</label>
+      <label class="check" style="flex-direction:row;color:var(--ink);font-weight:400;font-size:14px"><input type="checkbox" id="noche"> El frío largo carga de madrugada y sale de noche</label>
+      <p class="demo-note" style="margin-top:auto">Modelo de demostración con 41 entregas de un martes normal, 42 vehículos y los muelles de frío de Meco. En el proyecto real se alimenta del programa de tráfico, del GPS y de las sondas.</p>
+    </aside>
+    <div class="stage">
+      <div class="mapa"><svg id="map"></svg><div class="ley"><span><i style="background:#8fb8ff"></i>Farmacia GDP</span><span><i style="background:#5fd3e6"></i>Frío ATP</span><span><i style="background:#e9ecf2"></i>Carga seca</span><span><i style="background:#ffad5a"></i>ADR</span><span><i style="background:none;border:2px solid #ff6b5a;width:8px;height:8px"></i>En riesgo</span></div></div>
+      <div class="kp" id="kp"></div>
+      <div class="gx">
+        <div class="st" style="grid-column:span 6"><h4 id="t-cola"></h4><div class="sub">Frigoríficos esperando muelle de frío en Meco, cada cuarto de hora · los puntos grises son el plan de hoy · con más de 2 esperando empiezan a salir tarde</div><div id="g-cola" style="height:200px"></div></div>
+        <div class="st" style="grid-column:span 6"><h4 id="t-uso"></h4><div class="sub">Ocupación de cada flota en el día, de los muelles de frío de 4:00 a 8:00 y de la cámara de 2 a 8 °C</div><div id="g-uso" style="margin-top:10px"></div></div>
+        <div class="st" style="grid-column:span 12"><h4 id="t-rk"></h4><div class="sub">Las seis entregas con más riesgo, de 0 a 100 · por qué y a qué hora llegan</div><div id="g-rk"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ask">
+    <div id="chat"></div>
+    <div class="stack" style="gap:16px">
+      <div class="card sand"><h4>Quién lo usa y cuándo</h4><p class="mut" style="margin-top:8px">La jefa de tráfico, cada tarde, al cerrar el plan de mañana. La dirección, antes de decir que sí a un laboratorio nuevo o de preparar la campaña de Navidad. Claude lanza el gemelo con lo que le cuentas, prueba cambios y explica el riesgo de cada entrega.</p></div>
+      <div class="card sand"><h4>Con vuestros datos reales</h4><p class="mut" style="margin-top:8px">Las rutas salen del programa de tráfico, las posiciones del GPS, las temperaturas de las sondas y los muelles de la reserva de citas del almacén. Así se ve cuántos frigoríficos certificar para farmacia o cuándo hace falta otro muelle de frío.</p></div>
+      <div class="card sand"><h4>El siguiente paso</h4><p class="mut" style="margin-top:8px">Que cada tarde el gemelo juegue solo el plan de mañana y avise a tráfico de las tres entregas con más riesgo antes de que salgan los camiones.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('sim');
+/* ---------- Modelo: rutas de mañana, flota, muelles de frío y riesgo de cada entrega ---------- */
+const DEST = {Madrid: [-3.70, 40.42, 45], Guadalajara: [-3.17, 40.63, 30], Toledo: [-4.02, 39.86, 115], Valladolid: [-4.72, 41.65, 215], Zaragoza: [-0.88, 41.65, 290], Barcelona: [2.17, 41.39, 600], Valencia: [-0.38, 39.47, 360], Murcia: [-1.13, 37.99, 420], Sevilla: [-5.98, 37.39, 560], 'Málaga': [-4.42, 36.72, 560], Bilbao: [-2.93, 43.26, 400], Lisboa: [-9.14, 38.72, 650], Albacete: [-1.86, 38.99, 270], 'Logroño': [-2.45, 42.46, 330]};
+const MECO = [-3.33, 40.55];
+const CLI = {GDP: ['Laboratorio Henares', 'Mayorista farmacéutico', 'Hospital comarcal', 'Farmacia hospitalaria'], ATP: ['Supermercados Sur', 'Lácteos Norte', 'Plataforma de frescos', 'Congelados Levante'], Seco: ['Tienda online de moda', 'Marca textil', 'Transitario aéreo', 'Electrodomésticos Centro'], ADR: ['Pinturas Levante', 'Química del Henares']};
+const BASE = [
+ ['GDP','Madrid',4,1.5],['GDP','Guadalajara',3,1],['GDP','Toledo',2,1.5],['GDP','Valencia',1,1],['GDP','Sevilla',1,1.5],['GDP','Lisboa',1,1.5],['GDP','Valladolid',2,1],
+ ['ATP','Valencia',2,1],['ATP','Barcelona',1,1.5],['ATP','Zaragoza',2,1],['ATP','Murcia',1,1],['ATP','Madrid',6,4],['ATP','Madrid',5,7],['ATP','Bilbao',1,1.5],['ATP','Albacete',2,2],['ATP','Málaga',1,1],['ATP','Logroño',1,1],
+ ['Seco','Madrid',8,1.5],['Seco','Madrid',7,5],['Seco','Madrid',6,8],['Seco','Guadalajara',4,2],['Seco','Guadalajara',3,6],['Seco','Toledo',3,2],['Seco','Toledo',2,7],['Seco','Barcelona',1,1],['Seco','Barcelona',1,2],['Seco','Valencia',2,1],['Seco','Zaragoza',1,1.5],['Seco','Sevilla',1,1],['Seco','Bilbao',1,1],['Seco','Valladolid',2,1.5],['Seco','Lisboa',1,1],['Seco','Murcia',1,1.5],['Seco','Albacete',1,3],['Seco','Logroño',2,1],['Seco','Madrid',5,3],['Seco','Málaga',1,2],['Seco','Madrid',9,9],
+ ['ADR','Albacete',1,1.5],['ADR','Zaragoza',1,1],['ADR','Barcelona',1,1.5]];
+const HOY = {dem: 100, ave: 0, Text: 12, gdp: 0, cert: 8, mf: 4, col: true, noche: false}, SAL = 5, FL = {frio: 19, seco: 19, adr: 4}, CARGA = .75, ADEL = .75;
+const VEL = 72, tViaje = r => r.km / VEL + r.par * .4, hh = h => { const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const esFrio = r => r.tipo === 'GDP' || r.tipo === 'ATP';
+function rutas(p){
+  const L = BASE.map((b, i) => ({id: 'MT-27-' + (1001 + i), tipo: b[0], dest: b[1], par: b[2], hol: b[3], km: DEST[b[1]][2], cli: CLI[b[0]][i % CLI[b[0]].length] + ' (demo)', extra: ''}));
+  const n = Math.round(L.length * p.dem / 100), out = L.slice(0, Math.min(n, L.length));
+  for (let i = L.length; i < n; i++) { const b = L[(i * 7) % L.length]; out.push({...b, id: 'MT-27-' + (1001 + i), extra: 'campaña'}); }
+  const GD = ['Madrid', 'Valencia', 'Sevilla', 'Lisboa', 'Toledo', 'Zaragoza', 'Valladolid', 'Barcelona', 'Murcia', 'Guadalajara'];
+  for (let i = 0; i < p.gdp; i++) out.push({id: 'MT-27-' + (1101 + i), tipo: 'GDP', dest: GD[i], par: 1 + (i % 2), hol: 1, km: DEST[GD[i]][2], cli: 'Laboratorio nuevo (demo)', extra: 'cliente nuevo'});
+  out.forEach(r => { const ini = SAL + .75 + (esFrio(r) ? .5 : 0) + tViaje(r); r.wa = Math.ceil((ini + r.hol - 1) * 2) / 2; r.wb = r.wa + 2; });
+  return out;
+}
+function simular(q){
+  const p = {...HOY, ...q}, R = rutas(p), nG = Math.max(0, p.cert - p.ave), nA = FL.frio - p.cert, flota = [];
+  const add = (t, n, pre) => { for (let i = 0; i < n; i++) flota.push({id: pre + String(i + 1).padStart(2, '0'), t, libre: SAL + (t === 'GDP' || t === 'ATP' ? .5 : 0), viajes: 0, horas: 0}); };
+  add('GDP', nG, 'FG-'); add('ATP', nA, 'FA-'); add('Seco', FL.seco, 'CS-'); add('ADR', FL.adr, 'AD-');
+  const pool = {GDP: ['GDP'], ATP: ['ATP', 'GDP'], Seco: ['Seco'], ADR: ['ADR']};
+  R.sort((a, b) => (a.wb - tViaje(a)) - (b.wb - tViaje(b)));
+  let col = 0;
+  /* 1. Cada entrega busca vehículo */
+  R.forEach(r => {
+    const tv = tViaje(r), fit = c => Math.max(c.libre + .75, r.wa - tv - .25) + tv <= r.wb;
+    const propio = flota.filter(v => v.t === r.tipo && fit(v)).length, pl = r.tipo === 'ATP' && !propio && p.col ? ['ATP'] : pool[r.tipo];
+    const cands = flota.filter(v => pl.includes(v.t)).sort((a, b) => a.libre - b.libre || (a.t === r.tipo ? -1 : 1));
+    const ok = cands.filter(fit).sort((a, b) => b.libre - a.libre || (a.t === r.tipo ? -1 : 1));
+    let v = ok[0] || cands[0], dep, eta;
+    if (v) { dep = Math.max(v.libre + .75, r.wa - tv - .25); eta = dep + tv; }
+    if ((!v || eta > r.wb) && p.col && r.tipo !== 'GDP' && !(r.tipo === 'ADR' && col > 2)) { r.veh = 'Colaborador'; r.col = true; col++; dep = Math.max(SAL + 1, r.wa - tv - .25); eta = dep + tv; r.fin = eta + 1; }
+    else if (v) { r.veh = v.id; r.segundo = v.viajes > 0; v.viajes++; const vuelta = r.km < 170 ? eta + r.km / VEL + .3 : 99; v.horas += Math.min(vuelta, 21) - dep; v.libre = vuelta; r.fin = vuelta < 99 ? vuelta : eta + .6; r.vuelve = vuelta < 99; }
+    else { r.veh = 'Sin vehículo'; dep = 24; eta = 30; r.fin = 30; }
+    r.dep = dep; r.eta = eta; r.tv = tv;
+    if (p.noche && esFrio(r) && r.km > 170 && !r.col && dep < 24) { r.dep = Math.max(SAL - 3, r.dep - 3); r.nocturno = true; }
+  });
+  /* 2. Muelles de frío de Meco: cada frigorífico carga 30 minutos antes de salir; se puede adelantar hasta hora y media */
+  const abre = p.noche ? 1 : 4, docks = Array.from({length: Math.max(1, p.mf)}, (_, i) => ({i, libre: abre}));
+  const cargas = R.filter(r => esFrio(r) && !r.col && r.dep < 24).map(r => ({r, des: r.dep - CARGA})).sort((a, b) => a.des - b.des);
+  cargas.forEach(c => { docks.sort((a, b) => a.libre - b.libre || a.i - b.i); const ini = Math.max(docks[0].libre, c.des - ADEL); docks[0].libre = ini + CARGA; c.ini = ini; c.dock = docks[0].i; c.esp = Math.max(0, ini - c.des);
+    if (c.esp > .01) { const r = c.r; r.espera = c.esp; r.dep += c.esp; if (!r.nocturno) { r.eta += c.esp; r.fin += c.esp; } else if (c.esp > 2.5) { r.eta += c.esp - 2.5; r.fin += c.esp - 2.5; } } });
+  const COLA = []; for (let t = 3; t <= 9.001; t += .25) COLA.push(cargas.filter(c => c.des <= t + 1e-6 && t < c.ini - 1e-6).length);
+  /* 3. Riesgo de cada entrega */
+  R.forEach(r => {
+    const eta = r.eta; r.tarde = eta > r.wb + .01;
+    const fr = esFrio(r), calor = Math.max(0, p.Text - 25), cn = r.nocturno ? .4 : 1;
+    r.rt = fr ? Math.min(95, 3 + r.par * 3 + calor * 2.2 * cn * (r.tv / 6 + .3) + (eta > 13 && cn === 1 ? calor * 1.2 : 0) + (r.col ? 10 : 0) + (r.segundo ? 6 : 0)) : 0;
+    r.riesgo = Math.round(Math.max(r.rt, r.tarde ? Math.min(98, 60 + (eta - r.wb) * 15) : (r.wb - eta < .4 ? 28 : 4)));
+    const esp = r.espera > .2 ? Math.round(r.espera * 60) : 0;
+    r.motivo = r.tarde ? (r.veh === 'Sin vehículo' ? 'No queda ningún vehículo compatible' : esp ? `Espera ${esp} min de muelle de frío y llega ${Math.round((eta - r.wb) * 60)} min tarde` : `Llega ${Math.round((eta - r.wb) * 60)} min tarde: no hay frigorífico GDP libre antes`)
+      : r.rt >= 35 ? 'Temperatura: ' + (r.par > 2 ? r.par + ' aperturas de puerta' : 'viaje largo') + ' con ' + p.Text + ' °C' : r.rt >= 15 ? 'Temperatura a vigilar' + (r.col ? ' (colaborador)' : '')
+      : esp ? `Espera ${esp} min de muelle y llega justa` : r.wb - eta < .4 ? 'Llega justo a la ventana' : r.col ? 'Va con un colaborador' : 'Sin problemas';
+  });
+  const uso = t => { const fl = flota.filter(v => v.t === t); return fl.length ? Math.min(100, fl.reduce((a, v) => a + v.horas, 0) / (fl.length * (21 - SAL)) * 100) : 100; };
+  const frs = R.filter(esFrio), espMax = Math.max(0, ...cargas.map(c => c.esp));
+  const muelle = Math.min(100, cargas.filter(c => c.ini < 8).length * CARGA / (p.mf * (8 - Math.max(abre, 3))) * 100);
+  const camara = 91 + p.gdp * 1.8 + (p.dem - 100) * .05;
+  return {p, R, n: R.length, aTiempo: R.filter(r => !r.tarde).length / R.length * 100, tarde: R.filter(r => r.tarde), col, riesgoT: frs.filter(r => r.rt >= 15).length, alto: R.filter(r => r.riesgo >= 35),
+    cola: COLA, cargas, espMax, nCargas: cargas.length, muelle, camara,
+    uso: {'Frío GDP': uso('GDP'), 'Frío ATP': uso('ATP'), 'Carga seca': uso('Seco'), 'ADR': uso('ADR')}};
+}
+const nota = r => r.aTiempo * 10 - r.alto.length * 4 - r.col * .6 - r.espMax * 3;
+function mejor(c){
+  const b0 = {...HOY, ...c}, r0 = simular(b0), op = [];
+  [0, 1, 2, 3, 4].forEach(dc => [0, 1].forEach(dm => [false, true].forEach(n => [b0.col, true].forEach(cl => { if (b0.cert + dc > 14) return;
+    const q = {...b0, cert: b0.cert + dc, mf: b0.mf + dm, noche: n || b0.noche, col: cl}, r = simular(q);
+    op.push({q, r, v: nota(r) - dc * 3 - dm * 5 - (n && !b0.noche ? 2 : 0) - (cl && !b0.col ? 4 : 0)}); }))));
+  const best = op.sort((a, b) => b.v - a.v)[0], q = best.q, cambios = [];
+  if (q.cert > b0.cert) cambios.push(`habilitar ${q.cert - b0.cert} frigorífico${q.cert - b0.cert > 1 ? 's' : ''} ATP para farmacia (GDP)`);
+  if (q.mf > b0.mf) cambios.push('preparar un muelle más para frío (abrigo y cortina en el muelle 5)');
+  if (q.noche && !b0.noche) cambios.push('cargar de madrugada y sacar de noche el frío de largo recorrido');
+  if (q.col && !b0.col) cambios.push('activar colaboradores');
+  return {r0, r: best.r, cambios, q};
+}
+const base = simular({});
+
+/* ---------- Controles y visuales ---------- */
+const ESC = [['Hoy', {}], ['Pico de campaña', {dem: 140}], ['Avería de dos frigoríficos', {ave: 2}], ['Un muelle de frío parado', {mf: 3}], ['Ola de calor', {Text: 41}], ['Laboratorio nuevo', {gdp: 5}]];
+let P = {...HOY}, R = base;
+const ids = ['dem', 'ave', 'Text', 'gdp', 'cert', 'mf'], TQ = []; for (let t = 3; t <= 9.001; t += .25) TQ.push(hh(t));
+const mins = h => Math.round(h * 60);
+function pintar(){
+  ids.forEach(k => K.$('#' + k).value = P[k]); K.$('#col').checked = P.col; K.$('#noche').checked = P.noche;
+  K.$('#o-dem').textContent = P.dem + ' % de un día normal'; K.$('#o-ave').textContent = P.ave + (P.ave === 1 ? ' frigorífico' : ' frigoríficos'); K.$('#o-Text').textContent = P.Text + ' °C'; K.$('#o-gdp').textContent = P.gdp + ' envíos'; K.$('#o-cert').textContent = P.cert + ' de 19'; K.$('#o-mf').textContent = P.mf + (P.mf === 4 ? ' (los de hoy)' : '');
+  R = simular(P);
+  const pill = (a, b, u, d, inv) => { const x = a - b; if (Math.abs(x) < .05) return '<span class="pp">igual que hoy</span>'; const bien = inv ? x < 0 : x > 0; return `<span class="pp ${bien ? 'ok' : 'mal'}">${x > 0 ? '+' : '−'}${K.num(Math.abs(x), d)} ${u} frente a hoy</span>`; };
+  K.$('#kp').innerHTML = [
+    ['Entregas a tiempo', K.pct(R.aTiempo), pill(R.aTiempo, base.aTiempo, 'puntos', 1), 'marca'],
+    ['Entregas en riesgo alto', R.alto.length + ' de ' + R.n, pill(R.alto.length, base.alto.length, '', 0, true)],
+    ['Espera máxima de muelle', mins(R.espMax) + ' min', pill(mins(R.espMax), mins(base.espMax), 'min', 0, true)],
+    ['Viajes a colaboradores', R.col, pill(R.col, base.col, '', 0, true)]
+  ].map(([l, v, d, c]) => `<div class="${c || ''}"><div class="l">${l}</div><div class="v">${v}</div>${d}</div>`).join('');
+  /* Cola de muelles de frío */
+  const pk = Math.max(...R.cola), ip = R.cola.indexOf(pk);
+  K.$('#t-cola').textContent = pk === 0 ? 'Ningún frigorífico espera muelle: el frío sale a su hora.' : pk <= 3 ? `${pk} frigoríficos esperan muelle a las ${TQ[ip]}: hay margen, pero poco.` : `${pk} frigoríficos esperan muelle a las ${TQ[ip]}: las salidas se retrasan.`;
+  K.pro.curve('#g-cola', {labels: TQ, series: [{n: 'Este escenario', v: R.cola}, {n: 'Hoy', v: base.cola, tipo: 'puntos'}], hoy: pk ? ip : undefined, pin: pk ? `${TQ[ip]} · ${pk} esperando` : undefined, min: 0,
+    umbrales: [{v: 2, t: 'Más de 2: salidas tarde', c: '#d4583a'}, {v: Math.max(4, pk + 1), t: '', c: 'transparent'}],
+    fmt: v => K.num(v) + ' camiones', fmtEje: v => K.num(v)});
+  /* Ocupación */
+  const U = [['Frío GDP', R.uso['Frío GDP'], (Math.max(0, P.cert - P.ave)) + ' camiones'], ['Frío ATP', R.uso['Frío ATP'], (19 - P.cert) + ' camiones'], ['Carga seca', R.uso['Carga seca'], '19 camiones'], ['Muelles', R.muelle, P.mf + ' de frío'], ['Cámara', Math.min(100, R.camara), R.camara >= 99 ? 'llena' : 'de 2 a 8 °C']];
+  const est = v => v >= 95 ? 'mal' : v >= 85 ? 'aviso' : 'ok', peor = U.slice().sort((a, b) => b[1] - a[1])[0];
+  const NL = {Cámara: 'La cámara de 2 a 8 °C', Muelles: 'Los muelles de frío'}; K.$('#t-uso').textContent = R.camara >= 99 ? 'La cámara de 2 a 8 °C se llena: el laboratorio nuevo no cabe.' : peor[1] >= 85 ? `${NL[peor[0]] || peor[0]} ${NL[peor[0]] && peor[0] === 'Muelles' ? 'van' : 'va'} al ${K.num(peor[1], 0)} %: es el cuello de botella.` : `Nada pasa del 85 %: ${peor[0].toLowerCase()} es lo más cargado.`;
+  K.pro.rings('#g-uso', {items: U.map(([n, v, sub]) => ({n, v, sub, estado: est(v)}))});
+  /* Entregas con más riesgo */
+  const top = R.R.slice().sort((a, b) => b.riesgo - a.riesgo).slice(0, 6), lv = x => x >= 35 ? ['mal', 'Riesgo alto'] : x >= 15 ? ['aviso', 'A vigilar'] : ['ok', 'Bajo'];
+  K.$('#t-rk').textContent = R.tarde.length ? `${R.tarde.length} ${R.tarde.length === 1 ? 'entrega llega' : 'entregas llegan'} tarde: ${[...new Set(R.tarde.map(t => t.dest))].join(', ')}.` : R.alto.length ? `Todo llega a tiempo, pero ${R.alto.length} entregas tienen riesgo alto de temperatura.` : 'Todo llega a tiempo y ninguna entrega tiene riesgo alto.';
+  const TN = {GDP: 'farmacia GDP', ATP: 'frío ATP', Seco: 'carga seca', ADR: 'ADR'};
+  K.pro.rank('#g-rk', {iniciales: false, max: 100, fmt: v => v + ' / 100', filas: top.map(r => ({n: `${r.dest} · ${TN[r.tipo]}`, sub: `${r.id} · ventana ${hh(r.wa)}–${hh(r.wb)} · llega ${r.eta > 24 ? '—' : hh(r.eta)} · ${r.veh} · ${r.motivo}`, v: r.riesgo, chip: lv(r.riesgo)[1], tono: lv(r.riesgo)[0]}))});
+  K.$$('#esc button').forEach(b => b.classList.toggle('on', JSON.stringify({...HOY, ...ESC[b.dataset.i][1]}) === JSON.stringify(P)));
+  return R;
+}
+K.$('#esc').innerHTML = ESC.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
+K.$$('#esc button').forEach(b => b.onclick = () => { P = {...HOY, ...ESC[b.dataset.i][1]}; pintar(); });
+ids.forEach(k => K.$('#' + k).oninput = e => { P[k] = +e.target.value; pintar(); });
+K.$('#col').onchange = e => { P.col = e.target.checked; pintar(); }; K.$('#noche').onchange = e => { P.noche = e.target.checked; pintar(); };
+const q0 = new URLSearchParams(location.search).get('escenario'); if (q0 && ESC[+q0]) P = {...HOY, ...ESC[+q0][1]};
+pintar();
+
+/* ---------- Mapa animado: el día de mañana de 1:00 a 21:00 en 36 segundos, con los muelles de Meco ---------- */
+const svg = K.$('#map'), COLT = {GDP: '#8fb8ff', ATP: '#5fd3e6', Seco: '#e9ecf2', ADR: '#ffad5a'};
+const IB = [[-8.9,42.9],[-8.2,43.7],[-7.0,43.6],[-5.8,43.6],[-4.0,43.45],[-3.0,43.35],[-1.8,43.4],[-1.0,43.0],[0.7,42.7],[1.8,42.45],[3.2,42.4],[3.0,41.8],[2.2,41.4],[1.0,41.05],[0.5,40.6],[-0.1,40.0],[-0.35,39.45],[0.2,38.75],[-0.5,38.3],[-0.8,37.6],[-1.6,37.0],[-2.2,36.75],[-3.5,36.72],[-4.4,36.7],[-5.35,36.1],[-6.3,36.6],[-6.95,37.2],[-7.4,37.2],[-8.0,37.0],[-8.9,37.0],[-8.8,38.0],[-9.5,38.75],[-9.0,39.4],[-8.9,40.2],[-8.7,41.2],[-8.9,41.9]];
+const t0 = performance.now(), CAP = /[?&]captura=1/.test(location.search);
+function frame(now){
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return requestAnimationFrame(frame);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const s = Math.min((W - 300) / 13.6, (H - 30) / (8.2 * 1.3)), ox = 250 + (W - 250 - 13.6 * s) / 2, oy = (H - 8.2 * 1.3 * s) / 2, X = lon => ox + (lon + 9.9) * s, Y = lat => oy + (44.0 - lat) * s * 1.3;
+  const hora = CAP ? 6.6 : 3 + ((now - t0) / 1000 % 36) / 36 * 18;
+  let g = `<polygon points="${IB.map(([a, b]) => X(a) + ',' + Y(b)).join(' ')}" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>`;
+  const hx = X(MECO[0]), hy = Y(MECO[1]);
+  const ctrl = d => { const [a, b] = DEST[d], x2 = X(a), y2 = Y(b), mx = (hx + x2) / 2, my = (hy + y2) / 2, dx = x2 - hx, dy = y2 - hy, L = Math.hypot(dx, dy) || 1; return [x2, y2, mx - dy / L * L * .12, my + dx / L * L * .12]; };
+  Object.keys(DEST).forEach(d => { const [x2, y2, cx, cy] = ctrl(d); g += `<path d="M${hx},${hy} Q${cx},${cy} ${x2},${y2}" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.4"/>`; });
+  Object.entries(DEST).forEach(([d, [a, b]]) => { const x = X(a), y = Y(b), late = R.R.some(r => r.dest === d && r.riesgo >= 35); const lb = {Madrid: [-8, 15, 'end'], Guadalajara: [9, -2, 'start']}[d] || [8, 4, 'start']; g += `<circle cx="${x}" cy="${y}" r="${late ? 6 : 4.5}" fill="${late ? '#ff6b5a' : 'rgba(255,255,255,.7)'}"/><text x="${x + lb[0]}" y="${y + lb[1]}" text-anchor="${lb[2]}" font-size="11.5" fill="rgba(255,255,255,.78)">${d}</text>`; });
+  let enRuta = 0;
+  R.R.forEach((r, i) => { if (r.eta > 24 || hora < r.dep || hora > r.fin) return; const [x2, y2, cx, cy] = ctrl(r.dest); let f;
+    if (hora <= r.eta) f = (hora - r.dep) / (r.eta - r.dep); else if (r.vuelve && hora > r.eta + .2) f = 1 - (hora - r.eta - .2) / (r.fin - r.eta - .2); else f = 1;
+    f = Math.max(0, Math.min(1, f)); const u = 1 - f, x = u * u * hx + 2 * u * f * cx + f * f * x2 + ((i % 5) - 2) * 1.6, y = u * u * hy + 2 * u * f * cy + f * f * y2 + ((i % 3) - 1) * 1.6; enRuta++;
+    const rk = r.riesgo >= 35, pul = 7 + 3 * Math.sin(now / 180 + i);
+    g += (rk ? `<circle cx="${x}" cy="${y}" r="${pul}" fill="none" stroke="#ff6b5a" stroke-width="1.6" opacity=".9"/>` : '') + `<rect x="${x - 4.5}" y="${y - 3.2}" width="9" height="6.4" rx="1.8" fill="${COLT[r.tipo]}" ${r.col ? 'stroke="#fff" stroke-dasharray="2 1.5" stroke-width="1"' : ''}/>`; });
+  g += `<circle cx="${hx}" cy="${hy}" r="11" fill="${K.css('--m2')}" opacity=".25"/><circle cx="${hx}" cy="${hy}" r="6" fill="${K.css('--m2')}"/><text x="${hx - 10}" y="${hy - 10}" text-anchor="end" font-size="13" font-weight="600" fill="#fff">Meco</text>`;
+  /* Panel de la izquierda: reloj y muelles de frío */
+  g += `<text x="22" y="40" font-size="30" font-weight="500" fill="#fff">${hh(hora)}</text><text x="22" y="62" font-size="12" fill="rgba(255,255,255,.7)">mañana, martes 15 de diciembre</text><text x="22" y="82" font-size="12" fill="rgba(255,255,255,.7)">${enRuta} camiones en ruta · ${R.n} entregas</text>`;
+  const espera = R.cargas.filter(c => c.des <= hora && hora < c.ini).length, y0 = 116;
+  g += `<text x="22" y="${y0}" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="rgba(255,255,255,.55)">MUELLES DE FRÍO · MECO</text>`;
+  for (let k = 0; k < P.mf; k++) { const c = R.cargas.find(c => c.dock === k && c.ini <= hora && hora < c.ini + CARGA), yy = y0 + 14 + k * 38, f = c ? (hora - c.ini) / CARGA : 0;
+    g += `<rect x="22" y="${yy}" width="200" height="30" rx="8" fill="rgba(255,255,255,${c ? .1 : .04})" stroke="rgba(255,255,255,.16)"/><text x="32" y="${yy + 19}" font-size="11.5" fill="rgba(255,255,255,.6)">M${k + 1}</text>`;
+    g += c ? `<rect x="58" y="${yy + 8}" width="${(150 * f).toFixed(1)}" height="14" rx="4" fill="${COLT[c.r.tipo]}" opacity=".9"/><text x="62" y="${yy + 19}" font-size="11" font-weight="600" fill="#16224a">${c.r.dest}</text>` : `<text x="58" y="${yy + 19}" font-size="11" fill="rgba(255,255,255,.4)">libre</text>`; }
+  const ye = y0 + 14 + P.mf * 38 + 8;
+  g += `<text x="22" y="${ye + 12}" font-size="12.5" font-weight="600" fill="${espera > 2 ? '#ff8a76' : espera ? K.css('--m2') : 'rgba(255,255,255,.75)'}">${espera ? espera + (espera === 1 ? ' frigorífico espera' : ' frigoríficos esperan') + ' muelle' : 'Nadie espera muelle'}</text>`;
+  for (let k = 0; k < Math.min(espera, 10); k++) g += `<rect x="${22 + k * 18}" y="${ye + 22}" width="13" height="9" rx="2" fill="${espera > 2 ? '#ff8a76' : K.css('--m2')}"/>`;
+  svg.innerHTML = g; if (!CAP) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if (CAP) { const re = () => requestAnimationFrame(frame); K.$$('#esc button').forEach(b => b.addEventListener('click', re)); }
+
+/* ---------- Claude usa el gemelo como herramienta ---------- */
+const resumen = r => `entregas ${r.n}, a tiempo ${K.pct(r.aTiempo)}, tarde ${r.tarde.length} (${r.tarde.map(x => x.tipo + ' ' + x.dest).join(', ') || 'ninguna'}), en riesgo alto ${r.alto.length}, viajes a colaboradores ${r.col}, espera máxima de muelle de frío ${mins(r.espMax)} min, pico de ${Math.max(...r.cola)} frigoríficos esperando muelle, ocupación frío GDP ${K.num(r.uso['Frío GDP'], 0)} %, frío ATP ${K.num(r.uso['Frío ATP'], 0)} %, carga seca ${K.num(r.uso['Carga seca'], 0)} %, cámara 2-8 °C ${K.num(Math.min(100, r.camara), 0)} %. Entregas con más riesgo: ${r.R.slice().sort((a, b) => b.riesgo - a.riesgo).slice(0, 4).map(x => x.id + ' ' + x.tipo + ' a ' + x.dest + ' (' + x.riesgo + '/100: ' + x.motivo + ')').join('; ')}`;
+const aplicar = c => { P = {...HOY, ...c}; return pintar(); };
+function reasignar(c){ const x = mejor(c); P = x.q; pintar(); return x; }
+const xPico = mejor({dem: 140});
+K.agent({el: '#chat', nombre: 'Gemelo de flota y almacén',
+  saludo: 'Hola. Soy el gemelo de la flota y de los muelles de Maestrans. Cuéntame qué puede pasar mañana (una avería, calor, un cliente nuevo, la campaña) y lo simulo entrega a entrega. Si quieres, busco la mejor forma de arreglarlo.',
+  sugerencias: ['Mañana se nos averían dos frigoríficos. ¿Qué pasa?', 'Prepara el pico de campaña y reasigna para no fallar', 'Si entra un laboratorio con 5 envíos diarios a 2-8 °C, ¿llegamos?', 'Viene una ola de calor de 41 °C. ¿Qué entregas están en riesgo?'],
+  sistema: 'Eres el gemelo digital de la flota y del almacén de Maestrans, operador de transporte de Meco: farmacia GDP, frigorífico ATP, carga seca y ADR, con muelles de frío en Meco. Para responder SIEMPRE usas la herramienta simular con los parámetros de la pregunta y comparas con hoy; si piden soluciones usas reasignar. Explica el riesgo de cada entrega afectada en lenguaje de tráfico y da una recomendación concreta.',
+  contexto: 'Plan de mañana tal cual: ' + resumen(base),
+  herramientas: [
+    {name: 'simular', etiqueta: 'gemelo de flota y almacén', description: 'Simula el día de mañana. Parámetros opcionales: dem (% de envíos de un día normal, 80-160), ave (frigoríficos GDP en el taller, 0-4), Text (°C en carretera), gdp (envíos diarios de un laboratorio nuevo, 0-10), cert (frigoríficos con certificado GDP de 19, 6-14), mf (muelles de frío operativos en Meco, 2-6; hoy 4), col (colaboradores disponibles), noche (el frío de largo recorrido carga de madrugada y sale de noche). Devuelve indicadores y las entregas con más riesgo.', inputSchema: {type: 'object', properties: {dem: {type: 'number'}, ave: {type: 'number'}, Text: {type: 'number'}, gdp: {type: 'number'}, cert: {type: 'number'}, mf: {type: 'number'}, col: {type: 'boolean'}, noche: {type: 'boolean'}}}, execute: q => resumen(aplicar(q))},
+    {name: 'reasignar', etiqueta: 'reasignación de rutas y muelles', description: 'Parte de un escenario (mismos parámetros que simular) y prueba cambios: habilitar frigoríficos para GDP, un muelle de frío más, cargar de madrugada y salir de noche, colaboradores. Devuelve el mejor plan y el antes y el después.', inputSchema: {type: 'object', properties: {dem: {type: 'number'}, ave: {type: 'number'}, Text: {type: 'number'}, gdp: {type: 'number'}, mf: {type: 'number'}}}, execute: q => { const x = reasignar(q); return 'Cambios: ' + (x.cambios.join('; ') || 'ninguno') + '. Antes: ' + resumen(x.r0) + '. Después: ' + resumen(x.r); }}
+  ],
+  demo: [
+    {si: /aver[íi]a|averi|rompe|taller/i, pasos: ['Simulando: dos frigoríficos GDP en el taller', 'Reasignando: frigoríficos habilitados para GDP'], r: () => { const x = reasignar({ave: 2}), t = x.r0.tarde; return `Con dos frigoríficos GDP en el taller os quedan ${HOY.cert - 2} para farmacia. Los viajes largos salen a primera hora y no vuelven, así que ${t.length ? `la entrega ${t[0].id} a ${t[0].dest} tiene que esperar a que vuelva un camión de un reparto corto y llega a las ${hh(t[0].eta)}, fuera de su ventana de ${hh(t[0].wa)} a ${hh(t[0].wb)}` : 'el plan aguanta muy justo'}.\n\nEl resto sale bien: ${K.pct(x.r0.aTiempo)} a tiempo. La solución que he probado: ${x.cambios.join(' y ') || 'ningún cambio'}. Con eso vuelve al ${K.pct(x.r.aTiempo)}. Lo he dejado puesto en el gemelo para que lo veas.`; }},
+    {si: /pico|campa|reasigna|navidad/i, pasos: ['Simulando: pico de campaña, 140 % de envíos', 'Reasignando: frigoríficos, muelles, salidas y colaboradores'], r: () => { const x = reasignar({dem: 140}), pk = Math.max(...x.r0.cola); return `En el pico de campaña (${x.r0.n} entregas) el problema no son solo los camiones: es el muelle. A las ${TQ[x.r0.cola.indexOf(pk)]} hay ${pk} frigoríficos esperando muelle de frío y el último espera ${mins(x.r0.espMax)} minutos. Además ${x.r0.tarde.length} entregas de farmacia llegan tarde (${x.r0.tarde.map(t => t.dest).join(', ')}).\n\nHe probado combinaciones y la mejor es: ${x.cambios.join(' y ') || 'sin cambios'}. Resultado: ${K.pct(x.r.aTiempo)} a tiempo, espera máxima de ${mins(x.r.espMax)} minutos y ${x.r.col} viajes a colaboradores. Los colaboradores de carga seca conviene cerrarlos esta semana.`; },
+      tarjeta: {titulo: 'Pico de campaña · antes y después', filas: [['Entregas a tiempo', K.pct(xPico.r0.aTiempo) + ' → ' + K.pct(xPico.r.aTiempo)], ['Espera máxima de muelle', mins(xPico.r0.espMax) + ' → ' + mins(xPico.r.espMax) + ' min'], ['Frigoríficos para farmacia', HOY.cert + ' → ' + xPico.q.cert]], boton: 'Pasar el plan a tráfico', aviso: 'Plan de campaña enviado al canal de tráfico (demostración)'}},
+    {si: /laboratorio|nuevo|cliente|farmac/i, pasos: ['Simulando: 5 envíos diarios más a 2-8 °C', 'Reasignando: frigoríficos habilitados para GDP'], r: () => { const r = aplicar({gdp: 5}), x = reasignar({gdp: 5}); return `Tal como está, no. Con 5 envíos más de farmacia al día, los ${HOY.cert} frigoríficos GDP no llegan: ${r.tarde.length} entregas saldrían tarde (${r.tarde.map(t => t.dest).join(', ')}) y no se pueden pasar a colaboradores porque necesitan certificado GDP. Y hay otro límite: la cámara de 2 a 8 °C de Meco pasaría al ${K.num(Math.min(100, r.camara), 0)} %.\n\nLa solución para los camiones: ${x.cambios.join(' y ') || 'ningún cambio'}. Con eso llegáis al ${K.pct(x.r.aTiempo)} a tiempo. Para la cámara, antes de decir que sí al laboratorio hay que liberar sitio o ampliarla.`; }},
+    {si: /calor|41|temperatura/i, pasos: ['Simulando: 41 °C en carretera', 'Simulando: 41 °C con el frío largo saliendo de noche'], r: () => { const n = simular({...HOY, Text: 41, noche: true}), r = aplicar({Text: 41}), top = r.alto.slice().sort((a, b) => b.riesgo - a.riesgo).slice(0, 3); return `Con 41 °C todas las entregas llegan a tiempo, pero ${r.alto.length} tienen riesgo alto de temperatura. Las tres peores:\n\n${top.map(x => `· ${x.id}, ${x.tipo} a ${x.dest}: ${x.motivo.toLowerCase()}, llegada a las ${hh(x.eta)}.`).join('\n')}\n\nSi el frío de largo recorrido carga de madrugada y sale de noche, el riesgo alto baja a ${n.alto.length} entregas y de paso se vacían los muelles a las 6:00. Para los repartos de Madrid con muchas paradas: cortinas de lamas y descargas cortas.`; }, tarjeta: {titulo: 'Ola de calor · 41 °C', filas: [['Entregas en riesgo alto, como hoy', String(simular({...HOY, Text: 41}).alto.length)], ['Con el frío largo de noche', String(simular({...HOY, Text: 41, noche: true}).alto.length)], ['Entregas a tiempo', '100 %']], boton: 'Mandar el plan de noche a tráfico', aviso: 'Plan de salidas nocturnas enviado a tráfico (demostración)'}},
+    {si: /muelle|almac|c[áa]mara/i, pasos: ['Simulando: un muelle de frío parado'], r: () => { const r = aplicar({mf: 3}), pk = Math.max(...r.cola); return `Con un muelle de frío parado quedan 3. Las entregas siguen llegando a tiempo, pero a las ${TQ[r.cola.indexOf(pk)]} hay ${pk} frigoríficos esperando y el último sale ${mins(r.espMax)} minutos tarde de Meco: se come casi todo el margen de las ventanas de entrega.\n\nSi además coincide con el pico de campaña, ya no aguanta. La salida más barata es cargar de madrugada el frío de largo recorrido: libera los muelles justo en la hora punta.`; }}
+  ]
+});
+</script>
+</body></html>

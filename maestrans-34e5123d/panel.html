@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de dirección · Power BI · Maestrans</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pbi.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1560px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Power BI · informe de dirección</span>
+    <h2>Tráfico, frío y margen, en tres páginas de Power BI.</h2>
+    <p class="lead">Servicio, frío y rentabilidad. Cambia de página en la barra de la izquierda y pasa el ratón por los gráficos para ver cada dato, como en Power BI.</p>
+  </div>
+  <div id="informe" data-captura></div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Es Power BI, con vuestra marca</h4><p class="mut" style="margin-top:8px">Vuestro logo, vuestros colores y vuestras páginas. Se abre en el ordenador, en el móvil y en Teams, y cada persona ve solo lo que le toca.</p></div>
+    <div class="card sand"><h4>Sale de vuestros datos</h4><p class="mut" style="margin-top:8px">Del programa de tráfico y facturación, de la plataforma de GPS y sondas y de la app del conductor. Se actualiza solo cada mañana.</p></div>
+    <div class="card sand"><h4>Se entiende de un vistazo</h4><p class="mut" style="margin-top:8px">Arriba las cinco cifras del mes, en el centro cómo vamos y abajo lo que hay que decidir. Cada gráfico dice su conclusión en el título.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('panel');
+/* El azul de Maestrans es casi el de la barra lateral: en el informe, la página activa y el periodo van en su amarillo, y las series en azul y oro */
+EMPRESA.marca = Object.assign({}, EMPRESA.marca, {primario: '#fdd947', pbi: {serie: '#263869', serie2: '#c9a227'}});
+
+/* ---------- Datos de demostración: mes × cliente × servicio × ruta ---------- */
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const NM = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+const EST = [.9,.93,1.02,.98,1.03,1.04,1.0,.84,1.0,1.06,1.15,1.1];
+// servicio: margen %, crecimiento %, ingreso por km, ingreso por envío, km en vacío, puntualidad, frío, solo local
+const SERV = {
+  'Paquetería urgente': [7, 6, 2.4, 38, .09, .962, 0, 0],
+  'Carga completa': [4.5, 1.8, 1.55, 1150, .19, .976, 0, 0],
+  'Frigorífico ATP': [8.5, 7.5, 1.85, 820, .21, .969, 1, 0],
+  'Farmacia GDP': [14, 21, 2.6, 520, .15, .984, 1, 0],
+  'Mercancías peligrosas': [11, 4.9, 2.2, 680, .24, .973, 0, 0],
+  'Reparto urbano': [5, 12, 3.1, 22, .06, .955, 0, 1],
+  'Almacén': [17, 3, 0, 0, 0, 1, 0, 1]
+};
+const CORTO = {'Paquetería urgente': 'Paquetería', 'Carga completa': 'Carga completa', 'Frigorífico ATP': 'Frigorífico ATP', 'Farmacia GDP': 'Farmacia GDP', 'Mercancías peligrosas': 'Peligrosas ADR', 'Reparto urbano': 'Reparto urbano', 'Almacén': 'Almacén'};
+const RUTAS = {'Madrid y Henares': [.3, -.03, .6, .004], 'Castilla-La Mancha': [.08, 0, .4, .002], 'Madrid–Barcelona': [.13, .02, -.8, -.002], 'Madrid–Valencia': [.12, 0, .2, 0], 'Madrid–Andalucía': [.12, .04, -.2, -.003], 'Madrid–Lisboa': [.08, .2, -5.2, -.006], 'Madrid–Norte': [.09, .05, -1, -.004], 'Castilla y León': [.08, .02, .3, .001]};
+const CLI = [
+  ['Laboratorio Henares', .075, {'Farmacia GDP': .82, 'Almacén': .18}, 2, 26],
+  ['Mayorista farmacéutico', .06, {'Farmacia GDP': .7, 'Paquetería urgente': .3}, 1, 17],
+  ['Supermercados Sur', .085, {'Frigorífico ATP': .72, 'Carga completa': .28}, -2.6, 3],
+  ['Lácteos Norte', .055, {'Frigorífico ATP': 1}, -1, 9],
+  ['Pinturas Levante', .045, {'Mercancías peligrosas': .8, 'Carga completa': .2}, 1.5, 6],
+  ['Moda online', .07, {'Paquetería urgente': .5, 'Reparto urbano': .32, 'Almacén': .18}, -3.2, 24],
+  ['Marca textil Madrid', .04, {'Carga completa': .5, 'Reparto urbano': .3, 'Almacén': .2}, .5, -5],
+  ['Transitario Barajas', .05, {'Carga completa': .6, 'Paquetería urgente': .4}, -1.6, -4],
+  ['Electrónica online', .045, {'Paquetería urgente': .6, 'Carga completa': .4}, -2.4, 14],
+  ['Química del Henares', .03, {'Mercancías peligrosas': .65, 'Carga completa': .35}, .6, 21],
+  ['Resto de clientes', .445, {'Paquetería urgente': .24, 'Carga completa': .3, 'Frigorífico ATP': .16, 'Farmacia GDP': .05, 'Mercancías peligrosas': .05, 'Reparto urbano': .1, 'Almacén': .1}, 0, null]
+];
+const MP = [-.005, -.002, .001, .002, .003, .001, -.003, 0, .002, .004, 0, -.002], MP25 = [-.003, -.003, -.001, .001, .001, .002, -.004, 0, .001, .002, 0, 0];
+const VERANO = [.7, .7, .8, .9, 1.1, 1.5, 2.2, 2.4, 1.4, 1, .8, .75];
+let seed = 26; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const FACT = [];
+MESES.forEach((_, m) => CLI.forEach(([c, cw, sv, madj, cg]) => Object.entries(sv).forEach(([s, sw]) => {
+  const [mg, gr, ekm, tk, vac, pu, fr, local] = SERV[s];
+  Object.entries(RUTAS).forEach(([ru, [rw, rv, rm, rp]]) => {
+    if (local && ru !== 'Madrid y Henares') return;
+    const w = local ? 1 : rw * (s === 'Farmacia GDP' && ru === 'Madrid–Lisboa' ? 1.5 : 1) * (s === 'Mercancías peligrosas' && /Valencia|Barcelona/.test(ru) ? 1.6 : 1);
+    const v = 1.75e6 * EST[m] * cw * sw * w * (.86 + rnd() * .28), g = ((cg == null ? gr : cg) + (rnd() - .5) * 5) / 100;
+    const marg = (mg + madj + rm + (m === 7 ? -1.4 : 0) + (m === 10 ? .5 : 0) + Math.sin(m * .9 + sw * 7) * .8 + (rnd() - .5) * 1.6) / 100;
+    const bf = m === 10 && (s === 'Reparto urbano' || s === 'Paquetería urgente') ? .034 : 0, vac2 = m === 7 ? .012 : 0;
+    const p = Math.min(.997, pu + rp + MP[m] - bf - vac2 + (rnd() - .5) * .006), p25 = Math.min(.997, pu + rp + MP25[m] - bf * .45 - vac2 - .003);
+    const km = ekm ? v / ekm : 0, env = tk ? v / tk : 0, env25 = tk ? v / (1 + g) / tk : 0;
+    const ex = fr ? env * (s === 'Farmacia GDP' ? .0055 : .0105) * VERANO[m] * (1 + (rnd() - .5) * .4) : 0;
+    FACT.push({m, c, s, ru, v, v25: v / (1 + g), mg: v * marg, mg25: v / (1 + g) * (marg - .0045), km, kmv: km * Math.max(0, vac + rv), env, ot: env * p, env25, ot25: env25 * p25, fr: fr ? env : 0, fr25: fr ? env25 : 0, exc: ex, exc25: ex * 1.12});
+  });
+})));
+const KS = ['v', 'v25', 'mg', 'mg25', 'km', 'kmv', 'env', 'ot', 'env25', 'ot25', 'fr', 'fr25', 'exc', 'exc25'];
+const sum = (rs, k) => rs.reduce((a, r) => a + r[k], 0);
+const by = (rs, key) => { const o = {}; rs.forEach(r => { const g = o[r[key]] || (o[r[key]] = Object.fromEntries(KS.map(k => [k, 0]))); KS.forEach(k => g[k] += r[k]); }); return o; };
+const Mk = v => Math.abs(v) >= 1e6 ? K.num(v / 1e6, 2) + ' M€' : K.num(v / 1e3, 0) + ' k€', P1 = v => K.num(v, 1) + ' %', sg = v => (v > 0 ? '+' : '') + K.num(v, 1);
+const ROJO = '#b8432f';
+const ytd = FACT.filter(r => r.m <= 10), mm = by(FACT, 'm');
+
+/* ---------- 1 · Servicio ---------- */
+const RE = ytd.filter(r => r.env), E = sum(RE, 'env'), O = sum(RE, 'ot'), E25 = sum(RE, 'env25'), O25 = sum(RE, 'ot25'), PT = O / E * 100, PT25 = O25 / E25 * 100, OBJ = 96;
+const CAUSAS = ['Espera en muelle', 'Tráfico y obras', 'Cliente ausente', 'Carga tarde', 'Averías', 'Trámites'];
+const FRASE = {'Espera en muelle': 'La espera en muelle', 'Tráfico y obras': 'El tráfico', 'Cliente ausente': 'El cliente ausente', 'Carga tarde': 'Cargar tarde en Meco', 'Averías': 'Las averías', 'Trámites': 'Los trámites'};
+const CS = {'Paquetería urgente': [.14, .3, .28, .16, .06, .06], 'Reparto urbano': [.06, .32, .4, .12, .05, .05], 'Carga completa': [.46, .22, .02, .16, .08, .06], 'Frigorífico ATP': [.44, .2, .03, .2, .08, .05], 'Farmacia GDP': [.4, .18, .04, .24, .06, .08], 'Mercancías peligrosas': [.36, .2, .02, .18, .08, .16]};
+const late = {}; RE.forEach(r => CS[r.s].forEach((w, i) => late[CAUSAS[i]] = (late[CAUSAS[i]] || 0) + (r.env - r.ot) * w));
+const PRI = Object.entries(late).sort((a, b) => b[1] - a[1])[0];
+const pm = MESES.map((_, i) => i <= 10 ? mm[i].ot / mm[i].env * 100 : null), pm25 = MESES.map((_, i) => mm[i].ot25 / mm[i].env25 * 100);
+const yt = pm.slice(0, 11), worst = yt.indexOf(Math.min(...yt));
+const porque = {7: 'vacaciones y menos conductores', 10: 'el Black Friday desborda el reparto', 0: 'nieve y obras', 6: 'calor y vacaciones'}[worst] || 'por debajo del objetivo';
+const bs = by(RE, 's'), fr = Object.entries(bs).map(([n, g]) => ({n, v: g.env - g.ot, pct: g.ot / g.env * 100})).sort((a, b) => b.v - a.v);
+const nov = FACT.filter(r => r.m === 10), envNov = sum(nov, 'env'), sinFact = sum(nov, 'v') * 5.8 / 30;
+
+/* ---------- 2 · Frío y GDP ---------- */
+const RF = ytd.filter(r => r.fr), F = sum(RF, 'fr'), X = sum(RF, 'exc'), F25 = sum(RF, 'fr25'), X25 = sum(RF, 'exc25'), PF = (1 - X / F) * 100, PF25 = (1 - X25 / F25) * 100;
+const ex = MESES.map((_, i) => Math.round(by(FACT.filter(r => r.m === i && r.fr), 'm')[i].exc)), ex25 = MESES.map((_, i) => Math.round(by(FACT.filter(r => r.m === i && r.fr), 'm')[i].exc25));
+const wx = ex.slice(0, 11).indexOf(Math.max(...ex.slice(0, 11)));
+const HORAS = Array.from({length: 37}, (_, i) => { const m = 360 + i * 15; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); });
+const SEV = (() => { let s = 7; for (const ch of 'MT-26-120422') s = (s * 31 + ch.charCodeAt(0)) % 9973; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  return HORAS.map((_, i) => { let v = 4.7 + Math.sin(i / 2.6) * .42 + (r() - .5) * .48; if (i < 3) v = 5.8 - i * .3; if (i === 15) v = 7.3; if (i === 16) v = 9.1; if (i === 17) v = 8.6; if (i === 18) v = 6.4; return Math.round(v * 10) / 10; }); })();
+const dias = f => Math.round((new Date(f) - new Date('2026-12-14')) / 864e5), VEN = [];
+FLOTA.forEach(f => [['ITV', f.itv], ['Certificado ATP', f.atp], ['ADR del vehículo', f.adr], ['Tacógrafo', f.tac]].forEach(([q, d]) => { if (d && dias(d) >= 0 && dias(d) <= 60) VEN.push({n: f.mat, q, f: d, d: dias(d)}); }));
+VEN.sort((a, b) => a.d - b.d); const antes = VEN.filter(v => v.d <= 17).length;
+
+/* ---------- 3 · Rentabilidad ---------- */
+const V = sum(ytd, 'v'), V25 = sum(ytd, 'v25'), MG = sum(ytd, 'mg'), MG25 = sum(ytd, 'mg25'), KMT = sum(ytd, 'km'), KMV = sum(ytd, 'kmv');
+const bc = by(ytd, 'c'), cli = Object.entries(bc).filter(([n]) => n !== 'Resto de clientes').map(([n, g]) => ({n, x: (g.v / g.v25 - 1) * 100, y: g.mg / g.v * 100, r: g.v}));
+const est = cli.filter(d => d.x >= 8 && d.y >= 7.5).length, cre = cli.filter(d => d.x >= 8 && d.y < 7.5).length;
+const br = by(ytd, 'ru'), rr = Object.entries(br).map(([n, g]) => ({n, v: g.v, m: g.mg / g.v * 100, vac: g.km ? g.kmv / g.km * 100 : 0, dl: (g.v / g.v25 - 1) * 100, sp: MESES.slice(0, 11).map((_, m) => sum(FACT.filter(r => r.m === m && r.ru === n), 'v'))})).sort((a, b) => b.v - a.v);
+const lis = rr.find(r => r.n === 'Madrid–Lisboa');
+const bsv = by(ytd, 's'), fa = bsv['Farmacia GDP'];
+const vol = (V - V25) * MG25 / V25, resto = MG - MG25 - vol, gas = -V * .0054, col = -V * .0018, vacio = -V * .0009, tar = resto - gas - col - vacio;
+const mgM = MESES.map((_, i) => mm[i].mg / mm[i].v * 100), OM = 7.5, okM = mgM.slice(0, 11).filter(v => v >= OM).length;
+
+K.pbi.informe('#informe', {
+  sub: 'Año 2026 · hasta el 30 de noviembre · Maestrans · datos de demostración',
+  botones: ['T1', 'T2', 'T3', 'T4'], boton: 3,
+  filtros: [{t: 'Año', v: '2026', medio: 1}, {t: 'Mes', v: 'Todos', medio: 1}, {t: 'Servicio', v: 'Todos'}, {t: 'Cliente', v: 'Todos'}, {t: 'Ruta', v: 'Todas'}],
+  paginas: [
+    {id: 'servicio', t: 'Servicio y puntualidad',
+      kpis: [
+        {l: 'Entregas a tiempo', v: P1(PT), d: sg(PT - PT25) + ' pts vs 2025', tono: PT >= PT25 ? 'ok' : 'mal'},
+        {l: 'Envíos hasta noviembre', v: K.num(E, 0), d: sg((E / E25 - 1) * 100) + ' % vs 2025'},
+        {l: 'Albaranes en 24 h', v: '61 %', d: 'objetivo 98 %', tono: 'mal', c: ROJO},
+        {l: 'Del albarán a la factura', v: '5,8 días', d: 'objetivo: el mismo día', tono: 'aviso'},
+        {l: 'Incidencias abiertas', v: '7', d: '2 de hoy, con respuesta', tono: 'aviso'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'linea', t: `${NM[worst]} cae al ${P1(yt[worst])}: ${porque}.`, s: 'Envíos entregados dentro de su ventana, cada mes · la raya es el objetivo del 96 %', cats: MESES,
+            series: [{n: '2026', v: pm}, {n: '2025', v: pm25, estilo: 'puntos', c: '#a19f9d'}], lineas: [{v: OBJ, t: '', c: '#c9a227'}],
+            fmt: P1, fmtEje: v => K.num(v, 0) + ' %', min: 93, max: 98.5, ultima: true},
+          {span: 5, tipo: 'cascadaV', t: `${FRASE[PRI[0]]} quita ${K.num(PRI[1] / E * 100, 1)} puntos.`, s: 'De un 100 % ideal a la puntualidad real, causa a causa',
+            items: [{n: 'Ideal', v: 100, total: 1}, ...CAUSAS.map(c => ({n: c, v: -late[c] / E * 100})), {n: 'Real 2026', v: PT, total: 1}],
+            fmt: v => Math.abs(v) > 50 ? K.num(v, 1) : K.num(v, 1), desde: Math.floor(PT - 1), max: 100, fmtEje: v => K.num(v, 0) + ' %'}]},
+        {v: [
+          {span: 4, tipo: 'barras', t: 'Puntualidad por servicio', s: 'Puntos por encima o por debajo del objetivo del 96 %', items: fr.slice().sort((a, b) => b.pct - a.pct).map(x => ({n: CORTO[x.n], v: x.pct - OBJ})), divergente: 1, fmt: v => sg(v) + ' pts'},
+          {span: 4, tipo: 'embudo', t: 'Del albarán a la factura', s: 'Envíos de noviembre · cuántos pasan cada paso', items: [{n: 'Entregados', v: Math.round(envNov)}, {n: 'Albarán 24 h', v: Math.round(envNov * .61)}, {n: 'Revisados', v: Math.round(envNov * .55)}, {n: 'Factura 48 h', v: Math.round(envNov * .41)}], fmt: v => K.num(v, 0)},
+          {span: 4, tipo: 'lista', t: 'Lo que hay que decidir', s: 'Cuatro asuntos para el comité de diciembre', items: [
+            {t: 'La firma, al entregar', s: `Solo 6 de cada 10 albaranes llegan en 24 h: hay ${Mk(sinFact)} entregados sin facturar`, tono: 'mal'},
+            {t: 'Cliente ausente', s: 'Primera causa de retraso en paquetería y reparto: avisar antes de llegar', tono: 'aviso'},
+            {t: 'Black Friday', s: 'El reparto urbano cae en noviembre: reforzar con colaboradores en campaña', tono: 'aviso'},
+            {t: 'Farmacia crece un 21 %', s: 'Es el servicio más puntual y el que más margen deja', tono: 'ok'}]}]}]},
+
+    {id: 'frio', t: 'Frío y GDP',
+      kpis: [
+        {l: 'Envíos de frío en rango', v: P1(PF), d: sg(PF - PF25) + ' pts vs 2025', tono: PF >= PF25 ? 'ok' : 'mal'},
+        {l: 'Excursiones del año', v: K.num(X, 0), d: '5 siguen abiertas', tono: 'aviso'},
+        {l: 'Informe en 24 h', v: '38 %', d: 'objetivo: al entregar', tono: 'mal', c: ROJO},
+        {l: 'Cámara de 2 a 8 °C', v: '91 %', d: 'límite para crecer: 90 %', tono: 'mal', c: ROJO},
+        {l: 'Frigoríficos con ATP', v: '44 / 46', d: '2 en renovación', tono: 'aviso'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'linea', t: 'Sevilla: 9,1 °C durante 20 minutos en Córdoba.', s: 'Sonda de la caja del 5530 KXR · vacunas de 2 a 8 °C · una lectura cada 15 minutos', cats: HORAS,
+            series: [{n: 'Caja', v: SEV, area: true, prev: 22}], lineas: [{v: 8, t: 'Máximo 8 °C', c: ROJO}, {v: 2, t: 'Mínimo 2 °C', c: '#3d6fd1'}],
+            fmt: v => K.num(v, 1) + ' °C', fmtEje: v => K.num(v, 0) + ' °C', min: 0, max: 10, etiquetas: 16, leyenda: false},
+          {span: 5, tipo: 'columnas', t: `${NM[wx]}, el peor mes: ${ex[wx]} excursiones.`, s: 'Veces que una caja se sale de su rango · la línea es 2025', cats: MESES,
+            series: [{n: '2026', v: ex}], linea: {n: '2025', v: ex25, estilo: 'puntos', c: '#a19f9d'}, prev: 11, fmt: v => K.num(v, 0), etiquetas: false}]},
+        {v: [
+          {span: 4, tipo: 'treemap', t: 'Quién ocupa la cámara de 2 a 8 °C', s: 'Palés por cliente · un laboratorio llena el 40 %', items: [{n: 'Lab. Henares', v: 496}, {n: 'Mayorista farmacéutico', v: 274}, {n: 'Súper Sur', v: 211}, {n: 'Lácteos Norte', v: 118}, {n: 'Otros clientes', v: 141}], fmt: v => K.num(v) + ' palés'},
+          {span: 4, tipo: 'calor', t: 'Ocupación del almacén de Meco', s: 'Por zona y día · en rojo, por encima del 90 %', filas: ['Cámara 2-8 °C', 'Ambiente 15-25 °C', 'Carga seca', 'Peligrosas', 'Muelles de frío'], cols: ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
+            v: [[88, 90, 91, 93, 91, 84], [74, 77, 78, 80, 78, 70], [82, 85, 86, 88, 86, 79], [58, 61, 62, 64, 62, 55], [70, 78, 75, 82, 75, 52]], umbral: [90, 80], inv: 1, fmt: v => K.num(v, 0)},
+          {span: 4, tipo: 'matriz', t: `${antes} vencimientos antes de Nochevieja.`, s: 'ITV, ATP, ADR y tacógrafo · próximos 60 días', cols: [
+            {t: 'Vehículo', k: 'n'}, {t: 'Qué vence', k: 'q', al: 'left'}, {t: 'Fecha', k: 'fe'}, {t: 'Quedan', k: 'dd', tipo: 'estado'}],
+            filas: VEN.slice(0, 6).map(v => ({n: v.n, q: v.q, fe: K.fecha(v.f, {day: 'numeric', month: 'short'}), dd: v.d + (v.d === 1 ? ' día' : ' días'), ddTono: v.d < 10 ? 'mal' : v.d < 30 ? 'aviso' : 'ok'})), alto: 26}]}]},
+
+    {id: 'rentabilidad', t: 'Rentabilidad',
+      kpis: [
+        {l: 'Facturación del año', v: Mk(V), d: sg((V / V25 - 1) * 100) + ' % vs 2025'},
+        {l: 'Margen de explotación', v: P1(MG / V * 100), d: sg((MG / V - MG25 / V25) * 100) + ' pts vs 2025', tono: MG / V >= MG25 / V25 ? 'ok' : 'mal'},
+        {l: 'Margen que deja farmacia', v: K.num(fa.mg / MG * 100, 0) + ' %', d: 'con el ' + K.num(fa.v / V * 100, 0) + ' % de las ventas', tono: 'ok'},
+        {l: 'Kilómetros en vacío', v: P1(KMV / KMT * 100), d: 'objetivo 14 %', tono: 'aviso'},
+        {l: 'Margen de Madrid–Lisboa', v: P1(lis.m), d: 'vuelve vacía el ' + K.num(lis.vac, 0) + ' %', tono: 'mal', c: ROJO}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'dispersion', t: `${est} clientes crecen y dejan margen; ${cre} crecen sin él.`, s: 'Cada burbuja es un cliente de demostración · el tamaño es lo que factura', items: cli.map(d => ({...d, c: d.x >= 8 && d.y < 7.5 ? '#d98b7e' : null})), ejeX: 'Crecimiento frente a 2025', ejeY: 'Margen', fx: v => K.num(v, 0) + ' %', fy: v => K.num(v, 0) + ' %', fr: v => 'Factura ' + Mk(v), cortes: [8, 7.5], nombres: ['Cuidar', 'Estrellas', 'Revisar tarifa', 'Crecen sin margen']},
+          {span: 5, tipo: 'cascadaV', t: MG / V >= MG25 / V25 ? 'El margen sube pese al gasóleo.' : 'El gasóleo pesa más que las tarifas.', s: 'Qué ha movido el margen de explotación hasta noviembre',
+            items: [{n: 'Margen 2025', v: MG25, total: 1}, {n: 'Más envíos', v: vol}, {n: 'Tarifas', v: tar}, {n: 'Gasóleo y peajes', v: gas}, {n: 'Camiones de fuera', v: col}, {n: 'Km en vacío', v: vacio}, {n: 'Margen 2026', v: MG, total: 1}], fmt: Mk, desde: MG25 * .8, fmtEje: v => K.num(v / 1e6, 1) + ' M€'}]},
+        {v: [
+          {span: 7, tipo: 'matriz', t: 'Lisboa factura y no deja margen: vuelve vacía.', s: 'Facturación, margen y kilómetros sin carga por ruta, hasta noviembre', cols: [
+            {t: 'Ruta', k: 'n'}, {t: 'Facturación', k: 'v', tipo: 'barra', fmt: Mk, ancho: 60}, {t: 'Margen', k: 'm', tipo: 'calor', rango: [0, 11], fmt: P1}, {t: 'Km en vacío', k: 'vac', fmt: v => K.num(v, 0) + ' %'}, {t: 'vs 2025', k: 'dl', tipo: 'delta', fmt: v => K.num(Math.abs(v), 1) + ' %'}, {t: 'Tendencia', k: 'sp', tipo: 'chispa'}],
+            filas: rr, alto: 20},
+          {span: 5, tipo: 'columnas', t: `El margen supera el 7,5 % en ${okM} de 11 meses.`, s: 'Margen de explotación sobre la facturación · diciembre es la previsión', cats: MESES, series: [{n: 'Margen', v: mgM}], linea: {n: 'Objetivo 7,5 %', v: MESES.map(() => OM), c: '#c9a227', estilo: 'puntos'}, prev: 11, fmt: v => K.num(v, 1), fmtEje: v => K.num(v, 0) + ' %', min: 4, colores: mgM.map(v => v < OM ? '#c9c4bd' : null)}]}]}
+  ]
+});
+</script>
+</body></html>

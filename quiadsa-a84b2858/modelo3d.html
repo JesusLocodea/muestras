@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planta en 3D · Quiadsa</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/k3d.js"></script>
+<style>
+#v-planta,#v-cart{height:min(72vh,680px)}
+#v-cart{display:none}
+.info .card{box-shadow:var(--sh-lift)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.leg span{display:flex;gap:6px;align-items:center}
+.sl{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:var(--rb);box-shadow:var(--sh-lift);padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:13.5px}
+.sl input{width:180px;min-height:0;padding:0;box-shadow:none;accent-color:var(--m)}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap">
+  <div class="row sp" style="align-items:flex-end;margin-bottom:24px;gap:24px">
+    <div class="sec-h left" style="margin:0">
+      <span class="chip">Modelo 3D · prototipo</span>
+      <h2>La planta de Meco, viva.</h2>
+      <p class="lead">Un gemelo de la fábrica para dirección, para enseñar a clientes y para formar a la gente nueva. Cada máquina muestra su estado y el lote que está haciendo. Gira, acerca y pulsa.</p>
+    </div>
+    <div class="tabs" id="modo"><button data-v="planta" aria-selected="true">Planta</button><button data-v="cart">El cartucho por dentro</button></div>
+  </div>
+  <div id="v-planta" data-captura><div class="hud" style="top:auto;bottom:16px"><span class="chip" style="background:#fff;box-shadow:var(--sh-card)">Planta de demostración · distribución orientativa</span></div><div class="info" id="info"></div></div>
+  <div id="v-cart"><div class="hud"><span class="chip" style="background:#fff;box-shadow:var(--sh-card)">Cartucho de 290 ml · Turbo</span></div><div class="info" id="info2"></div><div class="sl"><span>Despiece</span><input type="range" id="exp" min="0" max="1" step="0.01" value="0.6" aria-label="Despiece"></div></div>
+  <div class="leg" style="margin-top:14px"><span><i class="dot"></i>Funcionando</span><span><i class="dot warn"></i>Parada o con aviso</span><span><i class="dot bad"></i>Lote retenido</span><span>Los datos de cada máquina saldrían de los partes de producción y de los sensores que ya tengáis.</span></div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Para el consejo</h4><p class="mut" style="margin-top:8px">Ver de un vistazo qué líneas producen, cuáles están paradas y por qué, sin bajar a planta.</p></div>
+    <div class="card sand"><h4>Para vender</h4><p class="mut" style="margin-top:8px">Enseñar la fábrica a un distribuidor de Francia o Países Bajos desde una pantalla, en su idioma, con vuestra capacidad real.</p></div>
+    <div class="card sand"><h4>Para formar</h4><p class="mut" style="margin-top:8px">Que una persona nueva entienda el recorrido del producto, de los silos al muelle, antes de pisar la planta.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script type="module">
+K.boot('3d');
+const {escena, THREE} = await K3D.load();
+const AM = K.css('--m') || '#f7ca00';
+const MAQ = {
+  silos: {t: 'Silos de materias primas', e: 'ok', d: [['Carbonato cálcico', '68 %'], ['Polímero MS', '41 %'], ['Plastificante', '77 %']], n: 'El polímero MS baja del 45 %: pedido de compra sugerido.'},
+  m1: {t: 'Mezclador 1', e: 'ok', d: [['Producto', 'Turbo'], ['Lote', '26-1203-TUR'], ['Paso', 'Desaireación al vacío'], ['Temperatura', '38 °C']]},
+  m2: {t: 'Mezclador 2', e: 'ok', d: [['Producto', 'Invisible'], ['Lote', '26-1204-INV'], ['Paso', 'Carga de sílice'], ['Temperatura', '31 °C']]},
+  m3: {t: 'Mezclador 3 · botes', e: 'bad', d: [['Producto', 'Hydro R-50'], ['Lote', '26-1202-HYD'], ['Estado', 'Retenido por viscosidad'], ['No conformidad', 'NC-26-118']], n: 'Calidad repite la medida de viscosidad con muestra nueva.'},
+  l1: {t: 'Línea 1 · cartuchos', e: 'ok', d: [['Rendimiento', '82,1 %'], ['Velocidad', '42 cartuchos/min'], ['Hoy', '11.640 unidades'], ['Lote', '26-1202-INV']]},
+  l2: {t: 'Línea 2 · cartuchos', e: 'warn', d: [['Rendimiento', '79,6 %'], ['Estado', 'Parada corta: cambio de boquillas'], ['Hoy', '9.870 unidades'], ['Lote', '26-1203-TUR']], n: 'Lleva 12 minutos parada. Aviso enviado al jefe de turno.'},
+  aer: {t: 'Llenado de aerosol', e: 'ok', d: [['Rendimiento', '84,0 %'], ['Producto', 'Espuma de poliuretano'], ['Hoy', '6.220 botes']]},
+  pal: {t: 'Paletizado', e: 'ok', d: [['Palés hoy', '58'], ['Próximo camión', '12:30 · muelle 2']]},
+  lab: {t: 'Laboratorio de calidad', e: 'warn', d: [['Lotes en cuarentena', '1'], ['Lotes retenidos', '1'], ['Ensayos hoy', '14']], n: 'Abre la app de calidad para liberar o retener.'},
+  alm: {t: 'Almacén de producto terminado', e: 'ok', d: [['Ocupación', '81 %'], ['Palés', '1.124'], ['Referencias', '486']]},
+  mue: {t: 'Muelles de carga', e: 'ok', d: [['Camiones hoy', '9'], ['Pedidos servidos', '64'], ['Pendientes', '11']]}
+};
+const ficha = (id, el) => { const m = MAQ[id]; K.$(el).innerHTML = `<div class="card"><div class="row sp"><h4>${m.t}</h4><span class="dot ${m.e === 'ok' ? '' : m.e}"></span></div><table class="tbl" style="margin-top:8px;font-size:14px">${m.d.map(([a, b]) => `<tr><td class="mut">${a}</td><td style="text-align:right">${b}</td></tr>`).join('')}</table>${m.n ? `<p class="small" style="margin-top:10px">${m.n}</p>` : ''}</div>`; };
+ficha('l2', '#info');
+
+const v = await escena('#v-planta', {cam: [24, 19, 27], mira: [0, 1, 1], extension: 24, radioSuelo: 46, max: 70, min: 8});
+const acero = v.mat('#b9bec4', {metal: .7, rugo: .32}), osc = v.mat('#3a3734', {metal: .4, rugo: .5}), suelo = v.mat('#e9e4dc', {rugo: .9}), marca = v.mat(AM, {rugo: .45}), blanco = v.mat('#f6f4f1', {rugo: .7}), vidrio = v.mat('#cfe3ea', {opacidad: .35, rugo: .1}), madera = v.mat('#c89f6a', {rugo: .8}), cint = v.mat('#2f2d2b', {rugo: .7});
+// Nave: solera y muros bajos (cortados para ver dentro)
+v.caja(40, .2, 24, suelo, [0, -.1, 0], {sombra: false});
+v.caja(40, 1.2, .25, blanco, [0, .6, -12]); v.caja(.25, 1.2, 24, blanco, [-20, .6, 0]); v.caja(.25, 1.2, 24, blanco, [20, .6, 0]);
+[-14, -4, 6].forEach(x => v.caja(.12, .02, 23, marca, [x, .01, 0], {sombra: false}));
+// Silos fuera de la nave
+const silos = v.grupo([-24, 0, -6]);
+[0, 3.2, 6.4].forEach((z, i) => { v.cil(1.2, 1.2, 7, acero, [0, 5, z], {en: silos, click: () => sel('silos')}); v.cil(.2, 1.2, 1.8, acero, [0, .9, z], {en: silos}); v.cil(1.25, 1.25, .25, marca, [0, 6.5 - i * .9, z], {en: silos}); });
+v.etiqueta([-24, 9.4, -2.8], 'Silos', () => sel('silos'));
+v.tubo([[-22.8, 7, -3], [-18, 7, -3], [-13, 5.6, -7]], .12, acero);
+// Mezcladores con agitador que gira
+const agit = [];
+[['m1', -15, -7], ['m2', -11, -7], ['m3', -7, -7]].forEach(([id, x, z]) => {
+  const g = v.grupo([x, 0, z]);
+  v.cil(1.3, 1.3, 2.6, acero, [0, 2.3, 0], {en: g, click: () => sel(id)}); v.cil(1.3, .5, .9, acero, [0, .55, 0], {en: g}); v.esfera(1.3, acero, [0, 3.6, 0], {en: g, esc: [1, .35, 1]});
+  v.caja(3.2, .12, 3.2, osc, [0, 3.2, 0], {en: g}); [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]].forEach(([a, b]) => v.cil(.07, .07, 3.2, osc, [a, 1.6, b], {en: g}));
+  const m = v.grupo([0, 4.3, 0], g); v.cil(.35, .35, .8, osc, [0, 0, 0], {en: m}); v.caja(.9, .14, .14, marca, [0, .5, 0], {en: m}); agit.push(m);
+  v.etiqueta([x, id === 'm2' ? 6.9 : 5.3, z], MAQ[id].t.split(' ·')[0], () => sel(id), {punto: MAQ[id].e === 'ok' ? '' : MAQ[id].e});
+});
+v.cada(t => agit.forEach((m, i) => m.rotation.y = t * (i === 2 ? 0 : 2.2 + i)));
+// Líneas de cartuchos: cinta, llenadora y cartuchos que avanzan
+function linea(id, z, color){
+  v.caja(14, .5, 1, cint, [-3, .9, z], {click: () => sel(id)}); v.caja(14, .08, 1.1, acero, [-3, 1.18, z]);
+  v.caja(2.2, 2.6, 1.8, acero, [-8.5, 1.5, z], {radio: .08, click: () => sel(id)}); v.caja(2.3, .3, 1.9, marca, [-8.5, 2.9, z]);
+  v.caja(1.8, 1.8, 1.6, blanco, [0, 1.1, z], {radio: .06}); v.caja(1.6, .5, .05, vidrio, [0, 1.4, z + .83]);
+  const geo = new THREE.CylinderGeometry(.1, .1, .5, 16), inst = new THREE.InstancedMesh(geo, v.mat(color, {rugo: .4}), 26); inst.castShadow = true; v.scene.add(inst);
+  const o = new THREE.Object3D(), parada = id === 'l2';
+  v.cada(t => { for (let i = 0; i < 26; i++) { const x = -9.5 + ((i * .52 + (parada ? 1.3 : t * 1.4)) % 13.5); o.position.set(x, 1.48, z); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); } inst.instanceMatrix.needsUpdate = true; });
+  v.etiqueta([id === 'l1' ? -9 : -2, 3.4, z], MAQ[id].t, () => sel(id), {punto: MAQ[id].e === 'ok' ? '' : MAQ[id].e});
+}
+linea('l1', -1.6, '#ece6da'); linea('l2', 1.6, AM);
+// Aerosol
+v.caja(8, .5, 1, cint, [-5, .9, 6], {click: () => sel('aer')}); v.caja(1.8, 2.2, 1.6, acero, [-8, 1.3, 6], {radio: .08}); v.etiqueta([-5, 3, 6], 'Aerosol', () => sel('aer'));
+// Paletizado con brazo
+const base = v.grupo([5.5, 0, 0]); v.cil(.5, .6, .6, osc, [0, .3, 0], {en: base, click: () => sel('pal')}); const brazo = v.grupo([0, .6, 0], base);
+v.caja(.4, 2.2, .4, marca, [0, 1.1, 0], {en: brazo}); const ant = v.grupo([0, 2.2, 0], brazo); v.caja(2.2, .3, .3, marca, [1, 0, 0], {en: ant}); v.caja(.5, .6, .5, osc, [2.1, -.4, 0], {en: ant});
+v.cada(t => { brazo.rotation.y = Math.sin(t * .9) * 1.2; ant.rotation.z = Math.sin(t * 1.8) * .15; });
+[[7.6, -1.3], [7.6, 1.3]].forEach(([x, z]) => { v.caja(1.2, .15, 1, madera, [x, .08, z]); v.caja(1.1, .9, .9, marca, [x, .62, z], {radio: .03}); });
+v.etiqueta([5.5, 4, 0], 'Paletizado', () => sel('pal'));
+// Laboratorio acristalado
+v.caja(5, 2.6, 4, vidrio, [-15, 1.3, 7], {click: () => sel('lab'), sombra: false}); v.caja(3, .9, .8, blanco, [-15.5, .45, 6]); v.caja(.6, .5, .5, osc, [-14.5, 1.15, 6]);
+v.etiqueta([-15, 3.3, 7], 'Laboratorio', () => sel('lab'), {punto: 'warn'});
+// Almacén con estanterías y palés
+for (let r = 0; r < 4; r++) { const z = -9 + r * 3.2; for (let b = 0; b < 3; b++) { v.caja(6, .1, 1.1, osc, [14, .8 + b * 1.5, z]); for (let k = 0; k < 4; k++) if ((r + b + k) % 5) v.caja(1.1, .9, .9, (r + k) % 3 ? marca : blanco, [11.8 + k * 1.45, 1.35 + b * 1.5, z], {radio: .03}); } [11, 17].forEach(x => v.caja(.12, 4.6, 1.1, acero, [x, 2.3, z])); }
+v.etiqueta([14, 6, -4], 'Almacén', () => sel('alm'));
+// Muelles y camión
+const cam = v.grupo([16, 0, 9.5]); v.caja(7, 2.8, 2.4, blanco, [0, 1.9, 0], {en: cam, radio: .1, click: () => sel('mue')}); v.caja(2, 2.2, 2.3, v.mat('#2b3a4a', {rugo: .4}), [4.6, 1.6, 0], {en: cam, radio: .2}); v.caja(7.05, .5, 2.45, marca, [0, 2.4, 0], {en: cam});
+[[-2.4], [1.4], [4.4]].forEach(([x]) => [-1.25, 1.25].forEach(z => v.cil(.45, .45, .35, osc, [x, .45, z], {en: cam, rot: [Math.PI / 2, 0, 0]})));
+v.etiqueta([16, 4.2, 9.5], 'Muelles', () => sel('mue'));
+function sel(id){ ficha(id, '#info'); }
+
+// Cartucho por dentro (se monta al abrir la pestaña)
+let cart = null;
+async function montarCart(){
+  if (cart) return; cart = await escena('#v-cart', {cam: [1.5, 3.2, 8.5], mira: [0, 1.1, 0], gira: false, extension: 6, min: 4, max: 16});
+  const tub = cart.mat('#f4f1ec', {rugo: .25, opacidad: .38}), masa = cart.mat(AM, {rugo: .28}), pe = cart.mat('#ebe7e0', {rugo: .5}), negro = cart.mat('#262422', {rugo: .4});
+  const g = cart.grupo([0, 1.2, 0]); g.rotation.z = Math.PI / 2;
+  const P = {
+    cuerpo: cart.cil(.48, .48, 3.2, tub, [0, 0, 0], {en: g, seg: 64, click: () => info('cuerpo')}),
+    masa: cart.cil(.44, .44, 2.7, masa, [0, .15, 0], {en: g, seg: 64, click: () => info('masa')}),
+    embolo: cart.cil(.46, .46, .25, pe, [0, -1.55, 0], {en: g, seg: 64, click: () => info('embolo')}),
+    rosca: cart.cil(.2, .3, .35, pe, [0, 1.78, 0], {en: g, click: () => info('rosca')}),
+    boquilla: cart.cil(.05, .2, 1.6, pe, [0, 2.75, 0], {en: g, click: () => info('boquilla')}),
+    tapon: cart.cil(.07, .07, .25, negro, [0, 3.65, 0], {en: g, click: () => info('tapon')})
+  };
+  cart.cil(.487, .487, 1.5, cart.mat(AM, {rugo: .6, opacidad: .8}), [0, -.2, 0], {en: g, seg: 64, sombra: false});
+  cart.cil(.488, .488, .18, cart.mat('#1f1d1b', {rugo: .6, opacidad: .85}), [0, .5, 0], {en: g, seg: 64, sombra: false});
+  const base = Object.fromEntries(Object.entries(P).map(([k, m]) => [k, m.position.y]));
+  const OFF = {embolo: -1.7, masa: 0, cuerpo: 0, rosca: 1.0, boquilla: 1.9, tapon: 2.7};
+  const NOM = {cuerpo: 'Cuerpo', masa: 'Adhesivo MS', embolo: 'Émbolo', rosca: 'Rosca', boquilla: 'Boquilla', tapon: 'Tapón'};
+  Object.keys(P).forEach(k => { const l = cart.etiqueta([0, 0, 0], NOM[k], () => info(k), {obj: P[k]}); l.pos.set(0, k === 'cuerpo' ? -.85 : .85, 0); });
+  const ex = () => { const e = +K.$('#exp').value; Object.keys(P).forEach(k => P[k].position.y = base[k] + OFF[k] * e); P.masa.position.x = e * 1.35; };
+  K.$('#exp').oninput = ex; ex(); info('masa');
+}
+const PIEZA = {
+  cuerpo: ['Cuerpo del cartucho', 'Polietileno de alta densidad. Su lote de proveedor queda unido al lote del producto en la app de calidad.'],
+  masa: ['Adhesivo de polímero MS', 'La masa de Turbo: polímero MS, carbonato cálcico y plastificante. Viscosidad objetivo de 350 a 450 Pa·s.'],
+  embolo: ['Émbolo', 'Empuja la masa al apretar la pistola. Si cierra mal, entra aire y el producto forma piel dentro del cartucho.'],
+  rosca: ['Rosca y membrana', 'Mantiene el producto sin aire hasta que se corta. Es una de las causas de no conformidad con el proveedor de envases.'],
+  boquilla: ['Boquilla', 'Se corta en bisel según el ancho de cordón que se necesite.'],
+  tapon: ['Tapón', 'Cierra la boquilla para guardar el cartucho empezado.']
+};
+function info(k){ K.$('#info2').innerHTML = `<div class="card"><h4>${PIEZA[k][0]}</h4><p class="mut small" style="margin-top:8px">${PIEZA[k][1]}</p></div>`; }
+K.tabs(K.$('#modo'), m => { K.$('#v-planta').style.display = m === 'planta' ? '' : 'none'; K.$('#v-cart').style.display = m === 'cart' ? 'block' : 'none'; if (m === 'cart') montarCart(); });
+</script>
+</body></html>

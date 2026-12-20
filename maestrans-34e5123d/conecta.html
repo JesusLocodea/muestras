@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vuestros datos en Claude o ChatGPT · Maestrans</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-conecta.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Claude y ChatGPT · con vuestros datos</span>
+    <h2>Preguntad a vuestra empresa.</h2>
+    <p class="lead">Conectamos vuestro programa de tráfico, el GPS y las sondas y vuestras apps a Claude o a ChatGPT, de forma segura. Así cualquiera del equipo consulta envíos, temperaturas o vencimientos con sus palabras y prepara el trabajo en un minuto.</p>
+  </div>
+  <div id="cx" data-captura></div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('conecta');
+K.conecta('#cx', {
+  usuario: 'Lucía, de tráfico',
+  sistemas: [{n: 'Programa de tráfico'}, {n: 'GPS y sondas'}, {n: 'Apps de Maestrans'}],
+  tareas: [
+    {corto: 'El laboratorio pide la temperatura del envío a Sevilla', p: 'El laboratorio pide la temperatura del envío MT-26-120422 a Sevilla. ¿Cómo ha ido?',
+      pasos: [{s: 'GPS y sondas', t: 'Leo las lecturas de la caja del 5530 KXR'}, {s: 'Apps de Maestrans', t: 'Miro las aperturas de puertas y la incidencia'}],
+      r: 'Ha ido en rango <b>salvo 20 minutos</b>: en la descarga de Córdoba la puerta estuvo abierta 18 minutos y la caja llegó a <b>9,1 °C</b>. Calidad ya tiene abierta la incidencia.',
+      tabla: {cols: ['Hora', 'Dónde', 'Caja'], filas: [['09:30', 'A-4, antes de Córdoba', '5,0 °C'], ['10:00', 'Córdoba · puerta abierta', '9,1 °C'], ['10:30', 'Córdoba, puertas cerradas', '6,4 °C']]},
+      accion: {t: 'Prepara el informe', pide: '¿Preparo el informe con la gráfica y la explicación? No se envía nada hasta que lo revise calidad.', hecho: 'Informe en PDF listo en tu correo, con la gráfica y la incidencia explicada. Calidad tiene un aviso para revisarlo.'}, antes: '40 minutos', ahora: '1 minuto'},
+    {corto: '¿Qué frigorífico de farmacia tengo libre mañana?', p: 'Me piden 12 palés de 2 a 8 °C para Lisboa mañana a primera hora. ¿Qué frigorífico de farmacia tengo libre?',
+      pasos: [{s: 'Programa de tráfico', t: 'Miro los viajes de mañana'}, {s: 'Apps de Maestrans', t: 'Compruebo el certificado ATP y la revisión de cada camión'}],
+      r: 'Tienes <b>el 0583 MKP</b> libre: doble piso de farmacia, ATP hasta 2030 y en Meco desde esta tarde. Elena Rubio está de reserva y tiene descanso hecho. El 2817 LZK no sirve: el ATP vence el 28 y entra al taller el 22.',
+      tabla: {cols: ['Camión', 'Mañana', 'ATP', 'Conductor'], filas: [['0583 MKP', 'Libre', '2030', 'Elena Rubio'], ['7741 MBS', 'Madrid, 13:00', '2030', 'Iván Cano'], ['2817 LZK', 'Henares', 'vence el 28', 'Raúl Ortega']]},
+      accion: {t: 'Resérvalo', pide: '¿Reservo el 0583 MKP para Lisboa y aviso a Elena en su app?', hecho: 'Viaje creado en el programa de tráfico y aviso en la app de Elena, con la hora de carga.'}, antes: '30 minutos', ahora: '1 minuto'},
+    {corto: '¿Qué vence en la flota antes de fin de año?', p: '¿Qué vence en la flota antes de fin de año? ITV, ATP, ADR y tacógrafos.',
+      pasos: [{s: 'Apps de Maestrans', t: 'Reviso los vencimientos de cada vehículo'}],
+      r: 'Vencen <b>5 cosas</b> antes de Nochevieja. La más urgente es la ITV del 2290 MCL, el miércoles 17: ya está en el taller. El ADR del 9154 LNB vence el 19 y esta semana va a Albacete con pinturas.',
+      tabla: {cols: ['Vehículo', 'Qué vence', 'Fecha'], filas: [['2290 MCL', 'ITV', '17 dic'], ['9154 LNB', 'ADR del vehículo', '19 dic'], ['1196 LTP', 'ITV', '22 dic'], ['2817 LZK', 'Certificado ATP', '28 dic'], ['7362 LWS', 'Tacógrafo', '30 dic']]},
+      accion: {t: 'Pide las citas', pide: '¿Pido cita en el taller para el 9154 LNB y el 1196 LTP?', hecho: 'Citas pedidas al taller y apuntadas en el plan de tráfico de esos días.'}, antes: '1 hora', ahora: '30 segundos'},
+    {corto: 'Resume las incidencias de hoy', p: 'Resume las incidencias de hoy para la reunión de las 12.',
+      pasos: [{s: 'Apps de Maestrans', t: 'Leo los avisos de los conductores'}, {s: 'Programa de tráfico', t: 'Miro cómo van las entregas afectadas'}],
+      r: 'Hoy hay <b>3 incidencias</b> y ninguna pone en riesgo un cliente:\nToledo: la tienda de la parada 11 estaba cerrada y la entrega pasa a la tarde. Sevilla: excursión de temperatura en Córdoba, en revisión por calidad. Logroño: los lácteos llegarán 35 minutos tarde por la AP-68; el cliente ya está avisado.',
+      accion: {t: 'Envíalo', pide: '¿Mando este resumen al grupo de tráfico y dirección?', hecho: 'Resumen enviado al grupo de tráfico y dirección.'}, antes: '20 minutos', ahora: '30 segundos'}
+  ]
+});
+</script>
+</body></html>

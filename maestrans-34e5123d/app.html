@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App del conductor · Maestrans</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-app.js"></script>
+<style>
+.ok-def{display:flex;gap:6px}
+.ok-def button{border:0;font:inherit;font-size:14px;font-weight:500;height:40px;padding:0 16px;border-radius:999px;background:#f1efeb;color:#4a4541;cursor:pointer}
+.ok-def button.on.b{background:#2e7d4f;color:#fff}.ok-def button.on.d{background:#b8432f;color:#fff}
+.auto{font-size:12.5px;font-weight:500;color:#2e7d4f;background:#e0efe5;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f3eee8;font-size:15px}
+.fila:last-child{border-bottom:0}.fila small{display:block;color:#7a736c;font-size:12.5px}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foto{border:0;font:inherit;height:112px;border-radius:20px;background:repeating-linear-gradient(45deg,#f4f1ec,#f4f1ec 10px,#ece8e2 10px,#ece8e2 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6f6a64;font-size:14px;cursor:pointer;text-align:center;padding:10px}
+.foto.on{background:linear-gradient(160deg,#4b5f93,#16224a);color:#fff}
+.firma{height:120px;border-radius:18px;background:#f6f4f0;touch-action:none;width:100%;display:block}
+.banda{border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-size:15px}
+.banda.mal{background:#fbefec;color:#8f2f1f}.banda.ok{background:#e7f3ec;color:#1f5e3a}.banda.info{background:#eef1f7;color:#263869}
+.banda b{font-weight:600}
+.parada{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(27,24,22,.05);cursor:pointer;margin-bottom:12px}
+.parada .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:600;background:#f1efeb;color:#4a4541}
+.parada.hecha .n{background:#e0efe5;color:#2e7d4f}.parada.sig{box-shadow:0 0 0 2px #263869}.parada.sig .n{background:#263869;color:#fff}
+.parada b{font-weight:500;font-size:17px;display:block}
+.qr{width:120px;height:120px;background:#fff;border-radius:16px;padding:10px;flex:none}
+.ca-hero .ca-btn.ac{background:#fdd947;color:#16224a}
+.ca-tbl td{padding:10px 12px}
+.hh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hh div{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px}.hh b{display:block;font-size:26px;font-weight:400;letter-spacing:-.04em}.hh span{font-size:12px;color:rgba(255,255,255,.6)}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="row sp" style="align-items:flex-end;margin-bottom:28px;gap:24px">
+    <div class="sec-h left" style="margin:0">
+      <span class="chip">Power Apps · app del conductor</span>
+      <h2>Todo el viaje, en una app con vuestra marca.</h2>
+      <p class="lead">Arranque, entregas y frío son la vuestra, hecha a medida para el conductor. Flota y personas son apps de nuestro catálogo que ya funcionan en otras empresas: las vestimos con vuestro logo y vuestros colores y las conectamos a vuestros datos.</p>
+    </div>
+    <button class="btn s sm noprint" id="reset">Dejar como al principio</button>
+  </div>
+  <div id="app" data-captura></div>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card sand"><h4>Arranque, entregas y frío · a medida</h4><p class="mut" style="margin-top:8px">Sin revisión no se abre la ruta, y con el cierre del frío en defecto el camión no sale con farmacia. En cada muelle, firma y foto del albarán: llega a la oficina al momento y se factura ese día.</p></div>
+    <div class="card sand"><h4>Flota y equipos · del catálogo</h4><p class="mut" style="margin-top:8px">ITV, certificado ATP, ADR y tacógrafo de cada vehículo, con aviso antes de que venza. Las averías se avisan con una foto y el taller las recibe al momento.</p></div>
+    <div class="card sand"><h4>Personas · del catálogo</h4><p class="mut" style="margin-top:8px">Fichar, ver las horas de conducción y los descansos, y pedir vacaciones. Cumple el registro de jornada y el responsable aprueba desde el móvil.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('app');
+const PAR = [
+  {id: 'MT-26-120418', dest: 'Hospital de Guadalajara (demo)', ciudad: 'Guadalajara', ventana: '08:00–10:00', llega: '09:05', pal: 6, nat: 'medicamentos refrigerados', recibe: 'Ana Sanz (recepción)', estado: 'Entregado', pod: {quien: 'Ana Sanz', h: '09:14', fotos: 2}},
+  {id: 'MT-26-120421', dest: 'Almacén farmacéutico Alcalá (demo)', ciudad: 'Alcalá de Henares', ventana: '10:30–12:00', llega: '11:05', pal: 4, nat: 'medicamentos refrigerados', recibe: 'Pedro Rey (almacén)', estado: 'Pendiente'},
+  {id: 'MT-26-120447', dest: 'Farmacia hospitalaria Torrejón (demo)', ciudad: 'Torrejón de Ardoz', ventana: '13:00–14:30', llega: '13:20', pal: 3, nat: 'medicamentos refrigerados', recibe: 'Lucía Hernández (farmacia)', estado: 'Pendiente'},
+  {id: 'MT-26-120449', dest: 'Centro de salud Coslada (demo)', ciudad: 'Coslada', ventana: '15:00–16:30', llega: '15:10', pal: 2, nat: 'vacunas', recibe: 'Marta Díaz (enfermería)', estado: 'Pendiente'}];
+const CHK = {
+  veh: ['Vehículo', [['neu', 'Neumáticos y presión'], ['luz', 'Luces e intermitentes'], ['niv', 'Niveles, frenos y fugas'], ['tac', 'Tacógrafo con tu tarjeta', 'Leído del tacógrafo']]],
+  frio: ['Equipo de frío', [['pre', 'Prefrío hecho · caja a 4,8 °C', 'Lo dice la sonda'], ['jun', 'Puertas, juntas y precinto'], ['lam', 'Cortina de lamas colgada'], ['son', 'Sonda transmitiendo', 'Automático']]],
+  doc: ['Documentación', [['atp', 'Certificado ATP a bordo'], ['adr', 'Hoy sin mercancía peligrosa', 'Según la ruta'], ['dec', 'Documento de control', 'Se genera al terminar']]]};
+const MANUAL = ['neu', 'luz', 'niv', 'jun', 'lam', 'atp'];
+const INI = {reloj: '10:48', rev: {h: '06:26', res: Object.fromEntries(MANUAL.map(k => [k, 'b'])), fotos: [1, 1]}, par: PAR, t: 5.1, abiertas: false, excs: 0,
+  vac: {d: '24 al 31 de diciembre', estado: 'Pendiente'}, citas: {'2817 LZKCertificado ATP': 1}};
+const st = K.store('app3', INI);
+let D = st.get();
+const guardar = () => st.set(D), ico = K.capp.ico;
+const sig = () => D.par.find(p => p.estado !== 'Entregado');
+const sinDemo = s => s.replace(' (demo)', '');
+const tg = (t, c) => `<span class="ca-tag ${c || ''}">${t}</span>`;
+
+/* Lecturas de la caja desde la salida de Meco (cada 15 minutos) */
+function lecturas(){ const v = []; for (let i = 0; i < 19; i++) v.push(Math.round((4.9 + Math.sin(i / 2.2) * .35 + (i === 11 ? .9 : 0)) * 10) / 10); v.push(D.t); return v; }
+function grafica(v, w, h){
+  const lo = 0, hi = 12, X = i => 36 + (w - 46) * i / (v.length - 1), Y = t => 10 + (h - 34) * (1 - (Math.min(hi, t) - lo) / (hi - lo));
+  const ln = v.map((t, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(t).toFixed(1)).join(''), ult = v[v.length - 1], fuera = ult > 8;
+  return `<svg width="100%" viewBox="0 0 ${w} ${h}" style="display:block"><rect x="36" y="${Y(8)}" width="${w - 46}" height="${Y(2) - Y(8)}" fill="#e7f3ec"/>
+    ${[0, 4, 8, 12].map(t => `<text x="28" y="${Y(t) + 4}" font-size="11" fill="#8a847d" text-anchor="end">${t}°</text>`).join('')}
+    <line x1="36" x2="${w - 10}" y1="${Y(8)}" y2="${Y(8)}" stroke="#b8432f" stroke-dasharray="4 4"/><text x="${w - 12}" y="${Y(8) - 6}" font-size="11" fill="#b8432f" text-anchor="end">máx. 8 °C</text>
+    <path d="${ln}" fill="none" stroke="#263869" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="${X(v.length - 1)}" cy="${Y(ult)}" r="6" fill="${fuera ? '#b8432f' : '#263869'}" stroke="#fff" stroke-width="2"/>
+    ${['06:30', '08:00', '09:30', '10:48'].map((l, i) => `<text x="${36 + (w - 46) * i / 3}" y="${h - 4}" font-size="11" fill="#8a847d" text-anchor="${i === 3 ? 'end' : i ? 'middle' : 'start'}">${l}</text>`).join('')}</svg>`;
+}
+
+function qr(){ const fin = (x, y) => [[0, 0], [14, 0], [0, 14]].some(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7), on = (x, y) => { for (const [a, b] of [[0, 0], [14, 0], [0, 14]]) if (x >= a && x < a + 7 && y >= b && y < b + 7) { const i = x - a, j = y - b; return i === 0 || j === 0 || i === 6 || j === 6 || (i > 1 && i < 5 && j > 1 && j < 5); } return (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12) ? false : (x * 7 + y * 13 + x * y) % 5 < 2; };
+  let r = ''; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) if (on(x, y)) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#16224a"/>`; return `<svg class="qr" viewBox="-1 -1 23 23">${r}</svg>`; }
+let app;
+const V = {};
+V.hoy = m => {
+  const s = sig(), ent = D.par.filter(p => p.estado === 'Entregado').length;
+  const ahora = !D.rev ? {ey: 'Antes de arrancar', h: 'Revisa el camión.', mt: ['11 puntos', '2 fotos', 'parking de Meco'], p: 'La sonda ya marca 4,8 °C: el prefrío está hecho. Sin revisión, la ruta no se abre.', b: 'Empezar la revisión', go: () => app.ir('arranque')}
+    : s ? {ey: 'Siguiente entrega · ventana ' + s.ventana, h: sinDemo(s.dest) + '.', mt: [s.ciudad, s.pal + ' palés', s.id], hh: [[s.llega, 'llegada prevista'], ['17 min', 'de camino'], [K.num(D.t, 1) + ' °C', 'la caja ahora']], p: 'Vas en hora. Al llegar: foto del albarán y firma.', b: 'He llegado: entregar', go: () => app.ir('entrega', s.id)}
+    : {ey: 'Ruta terminada', h: 'Vuelve a Meco.', mt: ['4 de 4 firmadas', 'sin nada pendiente'], p: 'Los cuatro albaranes, con firma, fotos y temperatura, ya están en la oficina y en el correo de cada cliente.', b: 'Ver mis entregas', go: () => app.ir('entregas')};
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Buenos días, Raúl.</h1><p class="ca-sub">Lunes 14 de diciembre · ${D.reloj} · ruta de farmacia del Henares</p></div><div class="row" style="gap:10px"><button class="ca-btn bl" id="avisar">${ico('aviso', 18)} Avisar a tráfico</button><button class="ca-btn" id="ver">Mis entregas ${ico('flecha', 16)}</button></div></div>
+  <div class="ca-kpis">${K.capp.kpi('check', 'Entregas firmadas', ent + ' <small>de ' + D.par.length + '</small>', ent ? 'el albarán ya está en la oficina' : 'ninguna todavía')}${K.capp.kpi('grafico', 'Caja del camión', K.num(D.t, 1) + ' <small>°C</small>', D.t > 8 ? 'fuera de rango: tráfico avisado' : 'en rango · de 2 a 8 °C', D.t > 8 ? 'mal' : '')}${K.capp.kpi('reloj', 'Conducción que te queda', '5 h 25', 'de 9 h · descanso a las 13:00')}${K.capp.kpi('doc', 'Documento de control', D.rev ? 'Listo' : 'Pendiente', D.rev ? '4 envíos · con código QR' : 'se genera al revisar')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.05fr 1fr">
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">${K.esc(ahora.ey)}</div><h2>${K.esc(ahora.h)}</h2><div class="mt">${ahora.mt.map(x => `<span>${K.esc(x)}</span>`).join('')}</div>
+      ${ahora.hh ? `<div class="hh" style="margin-top:18px">${ahora.hh.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>` : ''}<p style="color:rgba(255,255,255,.75);font-size:15px;margin:16px 0 18px">${K.esc(ahora.p)}</p><button class="ca-btn ac xl" id="go" style="margin-top:auto">${K.esc(ahora.b)}</button></div>
+    <div class="ca-card"><h3>Tu ruta de hoy. <small>2817 LZK · frigorífico de farmacia</small></h3><div class="ca-items">
+      ${K.capp.item({cls: D.rev ? 'ok' : 'av', ico: 'escudo', t: 'Arranque y revisión', s: D.rev ? 'Hecha a las ' + D.rev.h + ' · sin defectos · documento de control listo' : 'Pendiente: 11 puntos y 2 fotos', go: D.rev ? 'Ver' : 'Revisar', data: 'data-ir="arranque"'})}
+      ${D.par.map(p => K.capp.item({cls: p.estado === 'Entregado' ? 'ok' : p === s ? '' : '', ico: p.estado === 'Entregado' ? 'check' : 'ruta', t: p.ciudad + ' · ' + p.ventana, s: p.estado === 'Entregado' ? 'Firmó ' + p.pod.quien + ' a las ' + p.pod.h + ' · albarán enviado' : sinDemo(p.dest) + ' · ' + p.pal + ' palés', go: p.estado === 'Entregado' ? 'Ver' : p === s ? 'Siguiente' : 'Ver', data: `data-ent="${p.id}"`})).join('')}
+    </div></div>
+  </div>`;
+  K.$('#go', m).onclick = ahora.go; K.$('#ver', m).onclick = () => app.ir('entregas'); K.$('#avisar', m).onclick = () => K.toast('Aviso enviado a tráfico con tu posición y la hora');
+  K.$$('[data-ir]', m).forEach(x => x.onclick = () => app.ir(x.dataset.ir)); K.$$('[data-ent]', m).forEach(x => x.onclick = () => app.ir('entrega', x.dataset.ent));
+};
+V.arranque = m => {
+  const R = D.rev || D.borr || (D.borr = {res: {}, fotos: [0, 0]}), hecha = !!D.rev;
+  const def = MANUAL.filter(k => R.res[k] === 'd'), frioMal = def.some(k => k === 'jun' || k === 'lam'), falta = MANUAL.filter(k => !R.res[k]).length + R.fotos.filter(f => !f).length;
+  const grupo = ([t, it]) => `<div class="ca-card" style="padding:20px 22px"><h3>${t}.</h3>${it.map(([k, n, auto]) => `<div class="fila"><span>${n}</span>${auto ? `<span class="auto">✓ ${auto}</span>` : `<div class="ok-def" data-k="${k}"><button class="b ${R.res[k] === 'b' ? 'on' : ''}" data-r="b">Bien</button><button class="d ${R.res[k] === 'd' ? 'on' : ''}" data-r="d">Defecto</button></div>`}</div>`).join('')}</div>`;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Arranque del día.</h1><p class="ca-sub">${hecha ? 'Revisión enviada a las ' + R.h + '. La ruta está abierta.' : 'Marca cada punto. Lo que dicen la sonda y el tacógrafo ya viene marcado.'}</p></div>${hecha ? `<button class="ca-btn bl" id="otra">Probar otra revisión</button>` : ''}</div>
+  <div class="ca-grid" style="grid-template-columns:repeat(3,1fr)">${grupo(CHK.veh)}${grupo(CHK.frio)}${grupo(CHK.doc)}</div>
+  <div class="ca-grid" style="grid-template-columns:1fr 1.15fr;margin-top:16px">
+    <div class="ca-card"><h3>Fotos. <small>2 obligatorias</small></h3><div class="fotos">${['Frontal del camión', 'Trasera y puertas'].map((f, i) => `<button class="foto ${R.fotos[i] ? 'on' : ''}" data-f="${i}">${ico('foto', 26)}${R.fotos[i] ? 'Foto guardada' : f}</button>`).join('')}</div></div>
+    <div class="ca-card" style="display:flex;flex-direction:column;gap:14px">
+      ${frioMal ? `<div class="banda mal">${ico('aviso', 24)}<span><b>No puedes salir con farmacia.</b> Con el cierre del frío en defecto la carga no cumple la norma GDP. Tráfico ya lo sabe y te cambia al 0583 MKP, en el muelle 2.</span></div>`
+        : hecha ? `<div class="banda ok">${ico('check', 24)}<span><b>Todo en orden.</b> Documento de control generado para tus 4 envíos. Buen viaje.</span></div>`
+        : `<div class="banda info">${ico('escudo', 24)}<span>${falta ? `<b>Te faltan ${falta} cosas.</b> Sin revisión completa la ruta no se abre.` : '<b>Todo marcado.</b> Ya puedes abrir la ruta.'}</span></div>`}
+      <button class="ca-btn ac xl" id="abrir" ${hecha || falta || frioMal ? 'disabled' : ''} style="margin-top:auto">${ico('check', 26)} Todo revisado: abrir la ruta</button></div>
+  </div>`;
+  const otra = K.$('#otra', m); if (otra) otra.onclick = () => { D.rev = null; D.borr = {res: {}, fotos: [0, 0]}; guardar(); app.ir('arranque'); };
+  if (!hecha) {
+    K.$$('.ok-def', m).forEach(g => K.$$('button', g).forEach(b => b.onclick = () => { R.res[g.dataset.k] = b.dataset.r; guardar(); app.ir('arranque'); }));
+    K.$$('.foto', m).forEach(f => f.onclick = () => { R.fotos[+f.dataset.f] = 1; guardar(); app.ir('arranque'); });
+    K.$('#abrir', m).onclick = () => { R.h = '06:26'; D.rev = R; delete D.borr; guardar(); K.toast('Ruta abierta. El documento de control ya está en la app'); app.ir('hoy'); };
+  }
+};
+V.entregas = m => {
+  const s = sig();
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Tus entregas.</h1><p class="ca-sub">Por orden de ruta · toca una para entregar</p></div>${tg(D.par.filter(p => p.estado === 'Entregado').length + ' de ' + D.par.length + ' firmadas', 'ok')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.35fr 1fr">
+    <div>${D.par.map((p, i) => `<div class="parada ${p.estado === 'Entregado' ? 'hecha' : p === s ? 'sig' : ''}" data-ent="${p.id}"><span class="n">${p.estado === 'Entregado' ? '✓' : i + 1}</span><div><b>${K.esc(sinDemo(p.dest))}</b><span class="small mut">${p.ciudad} · ventana ${p.ventana} · ${p.pal} palés${p.pod ? ' · firmó ' + p.pod.quien + ' a las ' + p.pod.h : ''}</span></div>${p.estado === 'Entregado' ? tg('Firmado', 'ok') : p === s ? tg('Siguiente', 'm') : tg('Pendiente')}</div>`).join('')}</div>
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Documento de control</div><h2>Listo para un control.</h2><div class="mt"><span>4 envíos</span><span>generado a las 06:26</span></div>
+      <div class="row" style="gap:18px;margin:22px 0;align-items:center">${qr()}
+        <p style="color:rgba(255,255,255,.75);font-size:15px;margin:0">El documento de control del transporte, digital y con código QR. Si te paran, lo enseñas desde aquí.</p></div>
+      <button class="ca-btn ac xl" id="dc" style="margin-top:auto">Enseñar en un control</button></div>
+  </div>`;
+  K.$$('[data-ent]', m).forEach(x => x.onclick = () => app.ir('entrega', x.dataset.ent));
+  K.$('#dc', m).onclick = () => K.toast('Documento de control en pantalla completa');
+};
+V.entrega = (m, a) => {
+  const p = D.par.find(x => x.id === a.arg) || sig() || D.par[0], hecha = p.estado === 'Entregado', F = D.ft || (D.ft = {});
+  m.innerHTML = `<button class="ca-btn bl sm" id="back">← Entregas</button>
+  <div class="ca-head" style="margin-top:14px"><div><h1 class="ca-h1">${K.esc(sinDemo(p.dest))}.</h1><p class="ca-sub">${p.id} · ${p.ciudad} · ${p.pal} palés de ${p.nat}</p></div>${hecha ? tg('Firmado a las ' + p.pod.h, 'ok') : tg('Ventana ' + p.ventana, 'm')}</div>
+  <div class="ca-grid" style="grid-template-columns:1fr 1fr">
+    <div class="ca-grid">
+      <div class="ca-card"><h3>Temperatura de tu carga. <small>desde la salida de Meco</small></h3>${grafica(lecturas(), 520, 130)}
+        <div class="banda ${D.t > 8 ? 'mal' : 'ok'}" style="margin-top:12px">${ico(D.t > 8 ? 'aviso' : 'check', 22)}<span><b>${K.num(D.t, 1)} °C al abrir puertas.</b> ${D.t > 8 ? 'Fuera de rango: calidad decide antes de descargar.' : 'En rango todo el viaje. Va con el albarán.'}</span></div></div>
+      <div class="ca-card"><h3>Fotos.</h3><div class="fotos">${[['alb', 'Albarán sellado'], ['pal', 'Palés descargados']].map(([k, t]) => `<button class="foto ${hecha || F[k] ? 'on' : ''}" data-f="${k}">${ico('foto', 26)}${hecha || F[k] ? 'Foto guardada · ' + t.toLowerCase() : t}</button>`).join('')}</div></div>
+    </div>
+    <div class="ca-card" style="display:flex;flex-direction:column"><h3>Firma de quien recibe.</h3>
+      <label class="ca-fld">Nombre<input id="quien" value="${K.esc(hecha ? p.pod.quien : p.recibe)}"></label>
+      <p class="small mut" style="margin:14px 0 8px">Firma con el dedo. Se guarda con la hora y la posición.</p><canvas class="firma" id="firma"></canvas>
+      <div style="margin-top:8px">${K.capp.chk('Con reservas (bultos dañados o faltas)', false)}</div>
+      ${hecha ? `<div class="banda ok" style="margin-top:auto">${ico('check', 22)}<span><b>Entregado.</b> El cliente ya tiene el albarán, ${p.pod.fotos} fotos y el registro de temperatura.</span></div>`
+        : `<button class="ca-btn ac xl" id="ok" style="margin-top:16px">${ico('check', 26)} Confirmar entrega</button>`}
+    </div>
+  </div>`;
+  K.capp.activarChk(m); K.$('#back', m).onclick = () => app.ir('entregas');
+  const cv = K.$('#firma', m), x = cv.getContext('2d'); cv.width = cv.clientWidth; cv.height = 120; x.lineWidth = 2.4; x.lineCap = 'round'; x.strokeStyle = '#16224a'; let dn = false, fir = false;
+  if (hecha) { x.beginPath(); x.moveTo(40, 90); x.bezierCurveTo(80, 20, 110, 120, 150, 60); x.bezierCurveTo(180, 20, 200, 110, 240, 70); x.stroke(); }
+  cv.onpointerdown = e => { dn = true; x.beginPath(); x.moveTo(e.offsetX, e.offsetY); }; cv.onpointermove = e => { if (dn) { x.lineTo(e.offsetX, e.offsetY); x.stroke(); fir = true; } }; cv.onpointerup = cv.onpointerleave = () => dn = false;
+  if (!hecha) {
+    K.$$('.foto', m).forEach(f => f.onclick = () => { F[f.dataset.f] = 1; guardar(); app.ir('entrega', p.id); });
+    K.$('#ok', m).onclick = () => { if (!F.alb) { K.toast('Falta la foto del albarán sellado'); return; } if (!fir) { K.toast('Falta la firma de quien recibe'); return; }
+      p.estado = 'Entregado'; p.pod = {quien: (K.$('#quien', m).value || 'Sin nombre').split(' (')[0], h: p.llega, fotos: Object.keys(F).length}; D.ft = {}; guardar();
+      K.toast('Entregado. El cliente ya tiene el albarán y la temperatura'); app.ir('hoy'); };
+  }
+};
+V.frio = m => {
+  const fuera = D.t > 8;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Tu carga, en directo.</h1><p class="ca-sub">Solo te avisamos si algo se sale de rango. Si todo va bien, no tienes que hacer nada.</p></div>${tg(fuera ? 'Fuera de rango' : 'En rango', fuera ? 'mal' : 'ok')}</div>
+  ${fuera ? `<div class="banda mal" style="margin-bottom:16px">${ico('aviso', 24)}<span><b>La caja está a ${K.num(D.t, 1)} °C.</b> Cierra las puertas en cuanto puedas. Tráfico y calidad ya lo saben: no tienes que llamar.</span></div>` : ''}
+  <div class="ca-grid" style="grid-template-columns:1.5fr 1fr">
+    <div class="ca-card"><h3>Caja del 2817 LZK. <small>una lectura cada 15 minutos · banda verde, de 2 a 8 °C</small></h3>${grafica(lecturas(), 700, 300)}</div>
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Ahora mismo</div><h2>${K.num(D.t, 1)} °C.</h2><div class="mt"><span>consigna 2 a 8 °C</span><span>puertas ${D.abiertas ? 'abiertas' : 'cerradas'}</span></div>
+      <div class="hh" style="margin:22px 0"><div><b>${D.excs}</b><span>salidas de rango hoy</span></div><div><b>4,8</b><span>°C de mínima</span></div><div><b>${D.abiertas ? 'Sí' : 'No'}</b><span>descargando</span></div></div>
+      <p style="color:rgba(255,255,255,.7);font-size:14px;margin:0 0 16px">Prueba a dejarlas abiertas: al pasar de 8 °C la app avisa sola a ti, a tráfico y a calidad.</p>
+      <button class="ca-btn ${D.abiertas ? 'bl' : 'ac'} xl" id="pu" style="margin-top:auto">${D.abiertas ? 'Cerrar las puertas' : 'Abrir las puertas'}</button></div>
+  </div>`;
+  K.$('#pu', m).onclick = () => { D.abiertas = !D.abiertas; guardar(); app.ir('frio'); };
+};
+V.flota = m => {
+  const dias = f => Math.round((new Date(f) - new Date('2026-12-14')) / 864e5), ven = [];
+  FLOTA.forEach(f => [['ITV', f.itv], ['Certificado ATP', f.atp], ['ADR del vehículo', f.adr], ['Tacógrafo', f.tac]].forEach(([q, d]) => { if (d && dias(d) >= 0 && dias(d) <= 45) ven.push({f, q, d, n: dias(d)}); }));
+  ven.sort((a, b) => a.n - b.n); const C = D.citas || (D.citas = {});
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Flota y equipos.</h1><p class="ca-sub">Revisiones, ITV y certificados de cada vehículo, con aviso antes de que venzan</p></div><button class="ca-btn" id="averia">${ico('foto', 18)} Avisar de una avería</button></div>
+  <div class="ca-kpis">${K.capp.kpi('camion', 'Vehículos', '200', '46 frigoríficos con ATP')}${K.capp.kpi('aviso', 'Vencen antes de fin de año', ven.filter(v => v.n <= 17).length, 'ITV, ATP, ADR y tacógrafo', 'mal')}${K.capp.kpi('llave', 'En el taller', '1', '2290 MCL · ITV el 17')}${K.capp.kpi('check', 'Revisiones de salida hoy', '162 <small>de 168</small>', 'faltan 6 camiones de tarde')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.55fr 1fr">
+    <div class="ca-card"><h3>Lo que vence. <small>próximos 45 días</small></h3><table class="ca-tbl" style="font-size:14.5px"><thead><tr><th>Vehículo</th><th>Qué vence</th><th>Fecha</th><th></th></tr></thead><tbody>${ven.slice(0, 4).map(v => { const k = v.f.mat + v.q; return `<tr><td><b style="font-weight:500">${v.f.mat}</b><div class="small mut">${v.f.tipo}</div></td><td>${v.q}</td><td>${tg(K.fecha(v.d, {day: 'numeric', month: 'short'}) + ' · ' + v.n + ' días', v.n < 10 ? 'mal' : v.n < 30 ? 'av' : '')}</td><td style="text-align:right">${C[k] ? tg('Cita pedida', 'ok') : `<button class="ca-btn sm bl" data-cita="${k}">Pedir cita</button>`}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Tu camión</div><h2>2817 LZK.</h2><div class="mt"><span>frigorífico tráiler</span><span>412.300 km</span></div>
+      <div class="hh" style="margin:18px 0 16px"><div><b>28 dic</b><span>vence el ATP</span></div><div><b>12 mar</b><span>próxima ITV</span></div><div><b>2 jun</b><span>tacógrafo</span></div></div>
+      <p style="color:rgba(255,255,255,.75);font-size:14.5px;margin:0 0 16px">El certificado ATP vence el 28. Tienes cita en el taller el 22 a las 8:00: ese día sale con el 0583 MKP.</p>
+      <div class="row" style="gap:10px;margin-top:auto"><button class="ca-btn ac" id="ok">${ico('check', 18)} Me va bien</button><button class="ca-btn bl" id="cambio">Pedir otro día</button></div></div>
+  </div>`;
+  K.$$('[data-cita]', m).forEach(b => b.onclick = () => { C[b.dataset.cita] = 1; guardar(); K.toast('Cita pedida al taller. Tráfico lo ve en el plan'); app.ir('flota'); });
+  K.$('#averia', m).onclick = () => K.toast('Aviso con foto enviado al taller y a tráfico');
+  K.$('#ok', m).onclick = () => K.toast('Cita confirmada para el 22 a las 8:00');
+  K.$('#cambio', m).onclick = () => K.toast('Petición enviada al taller');
+};
+V.personas = m => {
+  const barra = (t, v, de, s) => `<div style="margin-bottom:18px"><div class="row sp" style="font-size:15px;margin-bottom:8px"><span>${t}</span><b style="font-weight:500">${v} <span class="mut" style="font-weight:400">de ${de}</span></b></div><div class="ca-bar"><i style="width:${s}%"></i></div></div>`;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Personas.</h1><p class="ca-sub">Tu jornada, tus horas de conducción y tus vacaciones</p></div><div class="ca-seg"><button class="on">Mi jornada</button><button>Mis fichajes</button><button>Calendario</button></div></div>
+  <div class="ca-grid" style="grid-template-columns:1.1fr 1fr">
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Estás trabajando</div><h2>4 h 36 min.</h2><div class="mt"><span>Entrada a las 6:12</span><span>Meco</span><span>2817 LZK</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding-top:26px"><button class="ca-btn bl xl" id="pausa">${ico('taza', 26)} Descanso</button><button class="ca-btn ac xl" id="salida">${ico('salir', 26)} Fichar salida</button></div></div>
+    <div class="ca-card"><h3>Horas de conducción. <small>las lee del tacógrafo</small></h3>
+      ${barra('Hoy', '3 h 35', '9 h', 40)}${barra('Esta semana', '3 h 35', '56 h', 6)}${barra('Dos semanas', '41 h', '90 h', 46)}
+      <div class="banda info">${ico('reloj', 22)}<span><b>Descanso a las 13:00.</b> Llevas 3 h 35 seguidas: te quedan 55 minutos antes de parar 45.</span></div></div>
+  </div>
+  <div class="ca-card" style="margin-top:16px"><div class="row sp"><h3 style="margin:0">Tus vacaciones. <small>quedan 9 días de 2026</small></h3><button class="ca-btn sm bl" id="pedir">${ico('cal', 16)} Pedir días</button></div>
+    <div style="display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding-top:14px"><span class="ca-av">${ico('cal', 18)}</span><div><b style="font-weight:500">Navidad · ${D.vac.d}</b><div class="small mut">6 días laborables · lo aprueba Lucía Moreno, de tráfico</div></div>${tg(D.vac.estado, D.vac.estado === 'Aprobadas' ? 'ok' : 'av')}</div></div>`;
+  K.$('#salida', m).onclick = () => K.toast('Salida fichada a las 10:48. Jornada de 4 h 36 min');
+  K.$('#pausa', m).onclick = () => K.toast('Descanso iniciado. Te avisamos a los 45 minutos');
+  K.$('#pedir', m).onclick = () => K.toast('Elige los días en el calendario');
+};
+app = K.capp.shell('#app', {usuario: {n: 'Raúl Ortega', rol: 'Conductor · 2817 LZK'}, inicio: 'hoy', padre: {entrega: 'entregas'},
+  modulos: [{id: 'hoy', t: 'Hoy', ico: 'hoy'}, {id: 'arranque', t: 'Arranque', ico: 'escudo'}, {id: 'entregas', t: 'Entregas', ico: 'ruta', aviso: 3}, {id: 'frio', t: 'Frío', ico: 'grafico'}, {id: 'flota', t: 'Flota', ico: 'camion', aviso: 5}, {id: 'personas', t: 'Personas', ico: 'personas'}, {id: 'entrega', t: 'Entrega', oculto: 1}],
+  pintar(id, m, a){ (V[id] || V.hoy)(m, a); }});
+
+/* La sonda: con las puertas abiertas la caja se calienta; cerradas, vuelve a la consigna */
+setInterval(() => { const t0 = D.t; D.t = Math.round((D.abiertas ? Math.min(11.5, D.t + .35) : Math.max(5.1, D.t - .3)) * 10) / 10; if (D.t === t0) return;
+  if (t0 <= 8 && D.t > 8) { D.excs++; K.toast('Aviso automático: caja a ' + K.num(D.t, 1) + ' °C. Tráfico y calidad avisados'); }
+  guardar(); const on = K.$('.ca-top .md.on'); if (on && ['Frío', 'Hoy'].includes(on.textContent.trim())) app.ir(on.dataset.m); }, 1000);
+K.$('#reset').onclick = () => { D = st.reset(); app.ir('hoy'); K.toast('Datos como al principio'); };
+</script>
+</body></html>

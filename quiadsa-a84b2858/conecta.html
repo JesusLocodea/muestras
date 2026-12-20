@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vuestros datos en Claude o ChatGPT · Quiadsa</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-conecta.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Claude y ChatGPT · con vuestros datos</span>
+    <h2>Preguntad a vuestra empresa.</h2>
+    <p class="lead">Conectamos vuestro programa de gestión y vuestras apps a Claude o a ChatGPT, de forma segura. Así cualquiera del equipo consulta lotes, pedidos o ventas con sus palabras y prepara el trabajo en un minuto.</p>
+  </div>
+  <div id="cx" data-captura></div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('conecta');
+K.conecta('#cx', {
+  usuario: 'Laura, de calidad',
+  sistemas: [{n: 'Programa de gestión'}, {n: 'App de planta'}, {n: 'Fichas técnicas'}],
+  tareas: [
+    {corto: 'Un cliente reclama el lote 26-1127-TUR', p: 'Un cliente reclama el lote 26-1127-TUR. ¿A quién más le llegó y qué materias primas llevaba?',
+      pasos: [{s: 'Programa de gestión', t: 'Busco los pedidos con ese lote'}, {s: 'App de planta', t: 'Miro los ensayos y las materias primas'}],
+      r: 'El lote 26-1127-TUR (Turbo, 13.750 unidades) salió en <b>3 pedidos</b>. Sus ensayos estaban dentro de especificación y la única materia prima con incidencia es el envase: el proveedor ya tiene abierta la NC-26-117.',
+      tabla: {cols: ['Pedido', 'Cliente', 'Unidades'], filas: [['PV-26-4418', 'Cadena de ferreterías Norte (demo)', '2.400'], ['PV-26-4421', 'Distribuidor Lisboa (demo)', '1.800'], ['PV-26-4430', 'Gran superficie de bricolaje (demo)', '3.600']]},
+      accion: {t: 'Prepara los 3 correos', pide: '¿Preparo un correo para cada cliente explicando qué hacer? No se envía nada hasta que lo revises.', hecho: 'Tienes 3 borradores en tu Outlook, uno en portugués para Lisboa.'}, antes: 'media mañana', ahora: '1 minuto'},
+    {corto: 'Resumen de ventas para el consejo', p: 'Hazme el resumen de noviembre para el consejo: ventas, margen y lo que hay que decidir.',
+      pasos: [{s: 'Programa de gestión', t: 'Sumo ventas y margen de noviembre'}, {s: 'Programa de gestión', t: 'Comparo con 2025 y con el presupuesto'}],
+      r: 'Noviembre cierra con <b>2,39 M€</b> en ventas, un 6 % más que en 2025, y el año va un 1 % por encima del presupuesto. El margen sube al 34,4 %.\nHay que decidir una cosa: <b>Quiadsa Hydro</b> se vende más rápido de lo que se fabrica y solo quedan 4 días de stock.',
+      accion: {t: 'Haz el documento', pide: '¿Te lo preparo en Word con la plantilla del consejo?', hecho: 'Documento «Consejo · noviembre 2026» guardado en Teams, en la carpeta de Dirección.'}, antes: '2 días', ahora: '5 minutos'},
+    {corto: '¿Qué pedidos de Hydro van a llegar tarde?', p: '¿Qué pedidos de Hydro R-50 van a llegar tarde si no liberamos el lote retenido?',
+      pasos: [{s: 'Programa de gestión', t: 'Miro el stock y los pedidos abiertos de Hydro'}, {s: 'App de planta', t: 'Compruebo el lote retenido'}],
+      r: 'Con 820 botes en stock se sirven los pedidos hasta el jueves. Si el lote 26-1202-HYD sigue retenido, <b>9 pedidos</b> de 31 llegarían tarde, casi todos de almacenes de construcción.',
+      accion: {t: 'Avisa a comercial', pide: '¿Aviso a los comerciales de esos 9 clientes por Teams?', hecho: 'Aviso enviado al canal de Comercial con la lista de pedidos.'}, antes: '1 hora', ahora: '1 minuto'},
+    {corto: '¿Qué uso para una terraza con goteras?', p: 'Un instalador pregunta qué usar para una terraza con goteras junto al sumidero.',
+      pasos: [{s: 'Fichas técnicas', t: 'Busco en las fichas de la gama Hydro'}],
+      r: 'Lo indicado es <b>Hydro R-50</b>: limpiar y secar, sellar las grietas con Sella+, una primera capa rebajada con un 10 % de agua y malla alrededor del sumidero, y dos capas más cruzadas con 24 horas entre ellas.',
+      accion: {t: 'Envíale la ficha', pide: '¿Le mando la ficha técnica y estos pasos por correo?', hecho: 'Correo preparado con la ficha de Hydro R-50 adjunta.'}, antes: '20 minutos', ahora: '30 segundos'}
+  ]
+});
+</script>
+</body></html>

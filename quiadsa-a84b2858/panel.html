@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe del consejo · Power BI · Quiadsa</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pbi.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1560px">
+  <div class="sec-h left" style="margin-bottom:26px">
+    <span class="chip">Power BI · informe del consejo</span>
+    <h2>El consejo, en tres páginas de Power BI.</h2>
+    <p class="lead">Resumen, rentabilidad y fábrica. Cambia de página en la barra de la izquierda y pasa el ratón por los gráficos para ver cada dato, como en Power BI.</p>
+  </div>
+  <div id="informe" data-captura></div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card sand"><h4>Es Power BI, con vuestra marca</h4><p class="mut" style="margin-top:8px">Vuestro logo, vuestros colores y vuestras páginas. Se abre en el ordenador, en el móvil y en Teams, y cada persona ve solo lo que le toca.</p></div>
+    <div class="card sand"><h4>Sale de vuestros datos</h4><p class="mut" style="margin-top:8px">Del programa de gestión (ventas, compras y stock), de los partes de fabricación y de calidad. Se actualiza solo cada mañana y nadie monta Excel.</p></div>
+    <div class="card sand"><h4>Se entiende de un vistazo</h4><p class="mut" style="margin-top:8px">Arriba las cinco cifras del mes, en el centro cómo vamos frente al presupuesto y abajo lo que hay que decidir esta semana.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('panel');
+/* ---------- Datos de demostración: ventas por mes, familia, canal y mercado ---------- */
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const S = [.82,.88,1.02,.99,1.07,1.05,.94,.62,1.01,1.09,1.04,.8], MS = [-1.9,-1.2,-.4,.3,.9,.6,-.2,-2.4,.5,1.3,1.1,.6];
+const FAM = [['Adhesivos de montaje', .22, 41, 11.2], ['Sellado y pegado MS', .19, 44, 6.8], ['Siliconas', .14, 31, -2.4], ['Quiadsa Hydro', .1, 39, 14.1], ['Espuma de poliuretano', .1, 27, 3.2], ['Anclajes químicos', .07, 36, 8.9], ['Productos para la madera', .06, 33, -4.6], ['Construcción', .05, 29, 1.7], ['Cianoacrilatos y epoxis', .04, 47, 5.5], ['Complementarios', .03, 22, -1.1]];
+const CAN = {'Ferretería': [.34, 2], 'Gran superficie': [.22, -5], 'Almacén de construcción': [.18, 0], 'Marca blanca': [.1, -12], 'Exportación': [.16, -3]};
+const PAIS = {'España': 0, 'Portugal': .44, 'Francia': .25, 'Países Bajos': .155, 'Alemania': .095, 'Italia': .06};
+let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const FACT = [];
+MESES.forEach((_, m) => FAM.forEach(([f, w, mg, gr]) => Object.entries(CAN).forEach(([c, [cw, adj]]) => Object.entries(PAIS).forEach(([p, pw]) => {
+  if ((c === 'Exportación') !== (p !== 'España')) return;
+  const share = c === 'Exportación' ? cw * pw : cw, af = (c === 'Gran superficie' && /Silicon|madera|Espuma/.test(f)) ? 1.35 : (c === 'Almacén de construcción' && /Hydro|Anclaj|Constr/.test(f)) ? 1.5 : (c === 'Marca blanca' && /Silicon|Espuma/.test(f)) ? 1.6 : 1;
+  const v = 2.17e6 * S[m] * w * share * af * (.88 + rnd() * .24), g = (gr + (c === 'Exportación' ? 9 : 0) + (rnd() - .5) * 6) / 100, marg = (mg + adj + MS[m] + (rnd() - .5) * 3) / 100;
+  FACT.push({m, f, c, p, v, v25: v / (1 + g), pp: v / (1 + g) * 1.052, mg: v * marg, mg25: v / (1 + g) * (marg - .008)});
+}))));
+const sum = (rs, k) => rs.reduce((a, r) => a + r[k], 0);
+const by = (rs, key) => { const o = {}; rs.forEach(r => { const g = o[r[key]] || (o[r[key]] = {v: 0, v25: 0, pp: 0, mg: 0, mg25: 0}); for (const k in g) g[k] += r[k]; }); return o; };
+const M = v => K.num(v / 1e6, 2) + ' M€', Mk = v => Math.abs(v) >= 1e6 ? K.num(v / 1e6, 2) + ' M€' : K.num(v / 1e3, 0) + ' k€', pts = v => (v > 0 ? '+' : '') + K.num(v, 1);
+const ytd = FACT.filter(r => r.m <= 10), V = sum(ytd, 'v'), V25 = sum(ytd, 'v25'), PP = sum(ytd, 'pp'), MG = sum(ytd, 'mg'), MG25 = sum(ytd, 'mg25');
+const mm = by(FACT, 'm'), ser = k => MESES.map((_, i) => mm[i][k]);
+const bf = by(ytd, 'f'), fam = Object.entries(bf).map(([n, g]) => ({n, ...g})).sort((a, b) => b.v - a.v);
+const bc = by(ytd, 'c');
+const mgM = MESES.map((_, i) => mm[i].mg / mm[i].v * 100);
+const dV = V - V25, vol = dV * MG25 / V25, Rr = (MG - MG25) - vol;
+const prevDic = mm[11].v, anual = V + prevDic, ppAnual = PP + mm[11].pp;
+
+K.pbi.informe('#informe', {
+  sub: 'Año 2026 · hasta el 30 de noviembre · Quiadsa · datos de demostración',
+  botones: ['T1', 'T2', 'T3', 'T4'], boton: 3,
+  filtros: [{t: 'Año', v: '2026', medio: 1}, {t: 'Mes', v: 'Todos', medio: 1}, {t: 'Canal', v: 'Todos'}, {t: 'Familia', v: 'Todas'}],
+  paginas: [
+    {id: 'resumen', t: 'Resumen del consejo',
+      kpis: [
+        {l: 'Ventas hasta noviembre', v: M(V), d: pts((V / V25 - 1) * 100) + ' % vs 2025'},
+        {l: 'Frente al presupuesto', v: K.num(V / PP * 100, 1) + ' %', d: (V >= PP ? '+' : '−') + Mk(Math.abs(V - PP)) + ' a la fecha', tono: V >= PP ? 'ok' : 'mal'},
+        {l: 'Margen bruto', v: K.num(MG / V * 100, 1) + ' %', d: pts((MG / V - MG25 / V25) * 100) + ' pts vs 2025'},
+        {l: 'Pedidos a tiempo', v: '94,2 %', d: 'objetivo 96 % · −1,1 pts', tono: 'aviso'},
+        {l: 'Stock de Quiadsa Hydro', v: '4 días', d: '31 pedidos esperando', tono: 'mal', c: '#b8432f'}],
+      filas: [
+        {h: 236, v: [
+          {span: 8, tipo: 'linea', t: 'Ventas mes a mes', s: 'Frente a 2025 y al presupuesto · diciembre es la previsión', cats: MESES,
+            series: [{n: '2026', v: ser('v').map((v, i) => i <= 10 ? v : null)}, {n: '2025', v: ser('v25'), estilo: 'puntos'}, {n: 'Presupuesto', v: ser('pp'), c: K.pbi.mix(K.pbi.tema().s1, '#ffffff', .55), marcas: false}],
+            fmt: Mk, fmtEje: v => K.num(v / 1e6, 1) + ' M€', desdeCero: false, ultima: true},
+          {span: 4, tipo: 'progreso', t: 'Camino al presupuesto del año', s: 'Vendido + previsión de diciembre', l: 'Cierre previsto del año', v: M(anual), pct: K.num(anual / ppAnual * 100, 0) + ' %', pctT: 'del presupuesto anual',
+            segs: [{n: 'Vendido', v: V}, {n: 'Pedidos en cartera', v: prevDic * .55}, {n: 'Previsión', v: prevDic * .45}], objetivo: {v: ppAnual, t: 'Presupuesto ' + M(ppAnual)}, fmt: M}]},
+        {v: [
+          {span: 4, tipo: 'barras', t: '¿Qué vendemos?', s: 'Ventas por familia hasta noviembre', items: fam.slice(0, 7).map(f => ({n: f.n, v: f.v})), fmt: Mk},
+          {span: 4, tipo: 'anillo', t: '¿Por dónde vendemos?', s: 'Ventas por canal', items: Object.entries(bc).map(([n, g]) => ({n, v: g.v})).sort((a, b) => b.v - a.v), centro: {t: 'total', v: M(V)}, fmt: Mk},
+          {span: 4, tipo: 'lista', t: 'Lo que hay que decidir', s: 'Tres asuntos para el consejo de diciembre', items: [
+            {t: 'Hydro: 4 días de stock', s: 'Crece un 15 %, hay 2 lotes retenidos y 31 pedidos esperando', tono: 'mal'},
+            {t: 'Mezclador 3 al 68 %', s: 'Las limpiezas largas frenan la fábrica (objetivo 80 %)', tono: 'aviso'},
+            {t: 'Marca blanca pierde margen', s: 'Queda en el 24 %, 12 puntos por debajo de la media', tono: 'aviso'},
+            {t: 'Exportación crece un 13 %', s: 'Portugal y Francia tiran; Alemania se dobla', tono: 'ok'}]}]}]},
+
+    {id: 'rentabilidad', t: 'Rentabilidad',
+      kpis: [
+        {l: 'Margen bruto', v: Mk(MG), d: pts((MG / MG25 - 1) * 100) + ' % vs 2025'},
+        {l: 'Margen sobre ventas', v: K.num(MG / V * 100, 1) + ' %', d: 'objetivo del consejo 34 %'},
+        {l: 'Subida de precios', v: '+3,1 %', d: 'aplicada en marzo', tono: 'ok'},
+        {l: 'Materias primas', v: '41,8 %', d: '−1,4 pts sobre ventas', tono: 'ok'},
+        {l: 'Clientes bajo el 30 %', v: '6', d: '2 más que en 2025', tono: 'mal', c: '#b8432f'}],
+      filas: [
+        {h: 236, v: [
+          {span: 7, tipo: 'cascadaV', t: 'Del margen de 2025 al de 2026', s: 'Qué ha movido el margen bruto hasta noviembre', items: [{n: 'Margen 2025', v: MG25, total: 1}, {n: 'Más volumen', v: vol}, {n: 'Subida de precios', v: Rr * .5}, {n: 'Mejor mezcla', v: Rr * .2}, {n: 'Materias primas', v: Rr * .55}, {n: 'Energía y portes', v: -Rr * .25}, {n: 'Margen 2026', v: MG, total: 1}], fmt: Mk, desde: MG25 * .92, fmtEje: v => K.num(v / 1e6, 1) + ' M€'},
+          {span: 5, tipo: 'dispersion', t: 'Familias: crecen y ganan', s: 'Crecimiento frente a margen · el tamaño son las ventas', items: fam.map(f => ({n: f.n, x: (f.v / f.v25 - 1) * 100, y: f.mg / f.v * 100, r: f.v})), ejeX: 'Crecimiento vs 2025', ejeY: 'Margen bruto', fx: v => K.num(v, 0) + ' %', fy: v => K.num(v, 0) + ' %', fr: v => 'Ventas ' + Mk(v), cortes: [4, 36]}]},
+        {v: [
+          {span: 7, tipo: 'matriz', t: 'Cuenta por familia', s: 'Ventas, peso, margen y evolución hasta noviembre', cols: [
+            {t: 'Familia', k: 'n'}, {t: 'Ventas', k: 'v', fmt: Mk}, {t: '% ventas', k: 'pc', fmt: v => K.num(v, 1) + ' %'}, {t: 'Margen', k: 'mp', tipo: 'calor', rango: [24, 46], fmt: v => K.num(v, 1) + ' %'}, {t: 'vs 2025', k: 'dl', tipo: 'delta', fmt: v => K.num(Math.abs(v), 1) + ' %'}, {t: 'Tendencia', k: 'sp', tipo: 'chispa'}],
+            filas: fam.slice(0, 7).map((f, i) => ({n: f.n, v: f.v, pc: f.v / V * 100, mp: f.mg / f.v * 100, dl: (f.v / f.v25 - 1) * 100, sp: MESES.slice(0, 11).map((_, m) => sum(FACT.filter(r => r.m === m && r.f === f.n), 'v'))})),
+            total: {n: 'Total', v: V, pc: 100, mp: MG / V * 100, dl: (V / V25 - 1) * 100}, alto: 24},
+          {span: 5, tipo: 'columnas', t: 'Margen bruto mes a mes', s: 'Porcentaje sobre ventas · la raya es el objetivo del consejo', cats: MESES, series: [{n: 'Margen', v: mgM}], prev: 11, objetivo: {v: 34, t: 'Objetivo 34 %'}, fmt: v => K.num(v, 0), fmtEje: v => K.num(v, 0) + ' %', min: 28, colores: mgM.map(v => v < 34 ? '#c9c4bd' : null)}]}]},
+
+    {id: 'fabrica', t: 'Fábrica y calidad',
+      kpis: [
+        {l: 'Rendimiento de la planta', v: '81,4 %', d: '+2,1 pts vs octubre'},
+        {l: 'Lotes fabricados (semana)', v: '96', d: '4 más que la anterior'},
+        {l: 'Lotes retenidos', v: '2', d: 'los dos de Hydro', tono: 'mal', c: '#b8432f'},
+        {l: 'Hydro vendido / fabricado', v: '57 / 48 t', d: 'faltan 9 t por semana', tono: 'mal'},
+        {l: 'Reclamaciones de clientes', v: '0,31 %', d: '−0,08 pts vs 2025'}],
+      filas: [
+        {h: 236, v: [
+          {span: 5, tipo: 'medidor', t: 'Rendimiento de la planta', s: 'Lo que se fabrica frente a lo que se podría fabricar', v: 81.4, objetivo: 80, fmt: v => K.num(v, 1) + ' %', bajo: 'objetivo 80 %', nota: '+2,1 pts vs octubre',
+            componentes: [{n: 'Disponibilidad', v: 88.6, delta: '+1,4 pts', tono: 'ok'}, {n: 'Velocidad', v: 93.1, delta: '+0,6 pts', tono: 'ok'}, {n: 'Calidad', v: 98.7, delta: '−0,2 pts', tono: 'mal'}]},
+          {span: 7, tipo: 'linea', t: 'Quiadsa Hydro se vende más rápido de lo que se fabrica', s: 'Toneladas por semana · lo vendido frente a lo fabricado', cats: ['S40','S41','S42','S43','S44','S45','S46','S47','S48','S49','S50'],
+            series: [{n: 'Vendido', v: [41,43,44,46,45,48,50,52,51,55,57]}, {n: 'Fabricado', v: [44,44,45,45,46,46,47,47,46,47,48], estilo: 'puntos'}], lineas: [{v: 48, t: 'Capacidad con 2 turnos · 48 t', izq: 1}], fmt: v => K.num(v, 0) + ' t', min: 36, max: 60, ultima: true}]},
+        {v: [
+          {span: 7, tipo: 'calor', t: 'Rendimiento por máquina y semana', s: 'Verde a partir del 80 %, rojo por debajo del 70 %', filas: ['Línea 1 · cartuchos', 'Línea 2 · cartuchos', 'Mezclador 1', 'Mezclador 2', 'Mezclador 3', 'Aerosoles', 'Paletizado'],
+            cols: ['S43','S44','S45','S46','S47','S48','S49','S50'], v: [[80,82,79,83,84,81,82,82],[78,80,81,79,77,80,81,80],[84,85,86,84,87,85,86,86],[83,82,84,85,83,84,85,84],[74,72,71,69,70,66,67,68],[82,83,85,84,82,84,85,84],[90,89,92,91,90,92,91,91]], umbral: [70, 80], total: [81,80,85,84,70,84,91], fmt: v => K.num(v, 0), fmtTotal: v => K.num(v, 0) + ' %', totalT: 'Media'},
+          {span: 5, tipo: 'barras', t: 'Días de stock por familia', s: 'Cuántos días de venta cubre el stock · objetivo 25', items: [['Productos para la madera', 38], ['Siliconas', 31], ['Espuma de poliuretano', 26], ['Adhesivos de montaje', 24], ['Anclajes químicos', 22], ['Sellado y pegado MS', 19], ['Quiadsa Hydro', 4]].map(([n, v]) => ({n, v, c: v < 8 ? '#b8432f' : v < 20 ? '#c08a1e' : null, cv: v < 8 ? '#b8432f' : null})), fmt: v => v + ' días'}]}]}
+  ]
+});
+</script>
+</body></html>

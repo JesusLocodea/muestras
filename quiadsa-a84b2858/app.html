@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiadsa Planta · app · Quiadsa</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-app.js"></script>
+<style>
+.ens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ens .ca-card{padding:18px 20px}
+.ens .v{font-size:30px;letter-spacing:-.04em;margin:8px 0 10px}
+.rng{height:8px;border-radius:99px;background:#f0ebe5;position:relative}
+.rng b{position:absolute;top:0;bottom:0;background:#cfe6d7;border-radius:99px}.rng i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#1b1816}
+.firma{height:120px;border-radius:18px;background:#f6f2ed;touch-action:none;width:100%;display:block}
+.tree{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:6px;align-items:start}
+.tree .n{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 0 0 1px rgba(27,24,22,.05);margin-bottom:10px;font-size:14.5px}
+.tree .n.on{box-shadow:0 0 0 2px var(--m)}.tree .ar{display:grid;place-items:center;height:60px;color:#a39b92}
+.semana{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.semana div{background:#f6f2ed;border-radius:16px;padding:12px;font-size:13px;min-height:92px}
+.semana div.hoy{background:#fff;box-shadow:0 0 0 2px var(--m)}
+.semana b{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.semana span{display:block;background:#fff;border-radius:8px;padding:3px 8px;margin-top:4px;font-size:12px}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap" style="max-width:1400px">
+  <div class="row sp" style="align-items:flex-end;margin-bottom:28px;gap:24px">
+    <div class="sec-h left" style="margin:0">
+      <span class="chip">Power Apps · app de planta</span>
+      <h2>Una app para la planta, con vuestra marca.</h2>
+      <p class="lead">Calidad y lotes es la vuestra, hecha a medida. Mantenimiento y personas (fichajes y vacaciones) son apps de nuestro catálogo que ya funcionan en otras empresas: las vestimos con vuestro logo y vuestros colores y las conectamos a vuestros datos.</p>
+    </div>
+    <button class="btn s sm noprint" id="reset">Dejar como al principio</button>
+  </div>
+  <div id="app" data-captura></div>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card sand"><h4>Calidad y lotes · a medida</h4><p class="mut" style="margin-top:8px">El laboratorio mete los ensayos, la app los compara con la especificación y no deja liberar un lote fuera de rango. Cada firma queda registrada para la auditoría de la ISO 9001.</p></div>
+    <div class="card sand"><h4>Mantenimiento · del catálogo</h4><p class="mut" style="margin-top:8px">Quien ve una avería la avisa con una foto desde la tablet o el móvil. Mantenimiento la recibe, la cierra y cada máquina guarda su historial y sus revisiones.</p></div>
+    <div class="card sand"><h4>Personas · del catálogo</h4><p class="mut" style="margin-top:8px">Fichar, pedir vacaciones y ver quién está en cada turno. Cumple el registro de jornada que exige la ley y el responsable aprueba desde Teams.</p></div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('app');
+const st = K.store('app2', {lotes: LOTES, nc: [
+  {id: 'NC-26-118', f: '2026-12-02', lote: '26-1202-HYD', tipo: 'Interna', causa: 'Viscosidad fuera de rango', desc: 'Viscosidad de 655 Pa·s, por encima del máximo. Se retiene el lote y se repite la medida con muestra nueva.', resp: 'Laura Méndez', estado: 'Abierta'},
+  {id: 'NC-26-117', f: '2026-11-29', lote: '26-1127-TUR', tipo: 'Proveedor', causa: 'Cartucho defectuoso', desc: 'Cartuchos con la rosca de la boquilla deformada en un palé del proveedor de envases.', resp: 'Marcos Gil', estado: 'En curso'},
+  {id: 'NC-26-115', f: '2026-11-24', lote: '26-1120-SEL', tipo: 'Cliente', causa: 'Reclamación de cliente', desc: 'Un almacén indica que el sellador tarda en formar piel con frío. Se envían recomendaciones de uso.', resp: 'Laura Méndez', estado: 'Cerrada'}],
+  av: [
+    {id: 'AV-412', maq: 'Mezclador 3', t: 'Limpieza larga tras el cambio de color', prio: 'Alta', estado: 'En curso', quien: 'Rubén Ortega', cuando: 'hoy, 9:12'},
+    {id: 'AV-411', maq: 'Línea 2 · cartuchos', t: 'La boquilladora se atasca cada 40 minutos', prio: 'Media', estado: 'Nueva', quien: 'Sin asignar', cuando: 'hoy, 8:05'},
+    {id: 'AV-409', maq: 'Báscula 2 del laboratorio', t: 'Pide calibración (aviso automático)', prio: 'Media', estado: 'Nueva', quien: 'Sin asignar', cuando: 'ayer, 17:40'},
+    {id: 'AV-404', maq: 'Carretilla 3', t: 'Revisión de batería', prio: 'Baja', estado: 'Hecha', quien: 'Rubén Ortega', cuando: 'lunes'}],
+  vac: [{n: 'Sergio Ramos', d: '22 al 26 de diciembre', dias: 5, puesto: 'Mezcladores · turno de tarde', ok: null}, {n: 'Elena Prieto', d: '2 de enero', dias: 1, puesto: 'Laboratorio', ok: null}]});
+let D = st.get();
+const prod = r => CATALOGO.find(p => p.ref === r) || {n: r};
+const tg = e => `<span class="ca-tag ${({Liberado: 'ok', Cuarentena: 'av', Retenido: 'mal', Abierta: 'mal', 'En curso': 'av', Cerrada: 'ok', Nueva: 'mal', Hecha: 'ok', Alta: 'mal', Media: 'av', Baja: ''})[e] || ''}">${e}</span>`;
+const NOM = {visc: 'Viscosidad', dens: 'Densidad', piel: 'Formación de piel', ext: 'Extrusión'};
+const guardar = () => st.set(D), ico = K.capp.ico;
+const ESPP = {'HYD-R50': {visc: [480, 620, 'Pa·s'], dens: [1.27, 1.36, 'g/ml'], piel: [60, 90, 'min'], ext: [0, 0, '']}};
+function ensayo(k, v, ref){ const [a, b, u] = (ESPP[ref] || ESPEC)[k]; if (v == null) return {ok: null, html: '<div class="v" style="color:#a39b92">—</div><div class="small mut">No aplica a este producto</div>'};
+  const ok = v >= a && v <= b, lo = a - (b - a) * .6, hi = b + (b - a) * .6, X = x => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100)), d = k === 'dens' ? 2 : 0;
+  return {ok, html: `<div class="v" style="color:${ok ? 'inherit' : '#b8432f'}">${K.num(v, d)} <small style="font-size:14px;color:#7a736c">${u}</small></div><div class="rng"><b style="left:${X(a)}%;right:${100 - X(b)}%"></b><i style="left:${X(v)}%"></i></div><div class="small mut" style="margin-top:8px">Especificación ${K.num(a, d)} a ${K.num(b, d)}</div>`}; }
+
+let app;
+const V = {};
+V.hoy = m => {
+  const c = e => D.lotes.filter(l => l.estado === e).length, abiertas = D.nc.filter(n => n.estado !== 'Cerrada').length;
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Buenos días, Laura.</h1><p class="ca-sub">Jueves 3 de diciembre · turno de mañana · 14 personas en planta</p></div><div class="row" style="gap:10px"><button class="ca-btn bl" data-ir="traza">Buscar un lote ${ico('flecha', 16)}</button><button class="ca-btn" data-ir="nc">${ico('mas', 18)} Nueva no conformidad</button></div></div>
+  <div class="ca-kpis">${K.capp.kpi('reloj', 'En cuarentena', c('Cuarentena'), 'esperan ensayo o tu firma')}${K.capp.kpi('aviso', 'Retenidos', c('Retenido'), 'no se pueden expedir', c('Retenido') ? 'mal' : '')}${K.capp.kpi('check', 'Liberados esta semana', c('Liberado') + 21, 'listos para expedir')}${K.capp.kpi('escudo', 'No conformidades', abiertas, 'abiertas, con responsable')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.25fr 1fr">
+    <div class="ca-card"><h3>Necesita tu atención. <small>${D.lotes.filter(l => l.estado !== 'Liberado').length + 2} cosas</small></h3><div class="ca-items">
+      ${D.lotes.filter(l => l.estado !== 'Liberado').map(l => K.capp.item({cls: l.estado === 'Retenido' ? 'mal' : 'av', ico: l.estado === 'Retenido' ? 'aviso' : 'matraz', t: `${l.lote} · ${prod(l.ref).n}`, s: l.estado === 'Retenido' ? 'Retenido: la viscosidad está fuera de especificación · 31 pedidos esperan' : 'En cuarentena: los ensayos están bien y falta tu firma', go: l.estado === 'Retenido' ? 'Revisar' : 'Firmar', data: `data-lote="${l.lote}"`})).join('')}
+      ${K.capp.item({cls: 'av', ico: 'llave', t: 'Báscula 2 del laboratorio', s: 'Pide calibración: hasta entonces, pesa en la báscula 1', go: 'Avisar', data: 'data-ir="mant"'})}
+      ${K.capp.item({ico: 'personas', t: 'Dos vacaciones por aprobar', s: 'Sergio Ramos (22 al 26 de diciembre) y Elena Prieto (2 de enero)', go: 'Aprobar', data: 'data-ir="personas"'})}
+    </div></div>
+    <div class="ca-card"><h3>La planta ahora. <small>rendimiento de cada máquina</small></h3>
+      ${[['Línea 1 · cartuchos', 82, 'En marcha · Invisible 290 ml'], ['Línea 2 · cartuchos', 80, 'En marcha · Turbo 290 ml'], ['Mezclador 1', 86, 'En marcha · Sella+'], ['Mezclador 3', 68, 'Limpieza larga · aviso AV-412'], ['Aerosoles', 84, 'En marcha · espuma 750 ml'], ['Paletizado', 91, 'En marcha']].map(([n, v, s]) => `<div style="display:grid;grid-template-columns:1fr 150px 46px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #f3eee8"><div><div style="font-size:15px">${n}</div><div class="small mut">${s}</div></div><div class="ca-bar"><i style="width:${v}%;${v < 70 ? 'background:#b8432f' : ''}"></i></div><div style="text-align:right;font-size:15px;${v < 70 ? 'color:#b8432f' : ''}">${v} %</div></div>`).join('')}
+    </div>
+  </div>`;
+  K.$$('[data-lote]', m).forEach(x => x.onclick = () => app.ir('lote', x.dataset.lote));
+  K.$$('[data-ir]', m).forEach(x => x.onclick = () => app.ir(x.dataset.ir));
+};
+V.lotes = m => {
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Lotes.</h1><p class="ca-sub">Lo fabricado esta semana y su estado de calidad</p></div><div class="ca-seg" id="flt"><button class="on" data-e="">Todos</button><button data-e="Cuarentena">Cuarentena</button><button data-e="Retenido">Retenidos</button><button data-e="Liberado">Liberados</button></div></div>
+  <div class="ca-card" style="padding:12px 14px"><table class="ca-tbl"><thead><tr><th>Lote</th><th>Producto</th><th>Línea</th><th>Fecha</th><th class="n">Unidades</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+  const fill = e => { K.$('#tb', m).innerHTML = D.lotes.filter(l => !e || l.estado === e).map(l => `<tr class="cl" data-lote="${l.lote}"><td><b style="font-weight:500">${l.lote}</b></td><td>${prod(l.ref).n}</td><td>${l.linea}</td><td>${K.fecha(l.fecha)}</td><td class="n">${K.num(l.uds)}</td><td>${tg(l.estado)}</td></tr>`).join(''); K.$$('[data-lote]', m).forEach(x => x.onclick = () => app.ir('lote', x.dataset.lote)); };
+  K.$$('#flt button', m).forEach(b => b.onclick = () => { K.$$('#flt button', m).forEach(x => x.classList.toggle('on', x === b)); fill(b.dataset.e); }); fill('');
+};
+V.lote = (m, a) => {
+  const l = D.lotes.find(x => x.lote === a.arg) || D.lotes.find(x => x.estado === 'Retenido') || D.lotes[0], p = prod(l.ref), es = Object.keys(ESPEC).map(k => [k, ensayo(k, l.ens[k], l.ref)]), fuera = es.filter(([, e]) => e.ok === false);
+  m.innerHTML = `<button class="ca-btn bl sm" id="back">← Lotes</button>
+  <div class="ca-head" style="margin-top:14px"><div><h1 class="ca-h1">${l.lote}.</h1><p class="ca-sub">${p.n} · ${p.base || ''} · ${l.linea} · ${K.num(l.kg)} kg · ${K.num(l.uds)} unidades</p></div>${tg(l.estado)}</div>
+  <div class="ens">${es.map(([k, e]) => `<div class="ca-card"><div class="small mut">${NOM[k]}</div>${e.html}</div>`).join('')}</div>
+  ${fuera.length ? `<div class="ca-card" style="margin-top:14px;background:#fbefec;box-shadow:none;display:flex;gap:14px;align-items:center"><span style="color:#b8432f">${ico('aviso', 24)}</span><div><b style="font-weight:500;color:#b8432f">${fuera.map(([k]) => NOM[k]).join(' y ')} fuera de especificación.</b> <span class="mut">La app no deja liberar el lote. Repite el ensayo con una muestra nueva o abre una no conformidad.</span></div></div>` : ''}
+  <div class="ca-grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+    <div class="ca-card"><h3>Comprobaciones.</h3>${['Muestra de retención guardada y etiquetada', 'Etiqueta del envase legible y con lote', 'Peso de 10 envases dentro de tolerancia', 'Palé montado según la ficha logística'].map((t, i) => K.capp.chk(t, l.estado === 'Liberado' || i < 2)).join('')}</div>
+    <div class="ca-card"><h3>Firma de liberación.</h3><p class="small mut" style="margin:-6px 0 12px">Firma con el dedo. Se guarda con tu nombre, la fecha y la hora.</p><canvas class="firma" id="firma"></canvas>
+      <div class="row" style="margin-top:14px;gap:10px"><button class="ca-btn" id="liberar" ${fuera.length || l.estado === 'Liberado' ? 'disabled' : ''}>${ico('check', 18)} Liberar lote</button><button class="ca-btn bl" id="retener">Retener y abrir no conformidad</button></div></div>
+  </div>`;
+  K.capp.activarChk(m); K.$('#back', m).onclick = () => app.ir('lotes');
+  const cv = K.$('#firma', m), x = cv.getContext('2d'); cv.width = cv.clientWidth; cv.height = 120; x.lineWidth = 2.4; x.lineCap = 'round'; let d = false, fir = false;
+  cv.onpointerdown = e => { d = true; x.beginPath(); x.moveTo(e.offsetX, e.offsetY); }; cv.onpointermove = e => { if (d) { x.lineTo(e.offsetX, e.offsetY); x.stroke(); fir = true; } }; cv.onpointerup = () => d = false;
+  K.$('#liberar', m).onclick = () => { if (!fir) { K.toast('Falta la firma'); return; } l.estado = 'Liberado'; guardar(); K.toast('Lote ' + l.lote + ' liberado. Expediciones lo ve en Teams'); app.ir('lote', l.lote); };
+  K.$('#retener', m).onclick = () => { l.estado = 'Retenido'; D.nc.unshift({id: 'NC-26-' + (119 + D.nc.length), f: K.hoy(), lote: l.lote, tipo: 'Interna', causa: 'Pendiente de análisis', desc: 'Lote retenido desde la ficha de lote.', resp: 'Laura Méndez', estado: 'Abierta'}); guardar(); K.toast('Lote retenido. No conformidad abierta y producción avisada'); app.ir('lote', l.lote); };
+};
+V.traza = (m, a) => {
+  const l = D.lotes.find(x => x.lote === (a.arg || '26-1127-TUR')) || D.lotes[0], peds = PEDIDOS.filter(p => p.lote === l.lote);
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Trazabilidad.</h1><p class="ca-sub">De la materia prima al cliente, en un solo vistazo</p></div><select id="sl" class="ca-fld" style="font:inherit;font-size:15px;border:0;border-radius:999px;padding:12px 18px;background:#fff;box-shadow:0 0 0 1px rgba(27,24,22,.08)">${D.lotes.map(x => `<option ${x.lote === l.lote ? 'selected' : ''}>${x.lote}</option>`).join('')}</select></div>
+  <div class="tree"><div><div class="small mut" style="margin-bottom:10px">Materias primas</div>${l.mp.map(x => `<div class="n">${x.split(' · ')[0]}<div class="small mut">Lote del proveedor ${x.split(' · ')[1]}</div></div>`).join('')}</div><div class="ar">${ico('flecha', 26)}</div>
+  <div><div class="small mut" style="margin-bottom:10px">Lote fabricado</div><div class="n on"><b style="font-weight:500;font-size:17px">${l.lote}</b><div class="small mut" style="margin:4px 0 10px">${prod(l.ref).n} · ${K.num(l.uds)} unidades · ${K.fecha(l.fecha)}</div>${tg(l.estado)}</div></div><div class="ar">${ico('flecha', 26)}</div>
+  <div><div class="small mut" style="margin-bottom:10px">Pedidos y clientes</div>${peds.length ? peds.map(p => `<div class="n"><b style="font-weight:500">${p.p}</b> · ${K.num(p.uds)} unidades<div class="small mut">${CLIENTES[p.c].c} · ${K.fecha(p.f)}</div></div>`).join('') : '<div class="n mut">Todavía no ha salido ningún pedido de este lote</div>'}</div></div>
+  ${peds.length ? `<div class="row" style="margin-top:8px"><button class="ca-btn" id="aviso">Preparar aviso a estos ${peds.length} clientes</button></div>` : ''}`;
+  K.$('#sl', m).onchange = e => app.ir('traza', e.target.value);
+  const b = K.$('#aviso', m); if (b) b.onclick = () => K.toast('Borrador de correo preparado para ' + peds.length + ' clientes (demostración)');
+};
+V.nc = m => {
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">No conformidades.</h1><p class="ca-sub">Cada una con su lote, su responsable y su acción correctiva</p></div><button class="ca-btn" id="nueva">${ico('mas', 18)} Nueva</button></div>
+  <div class="ca-grid">${D.nc.map(n => `<div class="ca-card"><div class="row sp"><div class="row" style="gap:10px"><b style="font-weight:500;font-size:17px">${n.id}</b><span class="ca-tag">${n.tipo}</span>${tg(n.estado)}</div><span class="small mut">${K.fecha(n.f, {day: 'numeric', month: 'long'})} · lote ${n.lote}</span></div><p style="margin:12px 0 0;font-size:15px"><b style="font-weight:500">${K.esc(n.causa)}.</b> <span class="mut">${K.esc(n.desc)}</span></p><div class="row sp" style="margin-top:14px"><span class="row small mut" style="gap:10px"><span class="ca-av" style="width:32px;height:32px;font-size:11px">${K.ini(n.resp)}</span>${K.esc(n.resp)}</span>${n.estado !== 'Cerrada' ? `<button class="ca-btn bl sm" data-cerrar="${n.id}">Cerrar con acción correctiva</button>` : ''}</div></div>`).join('')}</div>`;
+  K.$$('[data-cerrar]', m).forEach(b => b.onclick = () => { const n = D.nc.find(x => x.id === b.dataset.cerrar); n.estado = 'Cerrada'; guardar(); K.toast(n.id + ' cerrada y guardada en el registro de la ISO 9001'); app.ir('nc'); });
+  K.$('#nueva', m).onclick = () => { D.nc.unshift({id: 'NC-26-' + (119 + D.nc.length), f: K.hoy(), lote: D.lotes[0].lote, tipo: 'Interna', causa: 'Etiquetado o lote ilegible', desc: 'Abierta desde la tablet del laboratorio.', resp: 'Laura Méndez', estado: 'Abierta'}); guardar(); K.toast('No conformidad abierta. Aviso enviado al canal de Calidad en Teams'); app.ir('nc'); };
+};
+V.mant = m => {
+  const ab = D.av.filter(a => a.estado !== 'Hecha');
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Mantenimiento.</h1><p class="ca-sub">Avisos de avería y revisiones de cada máquina</p></div><button class="ca-btn" id="nuevo">${ico('foto', 18)} Avisar de una avería</button></div>
+  <div class="ca-kpis">${K.capp.kpi('aviso', 'Avisos abiertos', ab.length, ab.filter(a => a.prio === 'Alta').length + ' de prioridad alta', ab.some(a => a.prio === 'Alta') ? 'mal' : '')}${K.capp.kpi('reloj', 'Tiempo de respuesta', '22 <small>min</small>', 'media de este mes')}${K.capp.kpi('llave', 'Revisiones de la semana', '7 <small>de 9</small>', 'faltan carretilla 1 y aerosoles')}${K.capp.kpi('fabrica', 'Horas de paro', '11,5 <small>h</small>', '−3 h frente a noviembre')}</div>
+  <div class="ca-grid" style="grid-template-columns:1.55fr 1fr">
+    <div class="ca-card"><h3>Avisos. <small>de más a menos urgente</small></h3><table class="ca-tbl"><thead><tr><th>Máquina</th><th>Qué pasa</th><th>Prioridad</th><th>Quién</th><th>Estado</th></tr></thead><tbody>${D.av.map(a => `<tr><td><b style="font-weight:500">${a.maq}</b><div class="small mut">${a.id} · ${a.cuando}</div></td><td>${a.t}</td><td>${tg(a.prio)}</td><td>${a.quien}</td><td>${a.estado === 'Nueva' ? `<button class="ca-btn sm ac" data-coger="${a.id}">Me lo quedo</button>` : tg(a.estado)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="ca-hero"><div class="ey">Ahora en curso</div><h2>Mezclador 3.</h2><div class="mt"><span>AV-412</span><span>Rubén Ortega</span><span>desde las 9:12</span></div>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;margin:18px 0">Limpieza larga tras el cambio de color. Es la tercera esta semana: el historial apunta a la válvula de descarga.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">${[['3', 'limpiezas largas esta semana'], ['68 %', 'rendimiento hoy'], ['2 h 10', 'de paro acumulado']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px"><div style="font-size:26px;letter-spacing:-.04em">${a}</div><div style="font-size:12px;color:rgba(255,255,255,.6)">${b}</div></div>`).join('')}</div>
+      <div class="row" style="gap:10px"><button class="ca-btn ac" id="cerrar">${ico('check', 18)} Cerrar aviso</button><button class="ca-btn bl">${ico('doc', 18)} Historial</button></div></div>
+  </div>`;
+  K.$$('[data-coger]', m).forEach(b => b.onclick = () => { const a = D.av.find(x => x.id === b.dataset.coger); a.estado = 'En curso'; a.quien = 'Laura Méndez'; guardar(); K.toast(a.id + ' asignado'); app.ir('mant'); });
+  K.$('#nuevo', m).onclick = () => { D.av.unshift({id: 'AV-' + (413 + D.av.length), maq: 'Línea 1 · cartuchos', t: 'Ruido en el motor de la cinta (con foto)', prio: 'Media', estado: 'Nueva', quien: 'Sin asignar', cuando: 'ahora'}); guardar(); K.toast('Aviso enviado a mantenimiento con la foto'); app.ir('mant'); };
+  K.$('#cerrar', m).onclick = () => { const a = D.av.find(x => x.id === 'AV-412'); a.estado = 'Hecha'; guardar(); K.toast('AV-412 cerrado. Mezclador 3 en marcha'); app.ir('mant'); };
+};
+V.personas = m => {
+  m.innerHTML = `<div class="ca-head"><div><h1 class="ca-h1">Personas.</h1><p class="ca-sub">Tu jornada, tu equipo y las vacaciones de calidad</p></div><div class="ca-seg"><button class="on">Mi equipo</button><button>Mis fichajes</button><button>Calendario</button></div></div>
+  <div class="ca-grid" style="grid-template-columns:1.1fr 1fr">
+    <div class="ca-hero" style="display:flex;flex-direction:column"><div class="ey">Estás trabajando</div><h2>4 h 12 min.</h2><div class="mt"><span>Entrada a las 6:58</span><span>Planta de Meco</span><span>Turno de mañana</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding-top:26px"><button class="ca-btn bl xl" id="pausa">${ico('taza', 26)} Descanso</button><button class="ca-btn ac xl" id="salida">${ico('salir', 26)} Fichar salida</button></div></div>
+    <div class="ca-card"><h3>Vacaciones por aprobar. <small>${D.vac.filter(v => v.ok == null).length} pendientes</small></h3>${D.vac.map((v, i) => `<div style="display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #f3eee8"><span class="ca-av">${K.ini(v.n)}</span><div><b style="font-weight:500">${v.n}</b><div class="small mut">${v.d} · ${v.dias} ${v.dias > 1 ? 'días' : 'día'} · ${v.puesto}</div></div>${v.ok == null ? `<div class="row" style="gap:6px"><button class="ca-btn sm bl" data-no="${i}">No</button><button class="ca-btn sm" data-si="${i}">Aprobar</button></div>` : `<span class="ca-tag ${v.ok ? 'ok' : 'mal'}">${v.ok ? 'Aprobadas' : 'Rechazadas'}</span>`}</div>`).join('')}
+      <div class="small mut" style="margin-top:12px">Del 22 al 26 de diciembre quedan 2 personas en el turno de tarde de mezcladores: el mínimo son 2.</div></div>
+  </div>
+  <div class="ca-card" style="margin-top:16px"><h3>Quién está esta semana. <small>laboratorio y calidad</small></h3><div class="semana">${[['Lunes 30', ['Laura · mañana', 'Elena · mañana', 'Marcos · tarde']], ['Martes 1', ['Laura · mañana', 'Elena · mañana', 'Marcos · tarde']], ['Miércoles 2', ['Laura · mañana', 'Marcos · tarde', 'Elena · médico']], ['Jueves 3', ['Laura · mañana', 'Elena · mañana', 'Marcos · tarde']], ['Viernes 4', ['Laura · mañana', 'Elena · formación', 'Marcos · tarde']]].map(([d, l], i) => `<div class="${i === 3 ? 'hoy' : ''}"><b>${d}</b>${l.map(x => `<span>${x}</span>`).join('')}</div>`).join('')}</div></div>`;
+  K.$$('[data-si]', m).forEach(b => b.onclick = () => { D.vac[b.dataset.si].ok = true; guardar(); K.toast('Vacaciones aprobadas. Le llega aviso por Teams'); app.ir('personas'); });
+  K.$$('[data-no]', m).forEach(b => b.onclick = () => { D.vac[b.dataset.no].ok = false; guardar(); K.toast('Vacaciones rechazadas. Se le pide otra fecha'); app.ir('personas'); });
+  K.$('#salida', m).onclick = () => K.toast('Salida fichada a las 11:10. Jornada de 4 h 12 min');
+  K.$('#pausa', m).onclick = () => K.toast('Descanso iniciado. Te avisamos a los 15 minutos');
+};
+app = K.capp.shell('#app', {usuario: {n: 'Laura Méndez', rol: 'Calidad · planta de Meco'}, inicio: 'hoy', padre: {lote: 'lotes'},
+  modulos: [{id: 'hoy', t: 'Hoy', ico: 'hoy'}, {id: 'lotes', t: 'Lotes', ico: 'matraz', aviso: 2}, {id: 'traza', t: 'Trazabilidad', ico: 'ruta'}, {id: 'nc', t: 'No conformidades', ico: 'escudo'}, {id: 'mant', t: 'Mantenimiento', ico: 'llave', aviso: 2}, {id: 'personas', t: 'Personas', ico: 'personas'}, {id: 'lote', t: 'Lote', oculto: 1}],
+  pintar(id, m, a){ (V[id] || V.hoy)(m, a); }});
+
+K.$('#reset').onclick = () => { D = st.reset(); app.ir('hoy'); K.toast('Datos como al principio'); };
+</script>
+</body></html>

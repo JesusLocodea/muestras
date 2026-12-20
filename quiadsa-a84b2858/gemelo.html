@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemelo digital · Quiadsa</title>
+<link rel="stylesheet" href="kit/kit.css">
+<script src="empresa.js"></script><script src="kit/kit.js"></script><script src="kit/kit-pro.js"></script>
+<style>
+.sim{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;background:#fff;border-radius:var(--rw);box-shadow:var(--sh-lift);overflow:hidden}
+.ctl{background:var(--pan2);border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.ctl label .v{color:var(--ink);font-weight:600}
+.ctl input[type=range]{min-height:0;padding:0;box-shadow:none;accent-color:var(--m);background:none}
+.ctl .row label{flex-direction:row}
+.stage{padding:20px;display:flex;flex-direction:column;gap:16px}
+.flujo{position:relative;height:250px;border-radius:var(--rc);background:var(--g-noche);overflow:hidden}
+.flujo svg{position:absolute;inset:0;width:100%;height:100%}
+.escen{display:flex;flex-wrap:wrap;gap:8px}
+.escen button{border:0;background:var(--ms);color:var(--mt);font:500 13.5px var(--font),sans-serif;padding:8px 13px;border-radius:var(--rb);cursor:pointer}
+.escen button.on{background:var(--ink);color:#fff}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kp .kpi{padding:14px 16px}.kp .kpi .v{font-size:26px}
+.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.charts .card{padding:16px}.charts .fig{height:200px;position:relative}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;margin-top:24px;align-items:start}
+.ask .chat{height:520px}
+@media(max-width:1000px){.sim,.ask,.charts{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,1fr)}.ctl{border-right:0;border-bottom:1px solid var(--line)}}
+</style></head>
+<body>
+<div id="nav"></div>
+<section class="band" style="padding-top:40px">
+<div class="wrap">
+  <div class="sec-h left" style="margin-bottom:28px">
+    <span class="chip">La propuesta loca · gemelo digital con IA</span>
+    <h2>Probad el futuro antes de vivirlo.</h2>
+    <p class="lead">Una copia de la fábrica en el ordenador. Mueve la demanda, los turnos o la velocidad de las líneas y mira qué pasa con el stock y los pedidos en las próximas cuatro semanas. O pregúntaselo a Claude con tus palabras.</p>
+  </div>
+  <div class="sim" data-captura>
+    <aside class="ctl">
+      <div><div class="small mut" style="margin-bottom:8px">Escenarios</div><div class="escen" id="esc"></div></div>
+      <label>Demanda semanal <span class="v" id="o-dem"></span><input type="range" id="dem" min="80" max="200" step="5"></label>
+      <label>Turnos en mezcla y envasado <span class="v" id="o-tur"></span><input type="range" id="tur" min="1" max="3" step="1"></label>
+      <label>Velocidad de las líneas de cartuchos <span class="v" id="o-vel"></span><input type="range" id="vel" min="30" max="60" step="1"></label>
+      <label>Tamaño de lote de mezcla <span class="v" id="o-lot"></span><input type="range" id="lot" min="2" max="6" step=".5"></label>
+      <label>Días de cuarentena en laboratorio <span class="v" id="o-cua"></span><input type="range" id="cua" min="0" max="3" step="1"></label>
+      <label class="check" style="flex-direction:row;color:var(--ink);font-weight:400"><input type="checkbox" id="ave"> Mezclador 3 averiado</label>
+      <label class="check" style="flex-direction:row;color:var(--ink);font-weight:400"><input type="checkbox" id="sab"> Sábados en envasado</label>
+      <p class="demo-note" style="margin-top:auto">Modelo de demostración con capacidades orientativas. En el proyecto real se calibra con vuestros partes de producción.</p>
+    </aside>
+    <div class="stage">
+      <div class="flujo"><svg id="fsvg"></svg></div>
+      <div class="kp" id="kp"></div>
+      <div class="charts">
+        <div class="st"><h4 id="h-stock" style="font-size:16px"></h4><div class="sub">Toneladas de producto terminado al final de cada día, las próximas 4 semanas · punteado: lo que pasaría sin cambiar nada</div><div id="c-stock" style="min-height:230px"></div></div>
+        <div class="st"><h4 id="h-uso" style="font-size:16px"></h4><div class="sub">Cuánto de su capacidad usa cada etapa · por encima del 92 % la etapa ya no da más</div><div id="c-uso" style="margin-top:10px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ask">
+    <div id="chat"></div>
+    <div class="stack" style="gap:16px">
+      <div class="card"><h4>Cómo responde Claude</h4><p class="mut" style="margin-top:8px">No adivina: lanza el simulador con los cambios que describes, compara con la situación de hoy y te explica el resultado. Los controles de arriba se mueven solos para que veas qué ha probado.</p></div>
+      <div class="card sand"><h4>Con vuestros datos reales</h4><p class="mut" style="margin-top:8px">El gemelo se alimenta de los partes de fabricación, del stock y de la cartera de pedidos. Sirve para preparar la campaña de primavera, decidir un tercer turno o explicar al consejo por qué hace falta otra línea.</p></div>
+      <div class="card sand"><h4>Y el siguiente paso</h4><p class="mut" style="margin-top:8px">Conectado al modelo 3D de la planta, el mismo escenario se ve en las máquinas: qué línea se satura y dónde se acumulan los palés.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+<div id="foot"></div>
+<script>
+K.boot('sim');
+const BASE = {dem: 125, tur: 2, vel: 42, lot: 4, cua: 1, ave: false, sab: false};
+const ESC = [
+  ['Hoy', {}],
+  ['Campaña de primavera', {dem: 165}],
+  ['Avería del mezclador 3', {ave: true}],
+  ['Primavera con tercer turno', {dem: 165, tur: 3}],
+  ['Primavera con sábados', {dem: 165, sab: true}],
+  ['Lotes de 6 t', {lot: 6}]
+];
+let P = {...BASE};
+const ids = ['dem', 'tur', 'vel', 'lot', 'cua'];
+// Simulación por días laborables (20 días = 4 semanas)
+function simular(p){
+  const h = 7.5 * p.tur, mez = (p.ave ? 2 : 3) * (h / 3.5) * p.lot * .85;
+  const env = 2 * p.vel * 60 * h * .44 / 1000 * .85;
+  const lab = p.tur * 5 * p.lot * (p.cua === 0 ? 1.25 : 1);
+  const exp = 9 * 12;
+  const cap = {Mezcla: mez, Envasado: env, Laboratorio: lab, Expedición: exp};
+  const diaD = p.dem / 5, obj = diaD * 4.5;
+  let stock = 112, pend = 0, serv = 0, pedT = 0, cola = [], prodT = 0, extra = 0; const serie = [], uso = {Mezcla: 0, Envasado: 0, Laboratorio: 0, Expedición: 0};
+  for (let d = 0; d < 20; d++) {
+    const sab = p.sab && d % 5 === 4 ? env * .45 : 0;
+    const quiere = Math.max(0, diaD + (obj - stock) * .35);
+    const prod = Math.min(quiere, mez, env + sab, lab);
+    if (sab && prod > Math.min(quiere, mez, env, lab)) extra += 7.5 * 2;
+    cola.push(prod); const libre = cola.length > p.cua ? cola.shift() : 0;
+    stock += libre; prodT += prod;
+    const pide = diaD * (1 + .12 * Math.sin(d * 1.3)), sale = Math.min(pide, stock, exp);
+    stock -= sale; serv += sale; pedT += pide; pend += pide - sale;
+    uso.Mezcla += prod / mez; uso.Envasado += prod / (env + (p.sab && d % 5 === 4 ? env * .45 : 0)); uso.Laboratorio += prod / lab; uso.Expedición += sale / exp;
+    serie.push(Math.round(stock * 10) / 10);
+  }
+  Object.keys(uso).forEach(k => uso[k] = Math.min(100, uso[k] / 20 * 100));
+  const cuello = Object.entries(cap).filter(([k]) => k !== 'Expedición').sort((a, b) => a[1] - b[1])[0][0];
+  return {cap, uso, serie, servido: serv / pedT * 100, prodSem: prodT / 4, cobertura: stock / diaD, cuello, extra, pend, stockFin: stock, minStock: Math.min(...serie)};
+}
+const base = simular(BASE);
+function pintar(){
+  ids.forEach(k => { K.$('#' + k).value = P[k]; }); K.$('#ave').checked = P.ave; K.$('#sab').checked = P.sab;
+  K.$('#o-dem').textContent = P.dem + ' t'; K.$('#o-tur').textContent = P.tur + (P.tur === 1 ? ' turno' : ' turnos'); K.$('#o-vel').textContent = P.vel + ' cartuchos/min'; K.$('#o-lot').textContent = K.num(P.lot, 1) + ' t'; K.$('#o-cua').textContent = P.cua + (P.cua === 1 ? ' día' : ' días');
+  const r = simular(P), dif = (a, b, u, d = 1, inv) => { const x = a - b; if (Math.abs(x) < .05) return '<span class="d">igual que hoy</span>'; const bien = inv ? x < 0 : x > 0; return `<span class="d ${bien ? 'up' : 'down'}">${x > 0 ? '▲' : '▼'} ${K.num(Math.abs(x), d)} ${u} frente a hoy</span>`; };
+  K.$('#kp').innerHTML = [
+    ['Pedidos servidos a tiempo', K.pct(r.servido), dif(r.servido, base.servido, 'puntos')],
+    ['Producción semanal', K.num(r.prodSem, 0) + ' t', dif(r.prodSem, base.prodSem, 't', 0)],
+    ['Stock al final', K.num(r.cobertura, 1) + ' días', dif(r.cobertura, base.cobertura, 'días')],
+    ['Cuello de botella', r.cuello, `<span class="d">${K.num(r.uso[r.cuello], 0)} % de su capacidad</span>`]
+  ].map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${d}</div>`).join('');
+  const lab = Array.from({length: 20}, (_, i) => 'S' + (Math.floor(i / 5) + 1) + ' ' + ['L', 'M', 'X', 'J', 'V'][i % 5]), imin = r.serie.indexOf(r.minStock), seg = P.dem / 5 * 1.5;
+  K.$('#h-stock').textContent = r.minStock <= 0.5 ? `El stock se agota el día ${imin + 1}: habrá pedidos sin servir.` : r.minStock < seg ? `El stock baja a ${K.num(r.minStock, 0)} t: por debajo del mínimo de seguridad.` : `El stock aguanta: nunca baja de ${K.num(r.minStock, 0)} t.`;
+  K.pro.curve('#c-stock', {labels: lab, series: [{n: 'Este escenario', v: r.serie, c: r.minStock < seg ? '#d4583a' : undefined}, {n: 'Sin cambios', v: base.serie, tipo: 'puntos'}], fmt: v => K.num(v, 0) + ' t', umbrales: [{v: Math.round(seg), t: 'Mínimo de seguridad · ' + Math.round(seg) + ' t', c: K.css('--osc'), pos: 'izq'}], notas: [{i: imin, t: 'Mínimo · ' + K.num(r.minStock, 0) + ' t'}]});
+  K.$('#h-uso').textContent = r.uso[r.cuello] > 92 ? `${r.cuello} está al ${K.num(r.uso[r.cuello], 0)} %: es lo que frena.` : `Ninguna etapa se satura; la más cargada es ${r.cuello.toLowerCase()}.`;
+  K.pro.rings('#c-uso', {items: Object.entries(r.uso).map(([n, v]) => ({n, v, sub: v > 92 ? 'Saturada' : v > 80 ? 'Muy cargada' : 'Con margen', estado: v > 92 ? 'mal' : v > 80 ? 'aviso' : 'ok'}))});
+  flujo(r); K.$$('#esc button').forEach(b => b.classList.toggle('on', JSON.stringify({...BASE, ...ESC[b.dataset.i][1]}) === JSON.stringify(P)));
+  return r;
+}
+// Esquema animado: los puntos van más rápido cuanto más se produce; la etapa que frena se pone roja
+let anim = {r: null};
+function flujo(r){ anim.r = r; }
+const svg = K.$('#fsvg'), ETAPAS = ['Materias primas', 'Mezcla', 'Envasado', 'Laboratorio', 'Almacén', 'Expedición'];
+let pts = Array.from({length: 46}, (_, i) => ({x: i / 46, s: .6 + Math.random() * .8}));
+function frame(t){
+  const r = anim.r; if (!r) return requestAnimationFrame(frame);
+  const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const xs = ETAPAS.map((_, i) => 60 + i * (W - 120) / (ETAPAS.length - 1)), y = H / 2 - 10, vel = r.prodSem / 125;
+  let g = `<line x1="${xs[0]}" y1="${y}" x2="${xs[5]}" y2="${y}" stroke="rgba(255,255,255,.14)" stroke-width="6" stroke-linecap="round"/>`;
+  pts.forEach(p => { p.x = (p.x + .0016 * vel * p.s) % 1; const X = xs[0] + p.x * (xs[5] - xs[0]); const seg = Math.min(4, Math.floor(p.x * 5)); const lento = ETAPAS[seg + 1] === r.cuello || ETAPAS[seg] === r.cuello; g += `<circle cx="${X}" cy="${y + Math.sin(p.x * 40 + p.s * 9) * 5}" r="3" fill="${lento && r.uso[r.cuello] > 92 ? '#ff8a7a' : K.css('--m')}" opacity=".9"/>`; });
+  ETAPAS.forEach((e, i) => { const u = i === 0 ? 60 : i === 4 ? Math.min(100, r.cobertura / 8 * 100) : i === 5 ? r.uso['Expedición'] : r.uso[e] || 0, c = e === r.cuello ? (u > 92 ? '#ff6b5a' : K.css('--m')) : 'rgba(255,255,255,.85)', R = 26, L = 2 * Math.PI * R;
+    g += `<circle cx="${xs[i]}" cy="${y}" r="${R + 8}" fill="${K.css('--osc')}"/><circle cx="${xs[i]}" cy="${y}" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/><circle cx="${xs[i]}" cy="${y}" r="${R}" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${L * u / 100} ${L}" transform="rotate(-90 ${xs[i]} ${y})" stroke-linecap="round"/>`
+      + `<text x="${xs[i]}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">${i === 4 ? K.num(r.cobertura, 0) + 'd' : Math.round(u) + '%'}</text><text x="${xs[i]}" y="${y + 58}" text-anchor="middle" font-size="12.5" fill="rgba(255,255,255,.75)">${e}</text>`
+      + (e === r.cuello ? `<text x="${xs[i]}" y="${y - 48}" text-anchor="middle" font-size="12" font-weight="600" fill="${c}">${u > 92 ? 'Cuello de botella' : 'La etapa más justa'}</text>` : ''); });
+  svg.innerHTML = g; requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+K.$('#esc').innerHTML = ESC.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
+K.$$('#esc button').forEach(b => b.onclick = () => { P = {...BASE, ...ESC[b.dataset.i][1]}; pintar(); });
+ids.forEach(k => K.$('#' + k).oninput = e => { P[k] = +e.target.value; pintar(); });
+K.$('#ave').onchange = e => { P.ave = e.target.checked; pintar(); }; K.$('#sab').onchange = e => { P.sab = e.target.checked; pintar(); };
+pintar();
+
+// Claude usa el simulador como herramienta
+const resumen = r => `servidos a tiempo ${K.pct(r.servido)}, producción ${K.num(r.prodSem, 0)} t/semana, stock final ${K.num(r.cobertura, 1)} días, cuello de botella ${r.cuello} (${K.num(r.uso[r.cuello], 0)} %), stock mínimo ${K.num(r.minStock, 0)} t, horas extra de sábado ${r.extra}, toneladas de pedidos que no se pudieron servir a tiempo ${K.num(r.pend, 0)}`;
+const aplicar = cambios => { P = {...BASE, ...cambios}; return pintar(); };
+K.agent({el: '#chat', nombre: 'Gemelo digital Quiadsa',
+  saludo: 'Hola. Soy el gemelo de la planta. Pregúntame qué pasaría si cambia la demanda, se avería una máquina o añadís un turno, y lo simulo.',
+  sugerencias: ['¿Qué pasa si en primavera vendemos un 30 % más?', '¿Y si se nos rompe el mezclador 3 dos semanas?', '¿Compensa un tercer turno o trabajar los sábados?', '¿Podemos quitar el día de cuarentena?'],
+  sistema: 'Eres el gemelo digital de la planta de Quiadsa en Meco (adhesivos y selladores). Para responder SIEMPRE usas la herramienta simular con los parámetros que correspondan a la pregunta, y comparas con la situación de hoy (demanda 125 t/semana, 2 turnos, 42 cartuchos/min, lotes de 4 t, 1 día de cuarentena, sin averías, sin sábados). Explica el resultado en lenguaje de planta y da una recomendación concreta.',
+  contexto: 'Hoy: ' + resumen(base),
+  herramientas: [{name: 'simular', etiqueta: 'simulador de planta', description: 'Simula 4 semanas de planta. Parámetros opcionales: dem (t/semana, 80-200), tur (1-3), vel (cartuchos/min, 30-60), lot (t, 2-6), cua (días, 0-3), ave (mezclador 3 averiado), sab (sábados en envasado). Devuelve indicadores.', inputSchema: {type: 'object', properties: {dem: {type: 'number'}, tur: {type: 'number'}, vel: {type: 'number'}, lot: {type: 'number'}, cua: {type: 'number'}, ave: {type: 'boolean'}, sab: {type: 'boolean'}}}, execute: p => resumen(aplicar(p))}],
+  demo: [
+    {si: /primavera|30 ?%|m[áa]s demanda|vend/i, pasos: ['Simulando: demanda de 165 t por semana'], r: () => { const r = aplicar({dem: 165}); return `Con un 30 % más de demanda (165 t a la semana) y la planta como hoy, el envasado no da abasto: trabaja al ${K.num(r.uso.Envasado, 0)} % y el stock baja hasta ${K.num(r.minStock, 0)} t. Al final del mes se quedarían ${K.num(r.pend, 0)} t de pedidos sin servir a tiempo y el almacén llegaría vacío a la cuarta semana.\n\nLa mezcla aún tiene margen (${K.num(r.uso.Mezcla, 0)} %). El problema está en las líneas de cartuchos. Prueba a preguntarme por un tercer turno o por los sábados.`; }},
+    {si: /rompe|aver[íi]a|mezclador/i, pasos: ['Simulando: mezclador 3 parado'], r: () => { const r = aplicar({ave: true}); return `Sin el mezclador 3 os quedan dos mezcladores, que hacen unas ${K.num(r.cap.Mezcla, 0)} t al día. Con la demanda de hoy aguanta: la mezcla pasa al ${K.num(r.uso.Mezcla, 0)} % y seguís sirviendo el ${K.pct(r.servido)} a tiempo.\n\nEl riesgo llega si coincide con la campaña de primavera. Recomendación: tener a mano el repuesto del agitador y adelantar lotes de Hydro antes de marzo.`; }},
+    {si: /turno|s[áa]bado|compensa/i, pasos: ['Simulando: primavera con tercer turno', 'Simulando: primavera con sábados'], r: () => { const a = simular({...BASE, dem: 165, tur: 3}), b = aplicar({dem: 165, sab: true}); return `Con la demanda de primavera:\n\n· Tercer turno: servís el ${K.pct(a.servido)} a tiempo y la planta queda holgada (envasado al ${K.num(a.uso.Envasado, 0)} %).\n· Sábados en envasado: servís el ${K.pct(b.servido)} con unas ${b.extra} horas extra en cuatro semanas.\n\nSi la campaña dura pocas semanas, los sábados bastan y son más fáciles de organizar. Si la subida se mantiene, el tercer turno.`; }, tarjeta: {titulo: 'Primavera · 165 t por semana', filas: [['Como hoy', K.pct(simular({...BASE, dem: 165}).servido)], ['Con sábados', K.pct(simular({...BASE, dem: 165, sab: true}).servido)], ['Con tercer turno', K.pct(simular({...BASE, dem: 165, tur: 3}).servido)]], boton: 'Enviar comparación a dirección', aviso: 'Comparación enviada al canal de Dirección en Teams (demostración)'}},
+    {si: /cuarentena|laboratorio/i, pasos: ['Simulando: sin día de cuarentena'], r: () => { const r = aplicar({cua: 0}); return `Sin el día de cuarentena el producto llega antes al almacén: acabaríais con ${K.num(r.cobertura, 1)} días de stock en lugar de ${K.num(base.cobertura, 1)}.\n\nPero ojo: la cuarentena es parte de vuestro procedimiento de calidad. Lo que sí se puede hacer es que la app de calidad avise en cuanto los ensayos están dentro de especificación para liberar en el mismo turno.`; }}
+  ]
+});
+</script>
+</body></html>
